@@ -2,8 +2,8 @@ const seasonPics={"ev_de_cologne": ["season/ev_de_cologne.jpg", "https://koelner
 for(const [id,[path,credit]] of Object.entries(seasonPics))Object.assign(db[id],{img:typeof photoData==='undefined'?path:photoData[path],credit,sample:'歷屆活動或場地參考圖'})
 for(const [id,xy] of Object.entries({ev_be_gent:[51.04995,3.723302],ev_be_bruges:[51.205026,3.217743],ev_lu_carnival:[49.86914,6.16133],ev_be_fish:[51.20791,3.22834],ev_nl_dapper:[52.36315,4.92729],ev_fr_chandeleur:[48.5835,7.7458],ev_de_cologne:[50.9413,6.9583]}))Object.assign(db[id],{xy,approx:true})
 function variant(name,use){
- const d=day(),{variants:bank={},...settings}=config(),v=bank[name]
- if(use&&!v||!use&&v&&!confirm('覆寫方案 '+name+'？'))return
+ const d=day(),{variants:bank={},...settings}=config(),v=name==='原始'?planSource(state.day,name):bank[name]
+ if(!use&&name==='原始'||use&&!v||!use&&v&&!confirm('覆寫方案 '+name+'？'))return
  checkpoint()
  const snap=structuredClone({...d,settings})
  if(use){const copy=structuredClone(v);state.days[state.day]={...copy,settings:{...copy.settings,variants:bank}};bank['切換前']=snap}
@@ -18,7 +18,7 @@ function safeTrip(o){
  const obj=x=>x&&typeof x==='object'&&!Array.isArray(x)
  function check(d,n){
  const c=d.settings??{}
- return obj(c)&&(!c.end||typeof c.end==='string'&&/^([01]\d|2[0-3]):[0-5]\d$/.test(c.end))&&d.list.every(x=>typeof x.id==='string'&&(x.routed==null||Number.isFinite(x.routed))&&(!x.point||Array.isArray(x.point)&&x.point.length===2&&x.point.every((v,i)=>Number.isFinite(v)&&Math.abs(v)<=(i?180:90))))&&(!c.hours||obj(c.hours)&&Object.values(c.hours).every(h=>typeof h==='string'))&&(!c.variants||!n&&obj(c.variants)&&Object.entries(c.variants).every(([k,v])=>['A','B','切換前'].includes(k)&&valid({...o,days:Array(17).fill(v)})&&check(v,1)))
+ return obj(c)&&(!c.end||typeof c.end==='string'&&/^([01]\d|2[0-3]):[0-5]\d$/.test(c.end))&&d.list.every(x=>typeof x.id==='string'&&(x.routed==null||Number.isFinite(x.routed))&&(!x.point||Array.isArray(x.point)&&x.point.length===2&&x.point.every((v,i)=>Number.isFinite(v)&&Math.abs(v)<=(i?180:90))))&&(!c.hours||obj(c.hours)&&Object.values(c.hours).every(h=>typeof h==='string'))&&(!c.variants||!n&&obj(c.variants)&&Object.entries(c.variants).every(([k,v])=>['A','B','晴天','雨天','雪天','切換前'].includes(k)&&valid({...o,days:Array(17).fill(v)})&&check(v,1)))
  }
  const t=o.trip
  return o.days.every(d=>check(d,0))&&(!t||obj(t)&&obj(t.votes)&&Object.entries(t.votes).every(([id,v])=>Object.hasOwn(db,id)&&Array.isArray(v)&&v.length===3&&v.every(b=>typeof b==='boolean'))&&[t.docs,t.expenses].every(a=>Array.isArray(a)&&a.every(x=>obj(x)&&Number.isInteger(x.i)&&x.i>=0&&x.i<17&&typeof x.name==='string'))&&[t.rate,t.budget].every(Number.isFinite))
@@ -45,7 +45,7 @@ function manualExtra(d,i){
  let points=pts.map((r,j)=>[20+(xs[j]-min)*.65*k,20+(max-ys[j])*k])
  svg=`<figure style="margin:1em 0"><figcaption>離線方位示意 · 北朝上，僅連接有座標的站點，非實際道路</figcaption><svg viewBox="0 0 480 210" style="width:100%;max-width:520px"><polyline points="${points.join(' ')}" fill="none" stroke="#cc884e" stroke-width="3"/>${points.map(([x,y],j)=>`<circle cx="${x}" cy="${y}" r="10" fill="#204e53"/><text x="${x}" y="${y+4}" font-size="11" text-anchor="middle" fill="white">${pts[j].i+1}</text>`).join('')}</svg><p>${pts.map(r=>(r.i+1)+' '+esc(r.p.n)).join(' → ')}</p></figure>`
  }
- return svg+'<p>'+esc([c.locker,c.forecast,c.from,c.to].filter(Boolean).join(' · '))+'</p>'+['A','B'].map(n=>{let v=c.variants?.[n];return v?'<h4>方案 '+n+'</h4>'+variantInfo(v)+rows(v).map(r=>r.start+' '+esc(r.p.n)).join(' → '):''}).join('')
+ return svg+'<p>'+esc([c.locker,c.forecast,c.from,c.to].filter(Boolean).join(' · '))+'</p>'+['原始','A','B'].map(n=>{let v=planSource(i,n);return v?'<h4>'+planTitle(n)+'</h4>'+variantInfo(v)+rows(v).map(r=>r.start+' '+esc(r.p.n)).join(' → '):''}).join('')
 }
 async function remoteJSON(url){
  const ctrl=new AbortController(),timer=setTimeout(()=>ctrl.abort(),11000)

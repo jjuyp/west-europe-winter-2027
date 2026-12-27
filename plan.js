@@ -49,7 +49,7 @@ function planner(){
  let d=day(),rr=rows(d),tot=rr.reduce((s,r)=>s+r.x.m+r.leg,0)
  root.innerHTML=`<div class="wrap content"><div class="section row"><h2>我的行程</h2><span>${saveFail?'無法自動保存，請匯出備份':'自動儲存於本機'}</span><button class="link" onclick="exportsBox()">匯出與備份 ↓</button></div>
  <div class="days">${state.days.map((x,i)=>`<button onclick="chooseDay(${i})" class="${i===state.day?'chosen':''}"><small>D${pad(i+1)}</small>${date(i).split(' ')[0]}</button>`).join('')}</div>
- <div class="planlayout"><div><div class="row section"><small>DAY ${pad(state.day+1)}　／　${date(state.day)}</small><button class="link" onclick="restore()">還原當天草稿</button></div>
+ <div class="actions"><button class="outline" onclick="compareDay()">比較或複製原始方案、A、B</button></div><div class="planlayout"><div><div class="row section"><small>DAY ${pad(state.day+1)}　／　${date(state.day)}</small><button class="link" onclick="restore()">還原原始方案</button></div>
  <input class="titleinput" value="${esc(d.title)}" maxlength="100" aria-label="當天標題" onchange="day().title=this.value;save()">
  <div class="pair"><label>第一站抵達<input type="time" value="${d.start}" onchange="if(this.value){day().start=this.value;refreshPlan()}"></label><label>今晚住哪裡<input value="${esc(d.night)}" onchange="day().night=this.value;save()"></label></div>
  <label>交通與備註<textarea onchange="day().note=this.value;save()">${esc(d.note)}</textarea></label>

@@ -1,4 +1,4 @@
-function shortcuts(){return '<div class="wrap shortcuts">'+[['景點探索','go(0)'],['附近還有什麼','openNear()'],['市集與節慶','go(5)'],['冬季活動日曆','calendarDay(state.day)'],['每日驚喜','daily()'],['A/B 比較','compareDay()'],['旅行手冊','go(4)']].map(([s,f])=>act(s,f)).join('')+'</div>'}
+function shortcuts(){return '<div class="wrap shortcuts">'+[['景點探索','go(0)'],['附近還有什麼','openNear()'],['市集與節慶','go(5)'],['冬季活動日曆','calendarDay(state.day)'],['每日驚喜','daily()'],['原始方案與 A/B 比較','compareDay()'],['旅行手冊','go(4)']].map(([s,f])=>act(s,f)).join('')+'</div>'}
 function roots(i=state.day){return state.days[i].list.map(place).filter(p=>p.xy&&p.id)}
 function openNear(){let p=roots()[0]||state.fav.map(id=>db[id]).find(p=>p.xy);if(p)nearPanel(p.id);else notice('請從景點詳情選擇附近探索，或先加入有座標的景點')}
 const services=['藥局','公共廁所','行李寄放','超市']
@@ -40,10 +40,55 @@ function winter(){
  return `<button aria-pressed="${eventDate===String(i)}" onclick="eventDate='${i}';chooseDay(${i})"><b>${date(i)}</b><span>${a.length} 項</span>${special.length?'<strong>限定 '+special.length+'</strong>':''}</button>`})
  return `<h2>冬季活動日曆</h2><p>各日統計含待確認項目，限定為指定日期活動。點日期同步切換加入日。</p><div class="winter">${days.join('')}</div>`
 }
-function compareDay(){
- let c=config(),v=c.variants||{}
- modal(`<div class="pad trip"><h2>${date(state.day)} · A/B 比較</h2><p>將目前行程存入 A，修改後再存入 B。套用前的安排可復原。</p><div class="compare">${['A','B'].map(n=>{let d=v[n],r=d&&rows(d);return `<section><h3>方案 ${n}</h3>${act('存入目前行程',`variant('${n}',false);compareDay()`)}${d?`<p>${esc(d.title)}<br>${d.start}–${r.at(-1)?.end||d.start} · ${r.length} 站</p>${audit(r,d)}${variantInfo(d)}${r.map(x=>'<p>'+x.start+' '+esc(x.p.n)+'</p>').join('')}<p>住宿　${esc(d.night)}</p>${act('套用 '+n,`pop.close();variant('${n}',true);go(3)`)}`:'<p>尚未儲存</p>'}</section>`}).join('')}</div>${act('回到行程編輯','go(3)')}</div>`)
+function planSource(i,n){
+ const d=state.days[i]
+ if(n==='原始')return newDay(base[i])
+ if(n==='目前'){
+  const {variants,...settings}=d.settings||{}
+  return {...d,settings}
+ }
+ return d.settings?.variants?.[n]
 }
+function planTitle(n){return n==='原始'?'原始方案':n==='目前'?'目前行程':'方案 '+n}
+function copyPlan(src,dest,all=false){
+ if(!['A','B'].includes(dest)||src===dest||!['目前','原始','A','B'].includes(src))return
+ const idx=(all?state.days.map((_,i)=>i):[state.day]).filter(i=>planSource(i,src))
+ if(!idx.length)return notice('來源方案尚未儲存')
+ const count=idx.filter(i=>planSource(i,dest)).length
+ if((all||count)&&!confirm(`將${planTitle(src)}複製到方案 ${dest}（${all?'全程 '+idx.length+' 天':date(state.day)}）。${count?'將覆蓋 '+count+' 天的既有方案 '+dest+'。':''}${all&&idx.length<17?'來源空白的日期保持不變。':''}確定複製？`))return
+ checkpoint()
+ for(const i of idx){
+  const copy=structuredClone(planSource(i,src))
+  const settings=state.days[i].settings??={}
+  const bank=settings.variants??={}
+  bank[dest]=copy
+ }
+ refreshPlan()
+ compareDay(saveFail?'未能寫入本機，請匯出 JSON 備份。':`已將${planTitle(src)}複製到方案 ${dest} · ${idx.length} 天。目前行程未變更。`)
+}
+function usePlan(n){
+ if(!planSource(state.day,n))return
+ if(!confirm('將'+date(state.day)+'的目前行程換成'+planTitle(n)+'？目前內容將存為「切換前」，可從旅行工具還原。'))return
+ pop.close();variant(n,true);go(3)
+}
+function compareDay(msg=''){
+ const card=n=>{
+  const d=planSource(state.day,n),r=d?rows(d):[],original=n==='原始'
+  const copies=['A','B'].filter(t=>t!==n).map(t=>act('複製到 '+t,`copyPlan('${n}','${t}')`)).join('')
+  return `<section><h3>${planTitle(n)}</h3><small>${original?'固定保留 · 不受編輯影響':d?'已儲存 · 可套用後編輯':'尚未儲存'}</small>
+  <div class="actions">${!original?act('存入目前行程',`copyPlan('目前','${n}')`):''}${d?copies+act('套用'+planTitle(n),`usePlan('${n}')`):''}</div>
+  ${d?`<h4>${esc(d.title)}</h4><p>${d.start}–${r.at(-1)?.end||d.start} · ${r.length} 站</p>
+  ${r.map(x=>`<div class="routeStep">${x.a&&!x.x.pause?`<small>↓ ${({walk:'步行',car:'自駕',transit:'大眾運輸'})[x.mode]} 約 ${x.leg} 分鐘　${link(x.url,'路線')}</small>`:''}<b>${x.start}–${x.end}　${esc(x.p.n)}</b></div>`).join('')||'<p>當日沒有排定景點</p>'}
+  ${variantInfo(d)}${audit(r,d)}`:`<p>從原始方案複製，或將目前編輯中的行程存入這裡。</p>${act('複製原始方案到 '+n,`copyPlan('原始','${n}')`)}`}</section>`
+ }
+ modal(`<div class="pad trip planCompare"><h2>原始方案與 A/B 比較</h2>
+ <label>比較日期 <select onchange="chooseDay(+this.value);compareDay()">${dateOptions()}</select></label>
+ <p>下方按鈕只變更選定日期。套用後可到「我的行程」修改，再按「存入目前行程」更新 A 或 B。</p>
+ <details><summary>複製整趟行程（17 天）</summary><div class="actions">${['原始','目前','A','B'].flatMap(n=>['A','B'].filter(t=>t!==n).map(t=>act(planTitle(n)+' → '+t,`copyPlan('${n}','${t}',true)`))).join('')}</div><p>只複製來源有儲存的日期，保留其他日期。</p></details>
+ ${msg?`<p role="status">${esc(msg)} ${act('復原本次複製','undo();compareDay()')}</p>`:''}
+ <div class="compare">${['原始','A','B'].map(card).join('')}</div>${act('回到行程編輯','go(3)')}</div>`)
+}
+
 function daily(i=state.day,j=0){
  state.day=+i;save();render()
  let a=roots(),pool=sites.filter(p=>p.xy&&!p.archive&&!state.days.some(d=>d.list.some(x=>x.id===p.id))&&eventAvailable(p,i)&&!['交通','餐飲'].includes(p.g)&&a.some(x=>dist(p,x)<20)).map(p=>({p,d:Math.min(...a.map(x=>dist(x,p)))})).sort((x,y)=>x.d-y.d)
@@ -58,5 +103,5 @@ function dayNotes(d,i){
  return `<p>${esc(c.hotel||'')}　${esc(c.bags||'')}</p>${docs.map(x=>'<p>預訂　'+esc(x.name+' · '+x.stage+' '+(x.due||''))+'</p>').join('')}${p||q?'<p>周邊查詢　'+around(c.hotel||p?.xy.join(',')||q)+'</p>':''}`
 }
 function handbook(){
- root.innerHTML=heading('TRAVEL JOURNAL','旅行手冊','依目前選定的每日行程整理。手冊包含路線示意與 A/B 備案摘要。請另存 JSON 保留可編輯資料。')+`<div class="wrap content trip"><div class="actions">${act('匯出照片、PDF 或備份','exportsBox()')}${act('原版旅行手帖','book()')}</div>${state.days.map((d,i)=>`<details ${i===state.day?'open':''}><summary>${date(i)}　${esc(d.title)} · ${d.list.length} 站</summary><p>住宿　${esc(d.night)}</p><p>${esc(d.note)}</p>${dayNotes(d,i)}${manualExtra(d,i)}${rows(d).map(r=>`<section><b>${r.start}–${r.end}　${esc(r.p.n)}</b> ${link(gm(r.p),'定位')} ${link(r.url,'前段路線')}<p>${esc(r.p.d)}</p>${eventBadge(r.p,i)}${r.p.xy&&db[r.p.id]?act('附近探索',`state.day=${i};save();nearPanel('${r.p.id}')`):''}</section>`).join('')}${act('編輯當天',`state.day=${i};save();go(3)`)}</details>`).join('')}</div>`
+ root.innerHTML=heading('TRAVEL JOURNAL','旅行手冊','依目前選定的每日行程整理。手冊包含路線示意與原始方案、A/B 摘要。請另存 JSON 保留可編輯資料。')+`<div class="wrap content trip"><div class="actions">${act('匯出照片、PDF 或備份','exportsBox()')}${act('原版旅行手帖','book()')}</div>${state.days.map((d,i)=>`<details ${i===state.day?'open':''}><summary>${date(i)}　${esc(d.title)} · ${d.list.length} 站</summary><p>住宿　${esc(d.night)}</p><p>${esc(d.note)}</p>${dayNotes(d,i)}${manualExtra(d,i)}${rows(d).map(r=>`<section><b>${r.start}–${r.end}　${esc(r.p.n)}</b> ${link(gm(r.p),'定位')} ${link(r.url,'前段路線')}<p>${esc(r.p.d)}</p>${eventBadge(r.p,i)}${r.p.xy&&db[r.p.id]?act('附近探索',`state.day=${i};save();nearPanel('${r.p.id}')`):''}</section>`).join('')}${act('編輯當天',`state.day=${i};save();go(3)`)}</details>`).join('')}</div>`
 }
