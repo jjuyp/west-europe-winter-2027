@@ -19,7 +19,7 @@ function budgetView(){
 }
 function docsView(){
  let stages=['需提前預約','未預訂','已預訂','已取消']
- return `<h2>全程預訂與文件</h2><p>僅存於此瀏覽器和 JSON 備份。請勿填入護照、信用卡或含登入憑證的網址。</p><form class="fields" onsubmit="recordTrip(event,'docs')"><input name="name" required placeholder="車票、住宿、文件名稱"><input name="url" type="url" placeholder="訂票或私人雲端文件網址"><label>辦理期限<input type="date" name="due"></label><select name="stage" aria-label="狀態">${options(stages.map(x=>[x,x]))}</select><button class="main">加入 ${date(state.day)}</button></form>${trip().docs.map((x,i)=>`<section>${date(x.i)}　${esc(x.name)}　${link(x.url,'開啟')} ${x.due?'期限 '+esc(x.due):''}<div class="actions"><select aria-label="更新狀態" onchange="setTrip(trip().docs[${i}],'stage',this.value)">${options(stages.map(t=>[t,t]),x.stage)}</select>${act('刪除',"dropTrip('docs',"+i+")")}</div></section>`).join('')}`
+ return `<h2>全程預訂與文件</h2><p>本機模式保存在瀏覽器；雲端模式同步給已授權的旅伴。請勿填入護照、信用卡或含登入憑證的網址。</p><form class="fields" onsubmit="recordTrip(event,'docs')"><input name="name" required placeholder="車票、住宿、文件名稱"><input name="url" type="url" placeholder="訂票或私人雲端文件網址"><label>辦理期限<input type="date" name="due"></label><select name="stage" aria-label="狀態">${options(stages.map(x=>[x,x]))}</select><button class="main">加入 ${date(state.day)}</button></form>${trip().docs.map((x,i)=>`<section>${date(x.i)}　${esc(x.name)}　${link(x.url,'開啟')} ${x.due?'期限 '+esc(x.due):''}<div class="actions"><select aria-label="更新狀態" onchange="setTrip(trip().docs[${i}],'stage',this.value)">${options(stages.map(t=>[t,t]),x.stage)}</select>${act('刪除',"dropTrip('docs',"+i+")")}</div></section>`).join('')}`
 }
 function deskView(){
  let rr=rows(day()),c=config(),first=rr[0]?.p,q=c.hotel||day().night||first?.t||day().title

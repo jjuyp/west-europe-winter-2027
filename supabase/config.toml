@@ -1,0 +1,9 @@
+project_id = "iriwjiqjpvjbqhvhsirj"
+[auth]
+site_url = "https://jjuyp.github.io/west-europe-winter-2027/"
+additional_redirect_urls = ["https://jjuyp.github.io/west-europe-winter-2027/"]
+[auth.email]
+enable_signup = true
+enable_confirmations = true
+[functions.west27-travel]
+verify_jwt = true

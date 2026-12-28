@@ -18,7 +18,7 @@ function safeTrip(o){
  const obj=x=>x&&typeof x==='object'&&!Array.isArray(x)
  function check(d,n){
  const c=d.settings??{}
- return obj(c)&&(!c.end||typeof c.end==='string'&&/^([01]\d|2[0-3]):[0-5]\d$/.test(c.end))&&d.list.every(x=>typeof x.id==='string'&&(x.routed==null||Number.isFinite(x.routed))&&(!x.point||Array.isArray(x.point)&&x.point.length===2&&x.point.every((v,i)=>Number.isFinite(v)&&Math.abs(v)<=(i?180:90))))&&(!c.hours||obj(c.hours)&&Object.values(c.hours).every(h=>typeof h==='string'))&&(!c.variants||!n&&obj(c.variants)&&Object.entries(c.variants).every(([k,v])=>['A','B','晴天','雨天','雪天','切換前'].includes(k)&&valid({...o,days:Array(17).fill(v)})&&check(v,1)))
+ return obj(c)&&(!c.end||typeof c.end==='string'&&/^([01]\d|2[0-3]):[0-5]\d$/.test(c.end))&&d.list.every(x=>typeof x.id==='string'&&(x.routed==null||Number.isFinite(x.routed))&&(x.routeChecked==null||typeof x.routeChecked==='string'&&x.routeChecked.length<=200)&&(!x.point||Array.isArray(x.point)&&x.point.length===2&&x.point.every((v,i)=>Number.isFinite(v)&&Math.abs(v)<=(i?180:90))))&&(!c.hours||obj(c.hours)&&Object.values(c.hours).every(h=>typeof h==='string'))&&(!c.variants||!n&&obj(c.variants)&&Object.entries(c.variants).every(([k,v])=>['A','B','晴天','雨天','雪天','切換前'].includes(k)&&valid({...o,days:Array(17).fill(v)})&&check(v,1)))
  }
  const t=o.trip
  return o.days.every(d=>check(d,0))&&(!t||obj(t)&&obj(t.votes)&&Object.entries(t.votes).every(([id,v])=>Object.hasOwn(db,id)&&Array.isArray(v)&&v.length===3&&v.every(b=>typeof b==='boolean'))&&[t.docs,t.expenses].every(a=>Array.isArray(a)&&a.every(x=>obj(x)&&Number.isInteger(x.i)&&x.i>=0&&x.i<17&&typeof x.name==='string'))&&[t.rate,t.budget].every(Number.isFinite))
@@ -47,9 +47,15 @@ function manualExtra(d,i){
  }
  return svg+'<p>'+esc([c.locker,c.forecast,c.from,c.to].filter(Boolean).join(' · '))+'</p>'+['原始','A','B'].map(n=>{let v=planSource(i,n);return v?'<h4>'+planTitle(n)+'</h4>'+variantInfo(v)+rows(v).map(r=>r.start+' '+esc(r.p.n)).join(' → '):''}).join('')
 }
+
+function travelQuery(url){let u=new URL(url),p=u.searchParams;if(u.hostname==='api.open-meteo.com')return {kind:'weather',point:[+p.get('latitude'),+p.get('longitude')],date:p.get('start_date')};if(u.hostname==='routing.openstreetmap.de'){let [a,b]=u.pathname.split('/').at(-1).split(';').map(s=>s.split(',').map(Number).reverse());return {kind:'walking',from:a,to:b}}if(u.hostname==='overpass-api.de'){let q=p.get('data'),m=q.match(/around:1500,(-?[0-9.]+),(-?[0-9.]+)/),category=['amenity=pharmacy','amenity=toilets','luggage_locker','shop=supermarket'].findIndex(t=>q.includes(t));if(m&&category>=0)return {kind:'nearby',point:[+m[1],+m[2]],category}}if(u.hostname==='api.frankfurter.dev')return {kind:'exchange'};throw Error('unsupported service')}
+function travelLabel(r){let m=r.__west||{};return (m.cached?'快取 · ':'')+(m.source||'即時查詢')+' · '+new Date(m.at||Date.now()).toLocaleString('zh-TW')}
 async function remoteJSON(url){
- const ctrl=new AbortController(),timer=setTimeout(()=>ctrl.abort(),11000)
- try{const res=await fetch(url,{signal:ctrl.signal,credentials:'omit',referrerPolicy:'no-referrer'});if(!res.ok)throw Error();return await res.json()}finally{clearTimeout(timer)}
+ const query=travelQuery(url),key='west27.api:'+(typeof cloudUser!=='undefined'&&cloudUser?.id||'guest')+':'+JSON.stringify(query),ctrl=new AbortController(),timer=setTimeout(()=>ctrl.abort(),12000);
+ const stamp=(data,source,at=Date.now(),cached=false)=>{let result={...data,__west:{source,at,cached}};if(!cached)try{localStorage.setItem(key,JSON.stringify(result))}catch{}return result};
+ try{let r=await fetch(url,{signal:ctrl.signal,credentials:'omit',referrerPolicy:'no-referrer'});if(!r.ok)throw Error();return stamp(await r.json(),'即時查詢')}catch{}finally{clearTimeout(timer)}
+ if(typeof cloudClient!=='undefined'&&cloudClient&&cloudUser){try{let r=await cloudClient.functions.invoke('west27-travel',{body:query});if(r.error||!r.data?.data)throw Error();let at=Date.parse(r.data.checkedAt);return stamp(r.data.data,'雲端備援'+(r.data.source?' '+r.data.source:''),Number.isFinite(at)?at:Date.now(),r.data.source==='edge-cache')}catch{}}
+ try{let c=JSON.parse(localStorage.getItem(key));if(c?.__west&&Date.now()-c.__west.at<86400000)return {...c,__west:{...c.__west,cached:true}}}catch{}throw Error('服務暫時無法使用')
 }
 function weatherBox(){
  const p=roots()[0],iso=tripISO(state.day),days=Math.round((Date.parse(iso)-Date.parse(new Date().toLocaleDateString('sv-SE',{timeZone:'Europe/Paris'})))/86400000)
@@ -57,28 +63,28 @@ function weatherBox(){
 }
 async function forecastDay(btn){
  const d=day(),p=roots()[0],iso=tripISO(state.day);btn.disabled=true
- try{let a=(await remoteJSON(`https://api.open-meteo.com/v1/forecast?latitude=${p.xy[0]}&longitude=${p.xy[1]}&daily=temperature_2m_min,temperature_2m_max,snowfall_sum&timezone=auto&start_date=${iso}&end_date=${iso}`)).daily
+ try{let response=await remoteJSON(`https://api.open-meteo.com/v1/forecast?latitude=${p.xy[0]}&longitude=${p.xy[1]}&daily=temperature_2m_min,temperature_2m_max,snowfall_sum&timezone=auto&start_date=${iso}&end_date=${iso}`),a=response.daily
  let v=[a.temperature_2m_min[0],a.temperature_2m_max[0],a.snowfall_sum[0]]
  if(!v.every(Number.isFinite)||a.time[0]!==iso||day()!==d||roots()[0]!==p)throw Error()
- checkpoint();config().forecast=`${p.n} ${iso} 預報 ${v[0]}–${v[1]} °C，降雪 ${v[2]} cm · Open-Meteo ${new Date().toLocaleDateString()} 查詢`;refreshPlan()
+ checkpoint();config().forecast=`${p.n} ${iso} 預報 ${v[0]}–${v[1]} °C，降雪 ${v[2]} cm · Open-Meteo · ${travelLabel(response)}`;refreshPlan()
  }catch{notice('預報未更新，請確認網路與日期')}finally{btn.disabled=false}
 }
 async function exchange(btn){
  let t=trip(),old=t.rate;btn.disabled=true
  try{let a=await remoteJSON('https://api.frankfurter.dev/v2/rate/EUR/TWD')
  if(t!==trip()||old!==t.rate||a.base!=='EUR'||a.quote!=='TWD'||!Number.isFinite(a.rate)||a.rate<=0)throw Error()
- checkpoint();t.rate=a.rate;t.rateDate='Frankfurter '+a.date;refreshPlan()
+ checkpoint();t.rate=a.rate;t.rateDate='Frankfurter '+a.date+' · '+travelLabel(a);refreshPlan()
  }catch{notice('無法取得匯率，保留原值，可手動填入')}finally{btn.disabled=false}
 }
 async function walking(a,b){
  const r=await remoteJSON('https://routing.openstreetmap.de/routed-foot/route/v1/driving/'+[a,b].map(p=>p.xy[1]+','+p.xy[0]).join(';')+'?overview=false')
  let x=r.routes[0],m=Math.ceil(x.duration/60)
  if(!Number.isFinite(m)||m<0||m>1440||!Number.isFinite(x.distance)||r.waypoints?.some(w=>w.distance>250))throw Error()
- return {m,km:x.distance/1000}
+ return {m,km:x.distance/1000,checked:travelLabel(r)}
 }
 async function walkPair(a,b,btn){
  btn.disabled=true
- try{let r=await walking(db[a],db[b]);btn.textContent='OSM 約 '+r.m+' 分 · '+km(r.km)}
+ try{let r=await walking(db[a],db[b]);btn.textContent='OSM 約 '+r.m+' 分 · '+km(r.km)+' · '+r.checked}
  catch{btn.textContent='暫無路線，重試或開步行地圖'}finally{btn.disabled=false}
 }
 async function walkDay(btn){
@@ -91,7 +97,7 @@ async function walkDay(btn){
  if(r!==pairs.at(-1))await new Promise(resolve=>setTimeout(resolve,1100))
  }
  if(d!==day()||JSON.stringify(d)!==before)return notice('已保留新行程')
- if(updates.length){checkpoint();for(let [x,res] of updates){x.leg=res.m;x.routed=res.km}refreshPlan()}
+ if(updates.length){checkpoint();for(let [x,res] of updates){x.leg=res.m;x.routed=res.km;x.routeChecked=res.checked}refreshPlan()}
  notice('OSM 步行路線更新 '+updates.length+' / '+pairs.length+' 段，其餘保留原值')
  }finally{btn.disabled=false}
 }

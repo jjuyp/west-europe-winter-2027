@@ -1,4 +1,4 @@
-function clearRoute(x){delete x.leg;delete x.routed}
+function clearRoute(x){delete x.leg;delete x.routed;delete x.routeChecked}
 const modes={auto:'自動',walk:'步行',transit:'大眾運輸',car:'自駕'}
 function dist(a,b){if(!a?.xy||!b?.xy)return null;let [x,y]=a.xy,[z,w]=b.xy;return 111.195*Math.hypot(x-z,(y-w)*Math.cos((x+z)*Math.PI/360))}
 function km(v){return v==null?'無座標':(v<1?Math.round(v*100)*10+' m':v.toFixed(1)+' km')}
@@ -11,7 +11,7 @@ function rows(d){
  let estim=road?.minutes??(v==null?(a?.t===p.t?15:45):mode==='walk'?Math.max(3,Math.ceil(v*17)):mode==='car'?Math.ceil(10+v*1.35):Math.ceil(20+v*(v<20?2.6:1.15)))
  if(detour&&mode==='transit')estim=55
  let leg=x.pause||!a?0:i?(x.leg??estim):0;time+=leg;let start=clock(time);time+=x.m;if(!x.pause)prev=p
- return {p,x,i,a,start,end:clock(time),time,mode,leg,road,desc:i&&a&&!x.pause?(x.routed!=null?'OSM 步行 '+km(x.routed):x.leg!=null?'手動':detour?'冬季陸路暫估':road?'路線估算':v==null?'暫估，請改時間':'直線換算')+' · '+(x.routed!=null?'依道路估算':road?km(road.distance):v==null?'待查距離':km(v)+' 直線'):'',url:i&&a&&!x.pause?directions(a,p,{car:'driving',walk:'walking',transit:'transit'}[mode]):''}
+ return {p,x,i,a,start,end:clock(time),time,mode,leg,road,desc:i&&a&&!x.pause?(x.routed!=null?'OSM 步行 '+km(x.routed)+(x.routeChecked?' · '+x.routeChecked:''):x.leg!=null?'手動':detour?'冬季陸路暫估':road?'路線估算':v==null?'暫估，請改時間':'直線換算')+' · '+(x.routed!=null?'依道路估算':road?km(road.distance):v==null?'待查距離':km(v)+' 直線'):'',url:i&&a&&!x.pause?directions(a,p,{car:'driving',walk:'walking',transit:'transit'}[mode]):''}
  })
 }
 function drawMap(data,plan=false){
@@ -37,7 +37,7 @@ function relocate(i){let dest=+$('#dest').value;if(!allowEvent(place(day().list[
 function custom(){modal(`<div class="pad"><h2>新增自訂行程</h2><label>名稱或完整地址<input maxlength="150" id="label" placeholder="例如 飯店寄放行李"></label><label>停留分鐘<input type="number" id="mins" min="0" max="1440" value="30"></label><button class="main wide" onclick="customSave()">加入 ${date(state.day)}</button></div>`)}
 const minutes=v=>Math.min(1440,Math.max(0,Math.round(Number(v)||0)))
 function customSave(){let label=$('#label').value.trim();if(!label)return;checkpoint();day().list.push({label,id:'manual',m:minutes($('#mins').value),mode:'auto'});pop.close();refreshPlan()}
-function edit(i,k,v){checkpoint();let x=day().list[i];if(k==='mode'||k==='leg')delete x.routed;if(k==='mode'){x.mode=v;clearRoute(x)}else if(k==='leg'&&v==='')clearRoute(x);else x[k]=minutes(v);refreshPlan()}
+function edit(i,k,v){checkpoint();let x=day().list[i];if(k==='mode'||k==='leg'){delete x.routed;delete x.routeChecked}if(k==='mode'){x.mode=v;clearRoute(x)}else if(k==='leg'&&v==='')clearRoute(x);else x[k]=minutes(v);refreshPlan()}
 function sortDay(){
  let l=day().list;if(l.length<3)return notice('至少需要三站')
  if(l.some(x=>!place(x).xy))return notice('有地點僅有地址，請改用上下箭頭調整')
@@ -47,14 +47,14 @@ function sortDay(){
 }
 function planner(){
  let d=day(),rr=rows(d),tot=rr.reduce((s,r)=>s+r.x.m+r.leg,0)
- root.innerHTML=`<div class="wrap content"><div class="section row"><h2>我的行程</h2><span>${saveFail?'無法自動保存，請匯出備份':'自動儲存於本機'}</span><button class="link" onclick="exportsBox()">匯出與備份 ↓</button></div>
+ root.innerHTML=`<div class="wrap content"><div class="section row"><h2>我的行程</h2><span id="cloudPlanStatus">${typeof cloudTrip!=='undefined'&&cloudTrip?esc(cloudMsg):saveFail?'無法自動保存，請匯出備份':'自動儲存於本機'}</span><button class="link" onclick="exportsBox()">匯出與備份 ↓</button></div>
  <div class="days">${state.days.map((x,i)=>`<button onclick="chooseDay(${i})" class="${i===state.day?'chosen':''}"><small>D${pad(i+1)}</small>${date(i).split(' ')[0]}</button>`).join('')}</div>
  <div class="actions"><button class="outline" onclick="compareDay()">比較或複製原始方案、A、B</button></div><div class="planlayout"><div><div class="row section"><small>DAY ${pad(state.day+1)}　／　${date(state.day)}</small><button class="link" onclick="restore()">還原原始方案</button></div>
  <input class="titleinput" value="${esc(d.title)}" maxlength="100" aria-label="當天標題" onchange="day().title=this.value;save()">
  <div class="pair"><label>第一站抵達<input type="time" value="${d.start}" onchange="if(this.value){day().start=this.value;refreshPlan()}"></label><label>今晚住哪裡<input value="${esc(d.night)}" onchange="day().night=this.value;save()"></label></div>
  <label>交通與備註<textarea onchange="day().note=this.value;save()">${esc(d.note)}</textarea></label>
  <div class="actions"><button class="main" onclick="jumpDesk(0)">檢查與備案</button><button class="outline" onclick="go(0)">＋ 景點</button><button class="outline" onclick="go(1)">＋ 美食</button><button class="outline" onclick="go(5)">＋ 市集與節慶</button><button class="outline" onclick="custom()">＋ 自訂</button><button class="link" onclick="sortDay()">就近排序</button>${backup?'<button class="link" onclick="undo()">復原</button>':''}</div>
- ${rr.map(({p,x,i,start,end,leg,desc,url,mode})=>`${i?`<div class="leg"><select aria-label="第${i+1}站交通" onchange="edit(${i},'mode',this.value)">${options(Object.entries({...modes,auto:'自動 · '+modes[mode]}),x.mode)}</select><input aria-label="前往第${i+1}站分鐘" type="number" min="0" max="1440" value="${leg}" onchange="edit(${i},'leg',this.value)"> 分<span>${desc}</span>${link(url,'查路線')}</div>`:''}
+ ${rr.map(({p,x,i,start,end,leg,desc,url,mode})=>`${i?`<div class="leg"><select aria-label="第${i+1}站交通" onchange="edit(${i},'mode',this.value)">${options(Object.entries({...modes,auto:'自動 · '+modes[mode]}),x.mode)}</select><input aria-label="前往第${i+1}站分鐘" type="number" min="0" max="1440" value="${leg}" onchange="edit(${i},'leg',this.value)"> 分<span>${esc(desc)}</span>${link(url,'查路線')}</div>`:''}
  <div class="stop"><span class="idx">${i+1}</span><div><small>${start} – ${end}　${esc(p.t)}</small><button class="stopname" onclick="${x.id==='manual'?'transfer':'inspect'}(${i})">${esc(p.n)}</button>${eventBadge(p)}
  <div class="row controls"><label>停留 <input aria-label="停留分鐘" type="number" value="${x.m}" min="0" max="1440" onchange="edit(${i},'m',this.value)"> 分</label><button onclick="move(${i},-1)" aria-label="上移" ${i===0?'disabled':''}>↑</button><button onclick="move(${i},1)" aria-label="下移" ${i===rr.length-1?'disabled':''}>↓</button><button onclick="transfer(${i})">改日</button><button onclick="removeAt(${i})" aria-label="刪除">${icon('close')}</button></div></div></div>`).join('')||'<p class="empty">今天尚未加入停靠點。可從一日提案整組加入。</p>'}</div>
  <section class="planright"><div class="actions"><button class="outline" onclick="walkDay(this)">更新步行路線</button><button class="outline" onclick="sketch()">離線路線</button></div><div class="trip">${audit(rr)}</div><div class="summary"><small>${rr.length} 站　／　含站間交通</small><h2>${rr.length?d.start+' — '+rr.at(-1).end:'時間待填'}</h2><p>共 ${hm(tot)}　·　移動 ${hm(rr.reduce((s,r)=>s+r.leg,0))}</p></div>

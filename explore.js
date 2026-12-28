@@ -8,17 +8,15 @@ async function lookup(id,k){
  if(!p.xy)return
  box.innerHTML='查詢 1.5 公里內的'+services[k]+'…'
  try{
- if(!lookups.has(key)){
+ if(!lookups.has(key)||Date.now()-lookups.get(key).at>300000){
  let tag=['[amenity=pharmacy]','[amenity=toilets]','[amenity~"^(luggage_locker|left_luggage)$"]','[shop=supermarket]'][k]
  let q='[out:json][timeout:12];nwr'+tag+'(around:1500,'+p.xy.join(',')+');out center 80;'
- let res=await fetch('https://overpass-api.de/api/interpreter?data='+enc(q),{signal:AbortSignal.timeout(16000)})
- if(!res.ok)throw Error()
- let data=await res.json()
- lookups.set(key,data.elements.map(x=>({xy:[(x.center||x).lat,(x.center||x).lon],n:x.tags.name||services[k],fee:x.tags.fee})).filter(x=>x.xy.every(Number.isFinite)).sort((a,b)=>dist(p,a)-dist(p,b)).slice(0,8))
+ let data=await remoteJSON('https://overpass-api.de/api/interpreter?data='+enc(q)),checked=travelLabel(data)
+ lookups.set(key,{at:Date.now(),checked,items:data.elements.map(x=>({xy:[(x.center||x).lat,(x.center||x).lon],n:x.tags.name||services[k],fee:x.tags.fee})).filter(x=>x.xy.every(Number.isFinite)).sort((a,b)=>dist(p,a)-dist(p,b)).slice(0,8)})
  }
  if(box!==$('#localPlaces')||box.dataset.key!==key)return
- found=lookups.get(key)
- box.innerHTML=found.map((x,i)=>`<div class="near"><div><b>${esc(x.n)}</b> · ${km(dist(p,x))} 直線 ${x.fee==='yes'?'需付費':''}<br>${link(gm({q:x.xy.join(',')}),'地圖')}　${link(directions(p,{q:x.xy.join(',')},'walking'),'步行')}</div>${act('加入 '+date(state.day),'addFacility('+i+')')}</div>`).join('')||'附近未查到資料，請用上方 Google 地圖確認。'
+ found=lookups.get(key).items;box.dataset.checked=lookups.get(key).checked
+ box.innerHTML='<p>'+esc(box.dataset.checked||'本次查詢快取')+'</p>'+(found.length?found.map((x,i)=>`<div class="near"><div><b>${esc(x.n)}</b> · ${km(dist(p,x))} 直線 ${x.fee==='yes'?'需付費':''}<br>${link(gm({q:x.xy.join(',')}),'地圖')}　${link(directions(p,{q:x.xy.join(',')},'walking'),'步行')}</div>${act('加入 '+date(state.day),'addFacility('+i+')')}</div>`).join(''):'附近未查到資料，請用上方 Google 地圖確認。')
  }catch{if(box.dataset.key===key)box.textContent='地圖資料暫時無法載入，請用上方 Google 地圖查詢。'}
 }
 function addFacility(i){
