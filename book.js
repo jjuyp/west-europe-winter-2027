@@ -1,6 +1,6 @@
 function book(){
  root.innerHTML=heading('FIELD NOTES　/　2027','旅行手帖','住宿區域、城鎮散步與最初的交通規劃。這裡保留舊版手帖供比對，實際安排請看「我的行程」。')+`<div class="wrap content book"><h2>五個住宿據點</h2>
- ${old.H.map(([range,n,q,d])=>`<div class="stay"><b>${n}</b><span>${range}</span><div>${esc(d)}　${link(gm({q}),'看位置')}</div></div>`).join('')}<p class="muted">以上為原案，未查即時房價或訂房。若比利時順延，盧森堡多住一晚，阿姆斯特丹少住一晚。</p>
+ ${old.H.map(([range,n,q,d])=>`<div class="stay"><b>${n}</b><span>${range}</span><div>${esc(d)}　${link(gm({q}),'看位置')}</div></div>`).join('')}<p class="muted">${esc(privateText.bookNote)}</p>
  <h2>22 個目的地</h2><div class="grid idea">${old.C.map((c,i)=>`<button class="card body" onclick="cityBox(${i})"><div class="photo"><img src="old/photos/${i}.webp" loading="lazy" decoding="async" alt="${c.photo[0][1]}"><span>${c.ct}</span></div><div class="copy"><h3>${c.name}</h3><p>${c.title}</p></div></button>`).join('')}</div>
  <h2>原版逐日交通與備案</h2><p>這是早期方案，時刻與活動可能有變動。比荷段先後次序與目前草稿不同，請依實際出發日期重新查票。</p>
  ${old.D.map((d,i)=>`<details><summary>${date(i)}　${d.name}</summary>${d.steps.map(([t,v,n])=>`<div class="stay"><b>${t}</b><small>${v}</small><span>${esc(n)}</span></div>`).join('')}<p>${esc(d.note)}</p><p>備案　${esc(d.alt)}</p><div class="actions">${d.refs.map(k=>old.S[k]?link(old.S[k][1],old.S[k][0]):'').join('')}</div></details>`).join('')}<button class="outline wide" onclick="sources()">所有交通與資料來源</button></div>`

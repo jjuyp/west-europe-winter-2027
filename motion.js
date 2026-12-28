@@ -9,7 +9,7 @@ function searchText(p){
  return cache.get(p)
 }
 const panoramas=[
- ['cover','從美因河畔，到荷蘭水鄉','法蘭克福 → 阿姆斯特丹','WESTERN EUROPE'],
+ ['cover',privateText.heroTitle,privateText.heroCaption,'WESTERN EUROPE'],
  [1,'走進城牆裡的冬日','羅滕堡 · 半木造老城','DEUTSCHLAND'],
  [7,'沿著小威尼斯慢慢走','科爾馬 · 阿爾薩斯','FRANCE'],
  [11,'在山谷間仰望古堡','維安登 · 烏爾河谷','LUXEMBOURG'],
@@ -20,7 +20,7 @@ function panorama(){
  let j=countries.indexOf(country)+1,[file,title,caption,tag]=panoramas[j]
  return `<section class="hero"><img fetchpriority="high" class="scenery" alt="" src="old/${j?'photos/'+file:'cover'}.webp"><div class="wrap">
  <small>WINTER 2027 <i></i> ${tag}</small><h1>${title}</h1><p>${caption}</p>
- <div class="herofoot">${icon('cal',16)} 1 月 29 日 — 2 月 14 日 <span>17 天 · 5 國 · 3 人</span></div>
+ <div class="herofoot">${icon('cal',16)} ${esc(privateText.heroFoot)} <span>${esc(privateText.heroMeta)}</span></div>
  <div class="turn"><button aria-label="上一個國家" onclick="turn(-1)">←</button><b>${j?pad(j)+' / 05　'+country:'五國全覽'}</b><button aria-label="下一個國家" onclick="turn(1)">→</button></div></div></section>`
 }
 function turn(d){region(countries[(countries.indexOf(country)+1+d+6)%6-1]||'');document.querySelectorAll('.turn button')[d>0?1:0].focus({preventScroll:true})}

@@ -9,8 +9,8 @@ function items(ids,car=false){return ids.trim()?ids.trim().split(/\s+/).map(s=>{
 const newDay=([title,note,start,ids,night])=>({title,note,start,list:items(ids),night})
 let state={days:base.map(newDay),day:1,fav:[]},page=0,country='',town='',cat='',query='',favorite=false,mapOn=false,limit=12,routeType='',map=null,markers={},backup,tm,saveFail=false
 function valid(o){return !!o&&Array.isArray(o.days)&&o.days.length===17&&Number.isInteger(o.day)&&o.day>=0&&o.day<17&&Array.isArray(o.fav)&&o.fav.every(i=>Object.hasOwn(db,i))&&o.days.every(d=>[d.title,d.note,d.night].every(v=>typeof v==='string')&&/^([01]\d|2[0-3]):[0-5]\d$/.test(d.start)&&Array.isArray(d.list)&&d.list.every(x=>(Object.hasOwn(db,x.id)||x.id==='manual'&&typeof x.label==='string')&&Number.isInteger(x.m)&&x.m>=0&&x.m<=1440&&['auto','walk','car','transit'].includes(x.mode)&&(x.leg==null||Number.isInteger(x.leg)&&x.leg>=0&&x.leg<=1440)))}
-try{let s=JSON.parse(localStorage.getItem(key));if(valid(s))state=s}catch{saveFail=true}
-function save(){if(eventDate!=='')eventDate=String(state.day);if(typeof cloudSaveLocal==='function'&&cloudSaveLocal())return;try{localStorage.setItem(key,JSON.stringify(state));saveFail=false}catch{saveFail=true}}
+// Legacy unscoped browser data is not loaded automatically. Owner may explicitly import a JSON backup.
+function save(){if(eventDate!=='')eventDate=String(state.day);if(typeof cloudSaveLocal==='function'&&cloudSaveLocal())return;saveFail=true;notice('私人行程尚未連線，請重新整理')}
 const day=()=>state.days[state.day],place=x=>x.id==='manual'?{n:x.label,en:'自訂項目',q:x.point?.join(',')||x.label,xy:x.point,t:'自訂',g:'自訂'}:db[x.id]
 function notice(msg){clearTimeout(tm);$('#toast').textContent=msg;$('#toast').classList.add('on');tm=setTimeout(()=>$('#toast').classList.remove('on'),3200)}
 function modal(html){pop.innerHTML=`<button aria-label="關閉" class="x" onclick="pop.close()">${icon('close',21)}</button>${html}`;if(!pop.open)pop.showModal();pop.scrollTop=0;enter(pop)}

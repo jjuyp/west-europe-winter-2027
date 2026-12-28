@@ -68,10 +68,7 @@ function restore(){if(!confirm('以原始草稿取代當日內容？'))return;ch
 function ideas(){
  let arr=routes.map((x,i)=>[...x,i]).filter(x=>(!routeType||x[4]===routeType)&&(!country||items(x[3]).some(y=>db[y.id].c===country)))
  root.innerHTML=heading('DAY TRIPS　/　54 ROUTES','一日提案','從五條驚喜散步、冬季追雪到整日小旅行。點開看停靠順序，再選擇加入哪一天。')+`<div class="wrap content">
- <details class="compare" open><summary>比利時、荷蘭的天數會太多嗎？</summary>
- <p>建議保留目前安排。2/6 到 2/12 共七個遊覽日，布魯塞爾和安特衛普都含移動，荷蘭真正能自由安排的只有兩天。若更想看森林與河谷，可以移一天給盧森堡。</p>
- <div class="two"><div><b>A　保留荷蘭彈性日</b><p>2/6 進比利時，2/9 經安特衛普抵荷，2/10 跟團。2/11 沙丘、城堡、台夫特三選一，2/12 阿姆斯特丹。</p><button class="outline" onclick="blockPreview(0)">預覽原案</button></div>
- <div><b>B　盧森堡多一天</b><p>2/6 搭公車去小瑞士。比利時順延一天，2/10 下午入荷，2/11 跟團，2/12 運河。先確認團期能改。</p><button class="outline" onclick="blockPreview(1)">預覽調整</button></div></div></details>
+ ${privateText.compareHTML}
  <div class="tools"><select aria-label="提案國家" onchange="country=this.value;ideas()">${options([['','全部國家'],...countries.map(c=>[c,c])],country)}</select><select aria-label="提案類型" onchange="routeType=this.value;ideas()">${options([['','全部提案'],...['驚喜','一日遊','追雪','自駕','散步'].map(c=>[c,c])],routeType)}</select><span>${arr.length} 條路線</span></div>
  <div class="grid idea">${arr.map(([title,note,start,ids,type,i])=>{let a=items(ids).map(place),hero=a.find(x=>x.g!=='交通')||a[0];return `<button class="card body" onclick="routeBox(${i})"><div class="photo"><img src="${hero.img}" alt="${esc(hero.sample||hero.n)}" loading="lazy" decoding="async"><span>${type} · ${hero.c}</span></div><div class="copy"><small>${start}　/　${a.length} 站</small><h3>${esc(title)}</h3><p>${esc(note)}</p><strong>預覽並加入 →</strong></div></button>`}).join('')||'<p>這個組合沒有提案，請改選其他類型。</p>'}</div></div>`
 }
@@ -87,8 +84,8 @@ function targetInfo(){let i=+$('#target').value;$('#targetInfo').textContent='�
 function applyRoute(i,replace){let j=+$('#target').value,r=buildRoute(i);if(replace&&!confirm('替換 '+date(j)+' 的景點、標題與備註？住宿保留。'))return;checkpoint();state.day=j;if(replace)Object.assign(day(),r);else day().list.push(...r.list);save();go(3);notice('已加入 '+date(j))}
 function blockPreview(b){
  let block=base.slice(8,14).map(newDay)
- if(b){block.pop();block[2].note=block[2].note.replace('週一店休較多，','');block.unshift({...buildRoute(29),night:'盧森堡市'})}
- modal(`<div class="pad"><small>2/6 — 2/11　／　替換預覽</small><h2>${b?'在盧森堡多留一天':'保留荷蘭彈性日'}</h2>${block.map((d,i)=>`<p>${date(i+8)}　${esc(d.title)}<br><small>宿　${esc(d.night)}</small></p>`).join('')}<p>這六天的自訂內容會被取代。住宿及團期需另行確認。其他日期不變。</p><button id="swap" class="main wide">確認替換這六天</button></div>`)
+ if(b){block.pop();block[2].note=block[2].note.replace(privateText.blockNote,'');block.unshift({...buildRoute(29),night:privateText.blockNight})}
+ modal(`<div class="pad"><small>${esc(date(8))} — ${esc(date(13))}　／　替換預覽</small><h2>${b?privateText.blockLabels[1]:privateText.blockLabels[0]}</h2>${block.map((d,i)=>`<p>${date(i+8)}　${esc(d.title)}<br><small>宿　${esc(d.night)}</small></p>`).join('')}<p>這六天的自訂內容會被取代。住宿及團期需另行確認。其他日期不變。</p><button id="swap" class="main wide">確認替換這六天</button></div>`)
  $('#swap').onclick=()=>{checkpoint();block.forEach((d,i)=>d.settings={variants:state.days[i+8].settings?.variants});state.days.splice(8,6,...block);state.day=8;save();go(3)}
 }
 
