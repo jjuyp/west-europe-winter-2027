@@ -1,4 +1,4 @@
-function shortcuts(){return '<div class="wrap shortcuts">'+[['景點探索','go(0)'],['附近還有什麼','openNear()'],['市集與節慶','go(5)'],['冬季活動日曆','calendarDay(state.day)'],['每日驚喜','daily()'],['原始方案與 A/B 比較','compareDay()'],['旅行手冊','go(4)']].map(([s,f])=>act(s,f)).join('')+'</div>'}
+function shortcuts(){return '<div class="wrap shortcuts">'+[['住宿區域','stayGuide()'],['景點探索','go(0)'],['附近還有什麼','openNear()'],['市集與節慶','go(5)'],['冬季活動日曆','calendarDay(state.day)'],['每日驚喜','daily()'],['原始方案與 A/B 比較','compareDay()'],['旅行手冊','go(4)']].map(([s,f])=>act(s,f)).join('')+'</div>'}
 function roots(i=state.day){return state.days[i].list.map(place).filter(p=>p.xy&&p.id)}
 function openNear(){let p=roots()[0]||state.fav.map(id=>db[id]).find(p=>p.xy);if(p)nearPanel(p.id);else notice('請從景點詳情選擇附近探索，或先加入有座標的景點')}
 const services=['藥局','公共廁所','行李寄放','超市']

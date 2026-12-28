@@ -20,6 +20,7 @@ function drawMap(data,plan=false){
  if(!window.L||!pins.length){$('#map').hidden=true;return}
  markers={};map=L.map('map',{scrollWheelZoom:false,preferCanvas:true}).fitBounds(pins.map(x=>x.xy),{padding:[30,30],maxZoom:15})
  const view=map
+ attachStays(view)
  let tiles=L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'}).addTo(view)
  tiles.once('tileerror',()=>{if(map!==view)return;view.removeLayer(tiles);let alt=L.tileLayer('https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}.png',{attribution:'© OpenStreetMap © CARTO'}).addTo(view);alt.once('tileerror',()=>{note.textContent='底圖未能載入，目前僅顯示相對位置。點選地點後可開 Google 地圖。'})})
  if(plan)rows(day()).forEach(r=>{if(r.a?.xy&&r.p.xy)L.polyline(r.road?.geom?.map(([x,y])=>[y,x])||[r.a.xy,r.p.xy],{color:'#c15432',weight:3,dashArray:r.road?null:'6 6'}).addTo(view)})

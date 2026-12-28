@@ -1,8 +1,8 @@
 function transport(rr){
  let modesT=['直達巴士','火車','短租自駕'],c=config()
  let arr=modesT.map((name,i)=>({name,i,cost:c['fare'+i]===undefined?null:c['fare'+i]*(i===2?1:3),ok:i===2||(!c['changes'+i]||(i===1&&c['changes'+i]===1&&c['gap'+i]>=20))}))
- return `<h2>三人交通比較</h2><p>每一天可比較一段主要交通。輸入查得的票價及分鐘，巴士限直達，火車最多一次轉乘且至少留 20 分。</p><div class="fields">${field('出發地','from','config()','text',rr[0]?.p.t||'')}${field('目的地','to','config()','text',rr.at(-1)?.p.t||'')}</div>
- ${link(directions({q:c.from||rr[0]?.p.t||day().title},{q:c.to||rr.at(-1)?.p.t||day().title}),'查路線')}　${link('https://www.flixbus.com/','FlixBus')}　${link('https://int.bahn.de/en','DB')}　${link('https://www.sncf-connect.com/','SNCF')}　${link('https://www.belgiantrain.be/','SNCB')}　${link('https://www.ns.nl/en','NS')}
+ return `<h2>三人交通比較</h2><p>每一天可比較一段主要交通。輸入查得的票價及分鐘，巴士限直達，火車最多一次轉乘且至少留 20 分。</p><div class="fields">${field('出發地','from','config()','text',mapTarget(rr[0]?.p))}${field('目的地','to','config()','text',mapTarget(rr.at(-1)?.p))}</div>
+ ${(c.from?.trim()||rr[0])&&(c.to?.trim()||rr.length>1)?link(directions(c.from?.trim()?{q:c.from}:rr[0].p,c.to?.trim()?{q:c.to}:rr.at(-1).p),'查路線'):'請先填寫起點與終點'}　${link('https://www.flixbus.com/','FlixBus')}　${link('https://int.bahn.de/en','DB')}　${link('https://www.sncf-connect.com/','SNCF')}　${link('https://www.belgiantrain.be/','SNCB')}　${link('https://www.ns.nl/en','NS')}
  ${arr.map(({name,i,cost,ok})=>`<section><h3>${name} · ${cost==null?'待填':money(cost)} ${ok?'':'｜不符轉乘偏好'}</h3><div class="fields">${field(i===2?'全車含油、停車 €':'每人 €','fare'+i,'config()','number')}${field('總分鐘','mins'+i,'config()','number')}${i===2?'':field('轉乘次數','changes'+i,'config()','number')+field('轉乘間隔（分）','gap'+i,'config()','number')}</div></section>`).join('')}`
 }
 function money(n){return '€'+n.toFixed(2)+(trip().rate?' ／ NT$'+Math.round(n*trip().rate).toLocaleString():'')}
