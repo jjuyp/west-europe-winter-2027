@@ -98,3 +98,69 @@ button:not(.leaflet-control),.tools select,input,.add{min-height:44px}
  .stayAtlas{scroll-margin-top:8px}
 }
 .zoneLabel{font:600 12px system-ui;color:#153936;background:#fffdf5;padding:3px;border:0;box-shadow:0 1px 5px #0002;pointer-events:none}
+/* Field guide · 4.4.1 */
+#root .shortcuts{align-items:center;justify-content:flex-end;padding:1px 0}
+#root .shortcuts button{flex:0 0 auto;font-size:14px}
+.demoNote{margin-right:auto;color:#465f5b;white-space:nowrap;letter-spacing:.02em}
+#root .head figcaption,#root .head figcaption a{color:white;font:12px/1.6 system-ui}
+#root .head figcaption{background:#112e30e8}
+[data-chapter="1"] .head{padding:32px 0 24px 44%}
+[data-chapter="1"] .head figure{inset:0 auto 0 0;width:40%}
+#results .meal .foodlabel{display:block;padding:0 46px 0 14px;line-height:32px}
+#results .meal .foodlabel:before{content:"";display:inline-block;vertical-align:middle;width:23px;height:26px;margin-right:8px;background:center/contain no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 30' stroke='%23894228' fill='none' stroke-width='1.6' stroke-linecap='round'%3E%3Cpath d='M4 3v7q4 7 8 0V3M8 3v24M22 27V3q-7 6-6 14h6'/%3E%3C/svg%3E")}
+#results .meal:nth-child(3n) {background:#fffcf5}
+#results .meal .copy b{color:#8a412b;font-size:15px}
+#results .meal .copy p{line-height:1.75}
+[data-chapter="2"] .head{isolation:isolate;padding:54px 5%;background:#153536;color:white}
+[data-chapter="2"] .head figure{inset:0;z-index:-1}
+[data-chapter="2"] .head figure:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#102829f7,#102829aa 42%,transparent 80%);pointer-events:none}
+[data-chapter="2"] .head figcaption{z-index:2}
+[data-chapter="2"] .head p,[data-chapter="2"] .head h1,[data-chapter="2"] .head small{color:white;max-width:30em}
+#root .head.compact,[data-chapter="4"] .head,[data-chapter="5"] .head{padding:18px 24px;min-height:0;display:flex;flex-wrap:wrap;align-items:center;gap:8px 22px;background:#efe8d9;border-left:5px solid var(--rust)}
+#root .head.compact h1,[data-chapter="4"] .head h1,[data-chapter="5"] .head h1{font-size:30px;margin:0}
+#root .head strong,[data-chapter="5"] .head button{margin-left:auto}
+[data-chapter="4"] .head p,[data-chapter="5"] .head p{margin:0;flex-basis:100%;order:4}
+#root[data-chapter="3"] .head{background:#173f40;color:white;border-left-color:#dca46b}
+#root[data-chapter="3"] .head :is(h1,small){color:#ffedca}
+[data-chapter="5"] .head{background:#f2e6e8;border-bottom:2px dashed #b38392}
+#root[data-chapter="6"] .head{background:none;border-left:0;padding-inline:0;border-bottom:3px double #829790}
+.firstStop{background:linear-gradient(110deg,#e0ebe6,#f8f4e6);padding:24px;margin:12px 0;border-left:4px solid #255558}
+.firstStop h3{font-size:24px;margin:4px 0}
+.firstStop button:first-child{color:white;background:#164644}
+@media(min-width:960px){
+ #results .grid .meal:first-child{grid-column:span 2}
+ #results .grid .meal:first-child .copy{display:grid;grid-template-columns:1fr 1fr;gap:8px 24px}
+ #results .grid .meal:first-child .copy p{grid-area:1/2/3/3;margin:0;border-left:1px solid #ccab90;padding-left:20px}
+}
+@media(max-width:920px){
+ #root .shortcuts{justify-content:flex-start;flex-wrap:wrap;gap:0 10px}
+ #root .shortcuts button{padding:0 4px;font-size:14px}
+ .demoNote{width:100%;font-size:12px;padding:4px 0 0}
+ .bar nav{scrollbar-width:thin;gap:20px}
+}
+@media(max-width:640px){
+ #root .head{margin-top:8px}
+ [data-chapter="1"] .head{padding:0 0 10px}
+ [data-chapter="1"] .head figure{width:100%}
+ [data-chapter="2"] .head{padding:20px 15px 40px}
+ [data-chapter="2"] .head figure{position:absolute;height:100%}
+ [data-chapter="2"] .head figure:after{background:#1028299e}
+ #root .head.compact,[data-chapter="4"] .head,[data-chapter="5"] .head{padding:12px;flex-direction:row;gap:5px 10px}
+ #root .head.compact h1,[data-chapter="4"] .head h1,[data-chapter="5"] .head h1{font-size:22px}
+ #root .head small{font-size:11px}
+ #root .head:not(.compact):not(:has(figure)) small{width:100%}
+ .firstStop{padding:14px}
+ .firstStop h3{font-size:20px}
+ .firstStop .actions{gap:6px}
+ .firstStop button{padding-inline:8px}
+}
+.bar nav[data-compact] button b{display:none}
+@media(max-width:760px){
+ .bar nav[data-compact]{gap:0;justify-content:space-between}
+ .bar nav[data-compact] button{flex:1 0 44px;padding-inline:0}
+ .bar nav[data-compact] button span{display:none}
+ .bar nav[data-compact] button b{display:inline;font-weight:inherit}
+ #root .shortcuts{gap:0 3px;justify-content:space-between}
+ #root .shortcuts button{padding:0 1px;font-size:13px}
+ #root .head figcaption{padding:4px 6px}
+}

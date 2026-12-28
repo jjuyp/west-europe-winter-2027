@@ -94,18 +94,49 @@ function mapTarget(p){
  const name=raw.replace('Mont des Arts view Brussels','Mont des Arts Brussels').replace('MAS rooftop panorama Antwerp','Museum aan de Stroom Antwerp').replace('Julianabrug Zaandijk windmills view Zaanse Schans','Julianabrug Zaandijk')
  return !nation||name.toLowerCase().includes(nation.toLowerCase())?name:name+', '+nation
 }
-const features=[null,[143,'科爾馬室內市集'],[222,'維安登城堡'],[302,'阿姆斯特丹 · 丹拉克水岸'],[190,'盧森堡 · 科尼什步道'],[255,'布魯塞爾大廣場'],[0,'法蘭克福 · 羅馬人廣場']]
 function chapter(){
  root.dataset.chapter=page
- if(!page)return
- const [idx,caption]=features[page],spot=publicCatalog[idx]
- let headingBox=root.querySelector('.head')
- if(!headingBox){
-  headingBox=document.createElement('section')
-  headingBox.className='wrap head compact'
-  headingBox.innerHTML='<small>'+ (page===3?'DAILY ITINERARY':'FIELD NOTES')+'</small><h1>'+(page===3?'一天的步調':'出發前的準備')+'</h1>'
-  root.querySelector('.shortcuts').after(headingBox)
+ const bar=root.querySelector('.shortcuts')
+ for(const button of bar.querySelectorAll('button')){
+  if(['景點探索','市集與節慶','旅行手冊'].includes(button.textContent))button.remove()
  }
- headingBox.insertAdjacentHTML('beforeend','<figure><img src="'+esc(spot.img)+'" alt="'+caption+'"><figcaption>'+link(spot.credit,caption)+'</figcaption></figure>')
+ if(!nav.dataset.compact){
+  nav.dataset.compact='true'
+  tabs.forEach((button,i)=>{
+   button.setAttribute('aria-label',pages[i])
+   button.innerHTML='<span>'+pages[i]+'</span><b aria-hidden="true">'+['景點','美食','提案','行程','手冊','節慶','工具'][i]+'</b>'
+  })
+  markTab()
+ }
+ const guest=!window.__westBootstrap&&!window.__westMember
+ if(guest){
+  const demo=document.createElement('small')
+  demo.className='demoNote'
+  demo.textContent='訪客示範 · '+state.days.length+' 天｜日期僅供試排，不會儲存'
+  bar.prepend(demo)
+ }
+ if(!page)return
+ let head=root.querySelector('.head')
+ if(!head){
+  head=document.createElement('section')
+  head.className='wrap head compact'
+  head.innerHTML=page===3?'<small>DAY '+pad(state.day+1)+'　/　'+state.days.length+'</small><h1>'+esc(date(state.day))+'</h1><strong>'+day().list.length+' 站</strong>':'<small>FIELD NOTES</small><h1>出發前的準備</h1>'
+  bar.after(head)
+ }
+ if(page===1||page===2){
+  const food=page===1,spot=publicCatalog[food?3:30]
+  const credit=food?link(spot.credit,'小市場 · Eva Kröcher')+'　'+link('https://creativecommons.org/licenses/by-sa/2.5/','CC BY-SA 2.5') : link(spot.credit,'羅滕堡 · Berthold Werner · 公有領域')
+  head.insertAdjacentHTML('beforeend','<figure><img src="'+(food?'hall':'rooftops')+'.webp" alt="'+esc(spot.n)+'"><figcaption>'+credit+' · 裁切</figcaption></figure>')
+ }
+ if(page===5)head.insertAdjacentHTML('beforeend','<button class="main" onclick="calendarDay(state.day)">查看活動日曆 ↗</button>')
+ if(page===4){
+  const total=state.days.reduce((n,d)=>n+d.list.length,0)
+  head.insertAdjacentHTML('beforeend','<strong>'+state.days.length+' 天　/　'+total+' 站</strong>')
+  root.querySelectorAll('.trip > details').forEach((item,i)=>{
+   const d=state.days[i]
+   if(!d||d.list.length)return
+   item.querySelectorAll(':scope > p').forEach(p=>{if(!p.textContent.trim()||p.textContent.trim()==='住宿')p.remove()})
+   item.querySelector('summary').insertAdjacentHTML('afterend','<div class="firstStop"><small>DAY '+pad(i+1)+'</small><h3>這一天，想從哪裡開始？</h3><p>在景點卡按「加入」，回到手冊就能看到停留時間與路線。</p><div class="actions">'+act('挑選第一站','chooseDay('+i+');go(0)')+act('看一日提案','chooseDay('+i+');go(2)')+'</div></div>')
+  })
+ }
 }
-
