@@ -46,7 +46,7 @@ function frame(t){
  raf=p.done?0:requestAnimationFrame(frame)
 }
 function aim(snap=false){
- let button=tabs[page],end=button.offsetLeft+(button.offsetWidth-32)/2,t=performance.now()
+ let button=tabs[page===4?6:page],end=button.offsetLeft+(button.offsetWidth-32)/2,t=performance.now()
  if(!snap&&segment?.end===end)return
  cancelAnimationFrame(raf)
  let p=segment?at(t):null
@@ -54,8 +54,8 @@ function aim(snap=false){
  frame(segment.x===end?t+260:t)
 }
 function markTab(){
- tabs.forEach((b,i)=>{b.classList.toggle('active',page===i);if(page===i)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')})
- if(tabs[page])nav.scrollLeft=tabs[page].offsetLeft-nav.offsetLeft-(nav.clientWidth-tabs[page].offsetWidth)/2;aim()
+ tabs.forEach((b,i)=>{b.classList.toggle('active',(page===4?6:page)===i);if((page===4?6:page)===i)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')})
+ if(tabs[page===4?6:page])nav.scrollLeft=tabs[page===4?6:page].offsetLeft-nav.offsetLeft-(nav.clientWidth-tabs[page===4?6:page].offsetWidth)/2;aim()
 }
 window.addEventListener('resize',()=>aim(true))
 document.fonts.ready.then(()=>aim(true))

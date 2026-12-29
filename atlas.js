@@ -38,6 +38,10 @@ function attachStays(view){
  panel.className='stayAtlas'
  panel.innerHTML='<button class="outline" id="staySwitch" aria-expanded="false">推薦住宿區域 ＋</button><div hidden><select aria-label="住宿城市">'+neighbourhoods.map(([city,en],i)=>'<option value="'+i+'">'+city+' · '+en+'</option>').join('')+'</select><div class="choices"></div><div class="stayInfo" aria-live="polite"></div></div>'
  view.getContainer().before(panel)
+ if(page===3){
+  panel.replaceChildren(action46('在地圖查看推薦住宿區域',()=>{pop.close();stayGuide()}))
+  return
+ }
  const [toggle,box]=panel.children, [select,choices,info]=box.children
  select.selectedIndex=Math.max(0,countries.indexOf(country||day().list.map(place).find(p=>p.c)?.c))
  let previous,areas=[]
@@ -116,6 +120,9 @@ function chapter(){
    button.setAttribute('aria-label',pages[i])
    button.innerHTML='<span>'+pages[i]+'</span><b aria-hidden="true">'+['景點','美食','提案','行程','手冊','節慶','工具'][i]+'</b>'
   })
+  tabs[4].innerHTML='<span>每日驚喜</span><b aria-hidden="true">驚喜</b>'
+  tabs[4].setAttribute('aria-label','每日驚喜')
+  tabs[4].onclick=surprise46
   markTab()
  }
  const guest=!window.__westBootstrap&&!window.__westMember
@@ -130,7 +137,7 @@ function chapter(){
   const foot=root.querySelector('.herofoot')
   foot.replaceChildren(foot.querySelector('button'))
   foot.insertAdjacentHTML('afterbegin','<button onclick="openAtlas()">Google 地圖 ↗</button>')
-  moveTools(root.querySelector('.hero .wrap'),['附近還有什麼','每日驚喜'])
+
   return
  }
  let head=root.querySelector('.head')
@@ -141,6 +148,7 @@ function chapter(){
   bar.after(head)
  }
  if(page===2){
+  routeActions46()
   root.querySelector('[aria-label="提案國家"]').onchange=function(){country=this.value;render()}
   root.querySelector('[aria-label="提案類型"]').onchange=function(){routeType=this.value;render()}
  }
@@ -149,7 +157,11 @@ function chapter(){
   arrangePlanner()
  }
  if(page===3)moveTools(head,['原始方案與 A/B 比較','住宿區域'])
- if(page===6)moveTools(head,['附近還有什麼','每日驚喜','住宿區域','冬季活動日曆'])
+ if(page===6){
+  plannerEvents=new AbortController()
+  head.remove()
+  tools46()
+ }
  if(page===1)head.insertAdjacentHTML('beforeend','<button class="main" onclick="openAtlas()">Google 地圖 ↗</button>')
  if(page===1||page===2){
   const food=page===1,spot=publicCatalog[food?3:30]
@@ -158,6 +170,7 @@ function chapter(){
  }
  if(page===5)head.insertAdjacentHTML('beforeend','<button class="main" onclick="calendarDay(state.day)">查看活動日曆 ↗</button>')
  if(page===4){
+  head.append(action46('回旅行工具',()=>go(6)))
   const total=state.days.reduce((n,d)=>n+d.list.length,0)
   head.insertAdjacentHTML('beforeend','<strong>'+state.days.length+' 天　/　'+total+' 站</strong>')
   root.querySelectorAll('.trip > details').forEach((item,i)=>{
@@ -305,6 +318,7 @@ function arrangePlanner(){
   }
   window.addEventListener('resize',measure,{signal:plannerEvents.signal})
  }
+ planExtras46(right,left)
  const cards=[...left.querySelectorAll('.stop')]
  if(cards.length<2)return
  cards[0].insertAdjacentHTML('beforebegin','<p class="dragHint">拖曳整張卡片調整順序，手機可長按卡片或拖動站號。</p>')
@@ -436,4 +450,214 @@ function reorderDay(from,to){
   if(!stop.pause)prev=stop
  }
  refreshPlan()
+}
+
+function action46(label,run,cls='outline'){
+ const el=document.createElement('button')
+ el.type='button'
+ el.textContent=label
+ el.className=cls
+ el.onclick=run
+ return el
+}
+function routeActions46(){
+ const grid=root.querySelector('.grid.idea')
+ if(!grid)return
+ const dates=document.createElement('label')
+ dates.className='proposalDate'
+ dates.innerHTML='加入行程的日期<select aria-label="提案套用日期">'+dateOptions()+'</select>'
+ grid.before(dates)
+ const select=dates.querySelector('select')
+ for(const card of grid.querySelectorAll('button[onclick^="routeBox"]')){
+  const i=Number(card.getAttribute('onclick').match(/\d+/)[0])
+  const box=document.createElement('article')
+  box.className='proposal'
+  card.before(box)
+  card.querySelector('strong').textContent='查看停靠順序 ›'
+  card.onclick=()=>{routeBox(i);$('#target').value=select.value;targetInfo()}
+  const actions=document.createElement('div')
+  const run=replace=>applyProposal46(i,+select.value,replace)
+  const add=action46('',()=>run(false),'main'),replace=action46('替換當天',()=>run(true))
+  function sync(){add.textContent='加入 D'+pad(+select.value+1);replace.title='替換 '+date(+select.value)}
+  sync()
+  select.addEventListener('change',sync)
+  actions.append(add,replace)
+  box.append(card,actions)
+ }
+}
+function applyProposal46(i,j,replace){
+ const target=state.days[j],route=buildRoute(i)
+ if(!target||!route.list.length)return
+ if(replace&&!confirm('以「'+route.title+'」替換 '+date(j)+' 的 '+target.list.length+' 站、出發時間、標題與備註？住宿與其他日期保留，可復原。'))return
+ if(!replace&&route.list.some(s=>target.list.some(x=>x.id===s.id))&&!confirm('當天已有部分相同景點，仍要把整條路線接在最後嗎？'))return
+ checkpoint()
+ state.day=j
+ if(replace)Object.assign(target,route)
+ else target.list.push(...route.list)
+ save();go(3);notice(date(j)+(replace?' 已替換行程':' 已加入提案')+'，可復原')
+}
+applyRoute=(i,replace)=>applyProposal46(i,+$('#target').value,replace)
+
+function planExtras46(right,left){
+ const coords=day().list.map((x,i)=>({i,x,p:place(x)})).filter(a=>a.p?.xy&&!a.x.pause)
+ const nearbyButton=action46('附近還有什麼',()=>openStops46(),'nearFloat')
+ nearbyButton.innerHTML=icon('pin',19)+'附近還有什麼'
+ right.append(nearbyButton)
+ left.querySelectorAll('.stop').forEach((card,i)=>{
+  if(coords.some(a=>a.i===i)){
+   const button=action46('附近',()=>openStops46(i),'nearStop')
+   button.setAttribute('aria-label',place(day().list[i]).n+'附近還有什麼')
+   card.querySelector('.controls').append(button)
+  }
+ })
+ const details=right.querySelector('.dayDetails')
+ if(!details)return
+ const summary=details.querySelector('.summary h2')?.textContent||''
+ const warnings=details.querySelectorAll('.warn').length
+ const open=action46('',()=>{
+  modal('<div class="pad planSheet"><h2>行程摘要與提醒</h2></div>')
+  pop.querySelector('.planSheet').append(details)
+  details.hidden=false
+  const walk=details.querySelector('button[onclick^="walkDay"]')
+  if(walk)walk.onclick=()=>{pop.close();walkDay(walk)}
+  pop.addEventListener('close',()=>{details.hidden=true;if(right.isConnected)right.append(details)},{once:true})
+ },'summaryLink')
+ open.innerHTML='<b>'+esc(summary)+'</b><span>'+(warnings?warnings+' 則提醒 · ':'')+'查看完整摘要 ›</span>'
+ details.hidden=true
+ right.querySelector('.stats').after(open)
+}
+function openStops46(index){
+ const anchors=day().list.map((x,i)=>({i,p:place(x),x})).filter(a=>!a.x.pause&&a.p?.xy)
+ if(!anchors.length){
+  modal('<div class="pad"><h2>附近還有什麼</h2><p>先加入一個有座標的景點，就能從該站往周邊找。</p>'+act('探索景點','go(0)')+'</div>')
+  return
+ }
+ const chosen=anchors.find(a=>a.i===index)||anchors.at(-1)
+ modal('<div class="pad nearSheet"><small>'+esc(date(state.day))+'</small><h2>附近還有什麼</h2><label>從哪一站出發<select aria-label="附近探索起點">'+options(anchors.map(a=>[a.i,(a.i+1)+' · '+a.p.n]),chosen.i)+'</select></label><div class="nearFilters"><select aria-label="步行範圍"><option value="15">約 15 分內</option><option value="30">約 30 分內</option><option value="60">約 60 分內</option></select><select aria-label="附近分類"><option>全部</option><option>景點</option><option>美食</option><option>市集與活動</option></select></div><p class="nearCaption"></p><div class="nearChoices"></div><div class="nearServices"></div></div>')
+ const [anchor,range,kind]=pop.querySelectorAll('.nearSheet select')
+ anchor.value=String(chosen.i)
+ function list(){
+  const origin=anchors.find(a=>a.i===+anchor.value)
+  const matches=all.filter(p=>p.xy&&!p.archive&&!added(p.id)&&p.g!=='交通'&&eventAvailable(p,state.day)&&(!kind.selectedIndex||(kind.selectedIndex===1?!p.event&&p.g!=='餐飲':kind.selectedIndex===2?p.g==='餐飲':p.event||p.g==='市集')))
+   .map(p=>({p,d:dist(origin.p,p)})).filter(a=>a.d*17<=+range.value).sort((a,b)=>a.d-b.d)
+  pop.querySelector('.nearCaption').textContent=matches.length?matches.length+' 處可加入 · 依直線距離估算步行時間':'這個範圍沒有合適地點，可放大範圍或切換分類。'
+  const results=pop.querySelector('.nearChoices')
+  results.replaceChildren()
+  function more(offset){
+   for(const {p,d} of matches.slice(offset,offset+6)){
+    const row=document.createElement('div')
+    row.innerHTML=(p.img?'<img loading="lazy" alt="" src="'+esc(p.img)+'">':'')+'<div><b>'+esc(p.n)+'</b><small>'+esc(p.g)+' · '+km(d)+' · 約 '+Math.max(1,Math.ceil(d*17))+' 分</small>'+link(directions(origin.p,p,'walking'),'查步行路線')+'</div>'
+    row.append(action46('＋ 加入',()=>{
+     if(day().list[origin.i]!==origin.x||added(p.id)||!allowEvent(p,state.day))return
+     checkpoint()
+     const next=origin.i+1
+     day().list.splice(next,0,...items(p.id))
+     const following=day().list.slice(next+1).find(x=>!x.pause)
+     if(following)clearRoute(following)
+     pop.close();refreshPlan()
+     root.querySelectorAll('.stop')[next]?.scrollIntoView({block:'center'})
+     notice('已加在「'+origin.p.n+'」之後，可復原')
+    },'main'))
+    results.append(row)
+   }
+   if(offset+6<matches.length)results.append(action46('查看更多',e=>{e.currentTarget.remove();more(offset+6)}))
+  }
+  more(0)
+  const servicesBox=pop.querySelector('.nearServices')
+  servicesBox.replaceChildren()
+  if(origin.p.id)servicesBox.append(action46('找藥局、廁所、寄放行李與超市',()=>nearPanel(origin.p.id),'link'))
+  else servicesBox.innerHTML=around(origin.p.xy.join(','))
+ }
+ for(const input of [anchor,range,kind])input.onchange=list
+ list()
+}
+
+const drafts46=new WeakMap()
+function tools46(){
+ const area=root.querySelector('.content.trip')
+ if(!area)return
+ area.querySelectorAll(':scope > .actions')[1]?.append(action46('旅行手冊',()=>go(4)))
+ if(desk!==1||!window.L)return
+ const fields=area.querySelector('.fields')
+ if(!fields)return
+ const inputs=[...fields.querySelectorAll('input')]
+ const panel=document.createElement('div')
+ panel.className='transit46'
+ fields.after(panel)
+ panel.innerHTML='<div class="actions"><button>選出發地</button><button>選目的地</button><button class="link">交換起訖</button></div><select aria-label="從行程或景點中選擇位置"></select><div class="transitMap" aria-label="點地圖標記出發地與目的地"></div><p aria-live="polite"></p><div class="actions"><button class="main">套用起訖</button><span class="transportLink46"></span></div>'
+ const [a,b,flip,apply]=panel.querySelectorAll('button'),pick=panel.querySelector('select'),status=panel.querySelector('p')
+ const plotted=day().list.filter(x=>!x.pause).map(place).filter(p=>p.xy)
+ const points=[...plotted,...all.filter(p=>p.xy&&!p.archive&&!plotted.includes(p)).sort((x,y)=>String(x.t||'').localeCompare(y.t||'','zh-TW'))]
+ pick.innerHTML='<option value="">從當日行程或景點選取…</option>'+options(points.map((p,i)=>[i,(i<plotted.length?'當天 · ':'')+p.t+' · '+p.n]),-1)
+ let active=0
+ const view=L.map(panel.querySelector('.transitMap'),{scrollWheelZoom:false,doubleClickZoom:false}).setView([50.4,5.8],6)
+ plannerEvents.signal.addEventListener('abort',()=>view.remove(),{once:true})
+ L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'}).addTo(view).once('tileerror',()=>panel.querySelector('.transportLink46').textContent='底圖載入不完整，可從選單選取。')
+ const pins=L.layerGroup().addTo(view)
+ const values=drafts46.get(day())||inputs.map(input=>input.value.trim())
+ inputs.forEach((el,i)=>el.value=values[i])
+ function locate(q){
+  if(!q)return null
+  const p=points.find(p=>mapTarget(p)===q||p.n===q)
+  if(p)return p.xy
+  const xy=q.split(',').map(Number)
+  return xy.length===2&&Math.abs(xy[0])<=90&&Math.abs(xy[1])<=180?xy:null
+ }
+ function paint(fit){
+  if(drafts46.has(day()))apply.textContent='套用新起訖'
+  pins.clearLayers()
+  const coords=values.map(locate)
+  const valid=coords.filter(Boolean)
+  if(valid.length===2)L.polyline(valid,{dashArray:'6 7',weight:3,color:'#1473ce',interactive:false}).addTo(pins)
+  coords.forEach((xy,i)=>{
+   if(!xy)return
+   const mark=L.marker(xy,{draggable:true,title:i?'目的地':'出發地',icon:L.divIcon({className:'transitPin point'+i,html:i?'終':'起',iconSize:[34,34]})}).addTo(pins)
+   mark.on('dragend',()=>{active=i;chooseCoord(mark.getLatLng())})
+  })
+  if(fit&&valid.length)view.fitBounds(valid,{padding:[44,44],maxZoom:14,animate:false})
+  if(fit&&!valid.length&&plotted.length)view.fitBounds(plotted.map(p=>p.xy),{maxZoom:13,padding:[30,30]})
+  ;[a,b].forEach((el,i)=>{el.className=i===active?'main':'outline';el.setAttribute('aria-pressed',String(i===active))})
+  status.textContent='選好後請按「套用起訖」。點地圖設定'+(active?'目的地':'出發地')+'，也可拖曳圖釘。'+(valid.length===2?'直線約 '+km(dist({xy:valid[0]},{xy:valid[1]}))+'，虛線僅示意方位。':values.some((v,i)=>v&&!coords[i])?'手填地名尚未定位，可改用選單或點圖。':'')
+  apply.disabled=!values.every(Boolean)||values[0]===values[1]
+  panel.querySelector('.transportLink46').innerHTML=apply.disabled?'':link(directions({q:values[0]},{q:values[1]}),'Google 地圖查交通')
+ }
+ function choose(value,fit){
+  drafts46.set(day(),values)
+  values[active]=value
+  inputs[active].value=value
+  active=1-active
+  paint(fit)
+ }
+ function chooseCoord(pos){choose(pos.lat.toFixed(6)+','+pos.lng.toFixed(6),false)}
+ view.on('click',e=>chooseCoord(e.latlng))
+ a.onclick=()=>{active=0;paint(false)}
+ b.onclick=()=>{active=1;paint(false)}
+ flip.onclick=()=>{drafts46.set(day(),values);values.reverse();inputs.forEach((el,i)=>el.value=values[i]);paint(false)}
+ pick.onchange=()=>{if(pick.value!=='')choose(points[+pick.value].xy.join(','),true);pick.value=''}
+ inputs.forEach((el,i)=>{
+  el.onchange=null
+  el.oninput=()=>{drafts46.set(day(),values);values[i]=el.value.trim();active=i;paint(false)}
+ })
+ apply.onclick=()=>{
+  const y=window.scrollY
+  checkpoint()
+  drafts46.delete(day())
+  Object.assign(config(),{from:values[0],to:values[1]})
+  refreshPlan()
+  window.scrollTo({top:y,behavior:'instant'})
+  notice('已套用起訖，請依新路線核對票價與時間')
+ }
+ paint(true)
+}
+function surprise46(){
+ if(roots().length)return daily()
+ const candidates=sites.filter(p=>p.xy&&!p.archive&&p.g!=='交通'&&!added(p.id)&&eventAvailable(p,state.day)&&(!country||p.c===country))
+ if(!candidates.length)return notice('這個日期暫時沒有可推薦的景點')
+ let offset=Math.floor(Math.random()*candidates.length)
+ function show(){
+  const p=candidates[offset%candidates.length]
+  modal('<div class="pad trip"><small>'+esc(date(state.day))+' · '+esc(p.t)+'</small><h2>每日驚喜</h2>'+(p.img?'<img class="surprisePhoto" src="'+esc(p.img)+'" alt="">':'')+'<h3>'+esc(p.n)+'</h3><p>'+esc(p.d)+'</p><div class="actions"></div></div>')
+  pop.querySelector('.actions').append(action46('換一個',()=>{offset++;show()}),action46('看詳情',()=>detail(p.id)),action46('加入當天',()=>{pop.close();go(3);quick(p.id)},'main'))
+ }
+ show()
 }
