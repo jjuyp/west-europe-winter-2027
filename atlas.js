@@ -246,7 +246,7 @@ drawMap=function(data,plan=false){
  const found=last?positions.findIndex(i=>day().list[i]===last.item):-1
  satellite=found>=0&&last.satellite
  show(Math.max(0,found),found>=0&&last.explicit)
- if(plan&&!swap.hidden&&(last?last.overview:true))swap.click()
+ if(plan&&!swap.hidden&&(last?last.overview:true))swap.onclick()
 }
 const originalDetail=detail
 detail=function(id){
@@ -362,7 +362,7 @@ function bindDayDrag(card,from,cards){
   document.body.classList.remove('movingDay')
   card.classList.remove('movingStop')
   cards[to].classList.remove('dropAbove','dropBelow')
-  const block=e=>{e.preventDefault();e.stopImmediatePropagation()}
+  const block=e=>{if(e.isTrusted&&e.target.closest?.(".stop")){e.preventDefault();e.stopImmediatePropagation()}}
   document.addEventListener('click',block,{capture:true,once:true})
   setTimeout(()=>document.removeEventListener('click',block,true),240)
   if(commit&&to!==from&&card.isConnected){
