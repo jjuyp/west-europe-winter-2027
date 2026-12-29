@@ -28,7 +28,7 @@ button:not(.leaflet-control),.tools select,input,.add{min-height:44px}
 .head figcaption a{color:white;font-size:13px}
 .head.compact{min-height:145px}
 #root[data-chapter="1"]{--accent:#82422c;--rust:#8a3a23}
-#root[data-chapter="2"],#root[data-chapter="4"]{--accent:#345770;--rust:#774129}
+#root[data-chapter="2"],#root[data-chapter="4"]{--accent:#285445;--rust:#774129}
 #root[data-chapter="5"]{--accent:#773452;--rust:#853024}
 #root .section h2{display:flex;align-items:center;gap:12px}
 #root .section h2:before{content:"";width:5px;height:1em;background:var(--rust)}
@@ -243,70 +243,70 @@ dialog .gPreview{height:310px}
 .stop.dropBelow{box-shadow:0 5px #147064}
 .stop.justMoved{border-color:#13705f;background:#f0faf4}
 
-/* Winter 4.6 */
-:root{--paper:#f5f5f7;--ink:#1d1d1f;--accent:#0665c2;--rust:#485568;--line:#dfe2e7;--mute:#576171;--serif:-apple-system,BlinkMacSystemFont,"SF Pro Display","PingFang TC","Microsoft JhengHei",system-ui,sans-serif}
-body,button,input,select,textarea,.hero .herofoot button,#root h1,#root h2,#root h3,.bar .brand{font-family:var(--serif);letter-spacing:normal}
+/* Winter journal */
+:root{--paper:#eee7d7;--ink:#25352f;--accent:#164c43;--rust:#87432a;--line:#cdbf9f;--mute:#615f50;--serif:Georgia,"Songti TC","Noto Serif CJK TC","Noto Serif TC","PMingLiU",serif;--glass:#fff9e9bb;--brass:#ab793d}
+#root h1,#root h2,#root h3,.bar .brand{font-family:var(--serif);letter-spacing:normal}
 body{background:var(--paper);color:var(--ink)}
-header{border-top:0;border-bottom:1px solid #0000000a;background:#ffffffed;backdrop-filter:saturate(170%) blur(22px)}
+header{border-top:0;border-bottom:1px solid #0000000a;background:#f8f0dccf;backdrop-filter:saturate(170%) blur(22px)}
 .bar{min-height:68px}
-.bar .brand{font-size:22px;letter-spacing:-.025em;color:#202631}
-.bar .brand svg{color:#106ac1;width:30px}
-.bar nav button{font-size:15px;font-weight:500;color:#454950}
+.bar .brand{font-size:22px;letter-spacing:-.025em;color:#183c33}
+.bar .brand svg{color:#964622;width:30px}
+.bar nav button{font-size:15px;font-weight:500;color:#494632}
 .bar nav button.active,.bar nav button:hover{color:var(--accent)}
 .bar nav i{background:var(--accent);height:3px;border-radius:6px}
 .main,.outline,.add,.countries button,.days button,.search,select,input,textarea,.tools select{border-radius:13px;border-color:#0001;box-shadow:none}
-.main,.add,.chosen,.days button.chosen,.countries button.chosen{background:#0668cb;color:white;border-color:transparent}
-.main:hover,.add:hover{background:#0759ad}
-.outline,.countries button:not(.chosen),.days button:not(.chosen){background:white;color:#24517f;border:1px solid #162e4712}
-.outline:hover,.countries button:not(.chosen):hover{background:#eaf2fc;color:#075dab}
+.main,.add,.chosen,.days button.chosen,.countries button.chosen{background:#174c41;color:white;border-color:transparent}
+.main:hover,.add:hover{background:#103e34}
+.outline,.countries button:not(.chosen),.days button:not(.chosen){background:#fffaf0;color:#174739;border:1px solid #96764044}
+.outline:hover,.countries button:not(.chosen):hover{background:#ece0c5;color:#713e20}
 header .main,.hero .herofoot button,.countries button,.nearChoices .main{border-radius:999px}
-.hero{background:#152331}
+.hero{background:#122f2c}
 .hero .scenery{width:100%;object-position:55% 54%}
-.hero:before{background:linear-gradient(90deg,#101c2cdb,#14223776 42%,transparent 82%),linear-gradient(0deg,#08182942,transparent)}
+.hero:before{background:linear-gradient(90deg,#0e2925ee,#112f2a80 42%,transparent 82%),linear-gradient(0deg,#2a1c0b4f,transparent)}
 .hero .wrap{min-height:clamp(325px,30vw,505px)}
 #root .hero h1{letter-spacing:-.04em;line-height:1.18;font-size:clamp(34px,4.3vw,72px);color:white;text-shadow:none}
 .hero small,.hero .herofoot{color:white}
-.hero .herofoot button{background:white;color:#17273a;padding:0 20px}
-.hero .herofoot button+button,.hero .turn{background:#1a263d66;color:white;border:1px solid #fff5;backdrop-filter:blur(18px);border-radius:30px}
+.hero .herofoot button{background:#fffaf0;color:#173c31;padding:0 20px}
+.hero .herofoot button+button,.hero .turn{background:#122d27a6;color:white;border:1px solid #fff5;backdrop-filter:blur(18px);border-radius:30px}
 #root .head,#root .head.compact,#root[data-chapter] .head:not(:has(figure)){border:0;border-radius:22px;background:transparent;color:var(--ink);padding-inline:0}
-#root[data-chapter="2"] .head{padding:44px 5%;overflow:hidden;background:#263242}
+#root[data-chapter="2"] .head{padding:44px 5%;overflow:hidden;background:#27322a}
 #root[data-chapter="3"] .head :is(h1,small){color:var(--ink)}
 #root .head h1,.planlayout .titleinput{font-weight:650;letter-spacing:-.03em}
 #root .head figure,.card,.stop,#rail,dialog,.atlasDesk,.summary,.stayInfo,.proposal,#map,.transitMap,.surprisePhoto{border-radius:21px}
-.card,.stop,#rail,.proposal,.atlasDesk{box-shadow:0 3px 15px #182b4510;border:1px solid #11274409;background:#fff}
+.card,.stop,#rail,.proposal,.atlasDesk{box-shadow:0 3px 15px #57371412;border:1px solid #96734233;background:#fff}
 .card .photo{border-radius:0}
 .copy h3,.stopname{font-size:20px;font-weight:650}
-.copy p,.muted{color:#596474;line-height:1.65}
+.copy p,.muted{color:#5c5948;line-height:1.65}
 #root .stop{padding:18px;gap:14px}
-.stop .idx{background:#ecf4ff;color:#1368bb;border:none}
-.stop .controls button{color:#1463b4;font-weight:500}
-#root .stop .nearStop{background:#edf5ff;border-radius:20px;padding:0 14px}
-.stop .event-meta{border:0;border-radius:12px;background:#eef7f5}
-.leg{color:#586270}
-.leg input,.leg select,.controls input{border-radius:10px;background:white}
+.stop .idx{background:#e7debf;color:#25463b;border:none}
+.stop .controls button{color:#1c5247;font-weight:500}
+#root .stop .nearStop{background:#eae2c9;border-radius:20px;padding:0 14px}
+.stop .event-meta{border:0;border-radius:12px;background:#e4e9d6}
+.leg{color:#575a49}
+.leg input,.leg select,.controls input{border-radius:10px;background:#fffaf0}
 .planlayout .titleinput{background:transparent;border:0;padding-inline:0}
-.planlayout .pair input,.planlayout textarea{background:white;border:1px solid #10192512}
+.planlayout .pair input,.planlayout textarea{background:#fffaf0;border:1px solid #8b6f4140}
 .atlasDesk{overflow:hidden}
-.atlasTop{background:white;color:var(--ink)}
+.atlasTop{background:#fffaf0;color:var(--ink)}
 .atlasTop b{font-size:16px}
 .atlasSwitch{color:var(--accent);text-decoration:none}
-.atlasPicker button{border:0;border-radius:50%;background:#f1f5fb;color:#1264b2}
-.planright.mapPinned>.stats{gap:0;background:white;border-radius:18px;padding:9px 0}
-.planright.mapPinned>.stats div{background:none;border:0;border-radius:0;color:#596374;padding:2px}
+.atlasPicker button{border:0;border-radius:50%;background:#f1e8d6;color:#174439}
+.planright.mapPinned>.stats{gap:0;background:#fffaf0;border-radius:18px;padding:9px 0}
+.planright.mapPinned>.stats div{background:none;border:0;border-radius:0;color:#605845;padding:2px}
 .planright.mapPinned>.stats div+div{border-left:1px solid #0001}
-.planright.mapPinned>.stats strong{color:#151e29}
+.planright.mapPinned>.stats strong{color:#1e3d31}
 .planright .dayDetails[hidden]{display:none!important}
-.summaryLink{background:white;padding:10px 16px;display:flex;align-items:center;justify-content:space-between;gap:10px;border-radius:16px;text-align:left;color:var(--ink)}
-.summaryLink span{color:#0762bb;font-size:14px}
-.nearFloat{display:inline-flex;gap:7px;align-items:center;align-self:flex-end;padding:0 19px;min-height:46px;border-radius:28px;color:white;background:#0668cb;box-shadow:0 5px 16px #0061b82b;font-weight:600}
+.summaryLink{background:#fffaf0;padding:10px 16px;display:flex;align-items:center;justify-content:space-between;gap:10px;border-radius:16px;text-align:left;color:var(--ink)}
+.summaryLink span{color:#794122;font-size:14px}
+.nearFloat{display:inline-flex;gap:7px;align-items:center;align-self:flex-end;padding:0 19px;min-height:46px;border-radius:28px;color:white;background:#174c41;box-shadow:0 5px 16px #41290633;font-weight:600}
 .planright:not(.mapPinned) .nearFloat{margin-top:12px}
-dialog{background:white;box-shadow:0 22px 100px #08142b47}
-dialog::backdrop{background:#101b344d;backdrop-filter:blur(7px)}
+dialog{background:#fffaf0;box-shadow:0 22px 100px #301f0f57}
+dialog::backdrop{background:#121e1bb5;backdrop-filter:blur(7px)}
 dialog .dayDetails{overflow:visible;padding:0}
-.planSheet .summary{background:#f1f6fd;color:#132b45;border-radius:16px;padding:20px}
-.planSheet .summary :is(small,p){color:#415772}
+.planSheet .summary{background:#eee2ca;color:#1c3d32;border-radius:16px;padding:20px}
+.planSheet .summary :is(small,p){color:#535343}
 .planSheet h2,.nearSheet h2{margin:6px 0 18px}
-.nearSheet select,.transit46 select,.proposalDate select{width:100%;max-width:100%;min-width:0;background:#f4f6f9}
+.nearSheet select,.transit46 select,.proposalDate select{width:100%;max-width:100%;min-width:0;background:#f8f1e2}
 .nearFilters,.proposal>div{display:flex;gap:8px;margin-top:10px}
 .nearChoices>div{display:flex;align-items:center;gap:14px;padding:14px 0;border-top:1px solid var(--line)}
 .nearChoices>div>div{flex:1;min-width:0}
@@ -316,16 +316,16 @@ dialog .dayDetails{overflow:visible;padding:0}
 .nearServices{margin-top:18px}
 .surprisePhoto{width:100%;height:220px;object-fit:cover}
 .proposalDate{display:flex;align-items:center;gap:12px;font-weight:600;margin:24px 0 8px}
-.proposalDate select{width:min(440px,65%);background:white}
+.proposalDate select{width:min(440px,65%);background:#fffaf0}
 .proposal{display:flex;flex-direction:column;overflow:hidden;min-width:0}
 .proposal .card{flex:1;border:0;border-radius:0;box-shadow:none;width:100%}
 .proposal>div{margin:auto 0 0;padding:0 18px 18px;flex-wrap:wrap}
 .proposal>div button{flex:1;padding:6px 10px;white-space:nowrap}
-.transit46{padding:18px;background:#fff;border-radius:20px;margin:12px 0}
+.transit46{padding:18px;background:#fffaf0;border-radius:20px;margin:12px 0}
 .transitMap{height:clamp(290px,42vh,480px);margin:12px 0;isolation:isolate}
-.transitPin{display:grid;place-items:center;border-radius:50%;border:3px solid white;background:#036ad1;box-shadow:0 2px 7px #12274444;color:white;font:bold 15px system-ui}
+.transitPin{display:grid;place-items:center;border-radius:50%;border:3px solid white;background:#174c43;box-shadow:0 2px 7px #331f1144;color:white;font:bold 15px system-ui}
 .transitPin.point1{background:#a73a3b}
-.transit46 p,.nearCaption{font-size:14px;color:#55606c}
+.transit46 p,.nearCaption{font-size:14px;color:#564d3e}
 .transit46 button:disabled{opacity:.48}
 @media(min-width:921px){
  .mapPinned #map{height:clamp(170px,calc(100dvh - var(--pinTop,90px) - var(--endSpace,145px) - 271px),59dvh)}
@@ -352,3 +352,63 @@ dialog .dayDetails{overflow:visible;padding:0}
  .planright.mapPinned>.stats strong{font-size:13px}
  .bar nav button{font-size:14px}
 }
+
+body{background-color:var(--paper);background-image:radial-gradient(ellipse at 52% 0,#fffcf2b8,transparent 72%),url("data:image/svg+xml,%3Csvg viewBox='0 0 150 150' width='150' height='150' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='f'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.74' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Cpath fill='%23907438' opacity='.085' filter='url(%23f)' d='M0 0h150v150H0z'/%3E%3C/svg%3E");background-size:100% 95vh,150px 150px;background-repeat:no-repeat,repeat}
+header{background:#f8f0ddeb;border-block:3px solid #1a4137;border-bottom:1px solid #ad864d80;box-shadow:0 4px 24px #4832110c}
+.bar .brand{color:#193e34;letter-spacing:.09em;font-family:var(--serif);font-size:24px}
+.bar .brand svg{color:#954f2a}
+.bar nav button.active{color:#763419;font-weight:700}
+.bar nav i{background:#98552c;height:2px}
+.bar nav button.active:after{content:'◆';position:absolute;bottom:-2px;left:50%;transform:translateX(-50%);font:11px Georgia;color:#955029}
+.bar nav button{position:relative}
+.hero{border-bottom:3px solid #aa804b}
+.hero .wrap{padding-block:48px}
+.hero small{letter-spacing:.22em;color:#f4d4a0}
+#root .hero h1{font-family:var(--serif);letter-spacing:.06em;text-shadow:0 3px 14px #180e0966;color:#fff6dc}
+.hero .herofoot button:first-child{background:linear-gradient(#f8e6bb,#e5c789);color:#2c2b19;border:1px solid #ffedc7}
+.hero .herofoot button+button,.hero .turn{border-color:#ebd6a886}
+.hero .turn b{color:#ffe6b7}
+.main,.add,.days button.chosen,.countries button.chosen{background:linear-gradient(150deg,#25594d,#123a32);color:#fff5d9;border:1px solid #dfbf8066;box-shadow:inset 0 1px #ffffff1c,0 3px 8px #30230c14}
+.main:hover,.add:hover{background:#265b4c}
+.bar .main,.main,.outline,.days button,.countries button{border-radius:12px}
+.outline,.days button:not(.chosen),.countries button:not(.chosen),.planlayout .pair input,.planlayout textarea,.leg input,.leg select,.controls input,input,select,textarea,.search{background-color:#fffaebab;color:var(--ink);border-color:#93703b52}
+.outline:hover,.days button:not(.chosen):hover{background:#f4e6c8;color:#783b20}
+#root .head h1,.planlayout .titleinput,.card h3{letter-spacing:.03em}
+#root .head small,.copy small,.foodlabel{color:#824628}
+#root .head:not(:has(figure)){border-bottom:3px double #b59260;padding-bottom:18px}
+#root[data-chapter="2"] .head small{color:#f8dcaa}
+#root[data-chapter="2"] .head figure:after{background:linear-gradient(90deg,#132e2bf5,#1c3329a3 52%,#2c170800)}
+#root .card,#root .stop,#root .proposal,#rail,.atlasDesk,.transit46,.planright.mapPinned>.stats,.summaryLink,dialog{background-color:#fff9ebec;border:1px solid #a9824b52;box-shadow:0 5px 18px #37250b0c,inset 0 1px #fff9;border-radius:17px}
+@supports(backdrop-filter:blur(16px)){
+ header,dialog,.planright.mapPinned>.stats,.summaryLink,.nearFloat,.hero .turn,.hero .herofoot button+button{backdrop-filter:blur(20px) saturate(135%);-webkit-backdrop-filter:blur(20px) saturate(135%)}
+ header,dialog,.summaryLink,.planright.mapPinned>.stats{background-color:#fff7e3c9}
+}
+#root .proposal .card{border:0;box-shadow:none;background:transparent}
+#root .card:hover,#root .stop:hover{border-color:#977444aa;box-shadow:0 6px 19px #37250b16}
+.atlasTop,.asidehead{background:#193f35;color:#ffebbe}
+.atlasTop b,.asidehead h2,.asidehead small,.atlasSwitch{color:#fff0ca}
+.atlasSwitch:hover{color:#ffdc90}
+#root .planright .nearFloat{display:grid;place-items:center;width:50px;height:50px;min-height:50px;flex:none;border-radius:50%;padding:0;background:linear-gradient(140deg,#315c4edb,#0c352fed);border:1px solid #e1bf7d;color:#ffe6b3;box-shadow:0 4px 12px #34211033,inset 0 0 0 3px #153d31,inset 0 0 0 4px #d9b16e99}
+#root .nearFloat:hover{background:#7b3d26}
+#root .nearFloat svg{display:block}
+#root .nearFloat:focus-visible{outline:3px solid #9a5425}
+.planright.mapPinned>.stats div+div{border-left-color:#cbb2837a}
+#root .grid .meal.card{grid-column:auto;background:#fff9ed;padding:0;border:1px solid #ad8a5454}
+#results .grid .meal:first-child .copy{display:block}
+#results .grid .meal:first-child .copy p{border:none;padding:0;margin-top:8px}
+#root .meal .photo{aspect-ratio:1.52;width:100%;display:block;position:relative;overflow:hidden}
+#root .meal .photo img{width:100%;height:100%;object-fit:cover}
+#root .meal .photo span{background:#142f28ce;backdrop-filter:blur(8px);color:#ffedbf}
+#results .meal .copy b{color:#784024;display:block;margin-top:7px;font-size:16px}
+#root .meal .copy h3{line-height:1.28;overflow-wrap:anywhere}
+#root .meal .copy small{display:block;letter-spacing:.08em}
+#root .meal .fav{background:#fff5ddde;color:#6a3623}
+#root .meal .fav.liked{background:#883927;color:#fff}
+#root .stop.justMoved{background:#ececd7}
+#root .stop .idx{background:#214a40;color:#ffecc0}
+#root .stop .nearStop{background:#ecdfc3;color:#4f361d}
+@media(max-width:700px){.bar .brand{font-size:19px}.hero .wrap{padding:26px 0 70px}#root .hero h1{font-size:clamp(27px,7vw,40px)}.bar nav button.active:after{display:none}}
+
+#root .head h1:after{content:"";display:block;width:98px;height:15px;margin-top:12px;background:center/contain no-repeat url("data:image/svg+xml,%3Csvg width='98' height='15' viewBox='0 0 98 15' xmlns='http://www.w3.org/2000/svg'%3E%3Cg stroke='%23bc8d49' fill='none'%3E%3Cpath d='M0 7h37l5-4 7 9 7-9 5 4h37M15 10h17l5-3m24 0 5 3h17M45 7l4-6 4 6'/%3E%3C/g%3E%3C/svg%3E")}
+#root .meal .photo img{object-position:50% 50%}
+@media(max-width:700px){#root[data-chapter="2"] .head figure:after{background:#142d26ac}}

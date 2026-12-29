@@ -69,7 +69,7 @@ function restore(){if(!confirm('以原始草稿取代當日內容？'))return;ch
 function ideas(){
  let arr=routes.map((x,i)=>[...x,i]).filter(x=>(!routeType||x[4]===routeType)&&(!country||items(x[3]).some(y=>db[y.id].c===country)))
  root.innerHTML=heading('DAY TRIPS','一日提案','從公開景點產生城鎮散步提案。點開看停靠順序，再選擇加入哪一天。')+`<div class="wrap content">
- ${privateText.compareHTML}
+ 
  <div class="tools"><select aria-label="提案國家" onchange="country=this.value;ideas()">${options([['','全部國家'],...countries.map(c=>[c,c])],country)}</select><select aria-label="提案類型" onchange="routeType=this.value;ideas()">${options([['','全部提案'],...['驚喜','一日遊','追雪','自駕','散步'].map(c=>[c,c])],routeType)}</select><span>${arr.length} 條路線</span></div>
  <div class="grid idea">${arr.map(([title,note,start,ids,type,i])=>{let a=items(ids).map(place),hero=a.find(x=>x.g!=='交通')||a[0];return `<button class="card body" onclick="routeBox(${i})"><div class="photo"><img src="${hero.img}" alt="${esc(hero.sample||hero.n)}" loading="lazy" decoding="async"><span>${type} · ${hero.c}</span></div><div class="copy"><small>${start}　/　${a.length} 站</small><h3>${esc(title)}</h3><p>${esc(note)}</p><strong>預覽並加入 →</strong></div></button>`}).join('')||'<p>這個組合沒有提案，請改選其他類型。</p>'}</div></div>`
 }

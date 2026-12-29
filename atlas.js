@@ -1,4 +1,12 @@
 'use strict'
+{
+ const dishes=new Map(publicCatalog.filter(x=>x.g==='餐飲').map(x=>[x.t+'|'+x.n,x]))
+ for(const p of Object.values(db)){
+  if(p.g!=='餐飲')continue
+  const m=dishes.get(p.t+'|'+p.n)
+  if(m) for(const k of ['img','credit','sample','by','licenseURL'])p[k]=m[k]
+ }
+}
 // Editorial search envelopes, not administrative boundaries. Times are planning estimates.
 const neighbourhoods = [
  ['法蘭克福','Frankfurt am Main',[
@@ -22,7 +30,7 @@ const neighbourhoods = [
  ['中央站西側 · Haarlemmerstraat',52.3801,4.8928,'步行 7–15 分到 Centraal，往風車村搭火車方便。走到水壩廣場約 12–20 分。','運河景觀佳但價格偏高，老宅窄梯與橋面不利拖箱。'],
  ['西區 · Bos en Lommer',52.3778,4.8461,'沿主街搭電車往約旦區，約 20–30 分。超市與空間較大的公寓方便長住。','往中央站抓 30–45 分，早班集合須預留候車時間。']]]
 ]
-const priorities=['交通','景點','CP 值'], inks=['#0756a4','#b23725','#007361']
+const priorities=['交通','景點','CP 值'], inks=['#235449','#b23725','#007361']
 function stayGuide(){
  if(page!==0)go(0)
  if(!pool().some(p=>p.xy)){country=town=cat=query='';favorite=false;render()}
@@ -164,9 +172,9 @@ function chapter(){
  }
  if(page===1)head.insertAdjacentHTML('beforeend','<button class="main" onclick="openAtlas()">Google 地圖 ↗</button>')
  if(page===1||page===2){
-  const food=page===1,spot=publicCatalog[food?3:30]
-  const credit=food?link(spot.credit,'小市場 · Eva Kröcher')+'　'+link('https://creativecommons.org/licenses/by-sa/2.5/','CC BY-SA 2.5') : link(spot.credit,'羅滕堡 · Berthold Werner · 公有領域')
-  head.insertAdjacentHTML('beforeend','<figure><img src="'+(food?'hall':'rooftops')+'.webp" alt="'+esc(spot.n)+'"><figcaption>'+credit+' · 裁切</figcaption></figure>')
+  const food=page===1,spot=food?publicCatalog.find(x=>x.img==='dishes/41.webp'):publicCatalog[30]
+  const credit=food?link(spot.credit,'鬆餅示意 · Ralph Daily')+'　'+link(spot.licenseURL,'CC BY 2.0') : link(spot.credit,'羅滕堡 · Berthold Werner · 公有領域')
+  head.insertAdjacentHTML('beforeend','<figure><img src="'+(food?spot.img:'rooftops.webp')+'" alt="'+esc(food?'草莓鮮奶油鬆餅':spot.n)+'"><figcaption>'+credit+' · 裁切</figcaption></figure>')
  }
  if(page===5)head.insertAdjacentHTML('beforeend','<button class="main" onclick="calendarDay(state.day)">查看活動日曆 ↗</button>')
  if(page===4){
@@ -501,7 +509,10 @@ applyRoute=(i,replace)=>applyProposal46(i,+$('#target').value,replace)
 function planExtras46(right,left){
  const coords=day().list.map((x,i)=>({i,x,p:place(x)})).filter(a=>a.p?.xy&&!a.x.pause)
  const nearbyButton=action46('附近還有什麼',()=>openStops46(),'nearFloat')
- nearbyButton.innerHTML=icon('pin',19)+'附近還有什麼'
+ nearbyButton.setAttribute('aria-label','附近還有什麼')
+ nearbyButton.setAttribute('aria-haspopup','dialog')
+ nearbyButton.title='附近還有什麼'
+ nearbyButton.innerHTML=icon('pin',24)
  right.append(nearbyButton)
  left.querySelectorAll('.stop').forEach((card,i)=>{
   if(coords.some(a=>a.i===i)){
@@ -608,7 +619,7 @@ function tools46(){
   pins.clearLayers()
   const coords=values.map(locate)
   const valid=coords.filter(Boolean)
-  if(valid.length===2)L.polyline(valid,{dashArray:'6 7',weight:3,color:'#1473ce',interactive:false}).addTo(pins)
+  if(valid.length===2)L.polyline(valid,{dashArray:'6 7',weight:3,color:'#aa4b27',interactive:false}).addTo(pins)
   coords.forEach((xy,i)=>{
    if(!xy)return
    const mark=L.marker(xy,{draggable:true,title:i?'目的地':'出發地',icon:L.divIcon({className:'transitPin point'+i,html:i?'終':'起',iconSize:[34,34]})}).addTo(pins)
