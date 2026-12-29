@@ -292,6 +292,10 @@ function arrangePlanner(){
   if(note)details.prepend(note)
   const measure=()=>{
    right.style.setProperty('--pinTop',Math.ceil(document.querySelector('header').getBoundingClientRect().height+10)+'px')
+   const footer=document.querySelector('footer')
+   const gap=footer?footer.getBoundingClientRect().top-right.parentElement.getBoundingClientRect().bottom:0
+   const reserve=footer?Math.ceil(footer.offsetHeight+Math.max(0,gap)):0
+   right.style.setProperty('--endSpace',reserve+'px')
    map?.invalidateSize({pan:false})
   }
   measure()

@@ -220,11 +220,11 @@ dialog .gPreview{height:310px}
 .planright.mapPinned{display:flex;flex-direction:column;gap:8px;min-width:0}
 @media(min-width:921px){
  .planlayout:has(.mapPinned){gap:clamp(18px,2vw,32px);grid-template-columns:minmax(0,1.12fr) minmax(0,1fr)}
- .planlayout .planright.mapPinned{position:sticky;top:var(--pinTop,94px);margin-top:12px;align-self:start;max-height:calc(100dvh - var(--pinTop,94px) - 12px)}
+ .planlayout .planright.mapPinned{position:sticky;top:var(--pinTop,94px);margin-top:12px;align-self:start;max-height:calc(100dvh - var(--pinTop,94px) - var(--endSpace,150px) - 5px)}
  .mapPinned .dayDetails{overflow-y:auto;min-height:0;scrollbar-width:thin;padding-right:6px}
  .mapPinned>:not(.dayDetails){flex:none}
- .mapPinned #map{height:clamp(180px,calc(100dvh - var(--pinTop,94px) - 300px),58dvh);min-height:0}
- .mapPinned .gPreview{height:clamp(170px,calc(100dvh - var(--pinTop,94px) - 425px),48dvh)}
+ .mapPinned #map{height:clamp(180px,calc(100dvh - var(--pinTop,94px) - var(--endSpace,150px) - 232px),58dvh);min-height:0}
+ .mapPinned .gPreview{height:clamp(170px,calc(100dvh - var(--pinTop,94px) - var(--endSpace,150px) - 348px),48dvh)}
  .planright.mapPinned:has(.atlasSingle[hidden]) .atlasDesk{border:0}
 }
 @media(max-width:920px){.mapPinned .dayDetails{overflow:visible}.planright.mapPinned>.stats{grid-template-columns:repeat(2,1fr)}}
