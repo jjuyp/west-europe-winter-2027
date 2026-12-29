@@ -28,6 +28,7 @@ function stayGuide(){
  if(!pool().some(p=>p.xy)){country=town=cat=query='';favorite=false;render()}
  mapOn=true
  results()
+ document.querySelector('.atlasSwitch')?.click()
  if(!document.querySelector('#staySwitch'))return notice('地圖未能啟動，請重新整理')
  document.querySelector('#staySwitch').click()
  document.querySelector('.stayAtlas').scrollIntoView({block:'start',behavior:'instant'})
@@ -97,8 +98,15 @@ function mapTarget(p){
 function chapter(){
  root.dataset.chapter=page
  const bar=root.querySelector('.shortcuts')
- for(const button of bar.querySelectorAll('button')){
-  if(['景點探索','市集與節慶','旅行手冊'].includes(button.textContent))button.remove()
+ const actions=[...bar.querySelectorAll('button')]
+ bar.replaceChildren()
+ function moveTools(target,labels){
+  const list=actions.filter(btn=>labels.includes(btn.textContent.trim()))
+  if(!target||!list.length)return
+  const box=document.createElement('div')
+  box.className='localActions'
+  box.append(...list)
+  target.append(box)
  }
  if(!nav.dataset.compact){
   nav.dataset.compact='true'
@@ -115,7 +123,14 @@ function chapter(){
   demo.textContent='訪客示範 · '+state.days.length+' 天｜日期僅供試排，不會儲存'
   bar.prepend(demo)
  }
- if(!page)return
+ if(!guest)bar.hidden=true
+ if(!page){
+  const foot=root.querySelector('.herofoot')
+  foot.replaceChildren(foot.querySelector('button'))
+  foot.insertAdjacentHTML('afterbegin','<button onclick="openAtlas()">Google 地圖 ↗</button>')
+  moveTools(root.querySelector('.hero .wrap'),['附近還有什麼','每日驚喜'])
+  return
+ }
  let head=root.querySelector('.head')
  if(!head){
   head=document.createElement('section')
@@ -123,6 +138,13 @@ function chapter(){
   head.innerHTML=page===3?'<small>DAY '+pad(state.day+1)+'　/　'+state.days.length+'</small><h1>'+esc(date(state.day))+'</h1><strong>'+day().list.length+' 站</strong>':'<small>FIELD NOTES</small><h1>出發前的準備</h1>'
   bar.after(head)
  }
+ if(page===2){
+  root.querySelector('[aria-label="提案國家"]').onchange=function(){country=this.value;render()}
+  root.querySelector('[aria-label="提案類型"]').onchange=function(){routeType=this.value;render()}
+ }
+ if(page===3)moveTools(head,['原始方案與 A/B 比較','住宿區域'])
+ if(page===6)moveTools(head,['附近還有什麼','每日驚喜','住宿區域','冬季活動日曆'])
+ if(page===1)head.insertAdjacentHTML('beforeend','<button class="main" onclick="openAtlas()">Google 地圖 ↗</button>')
  if(page===1||page===2){
   const food=page===1,spot=publicCatalog[food?3:30]
   const credit=food?link(spot.credit,'小市場 · Eva Kröcher')+'　'+link('https://creativecommons.org/licenses/by-sa/2.5/','CC BY-SA 2.5') : link(spot.credit,'羅滕堡 · Berthold Werner · 公有領域')
@@ -139,4 +161,100 @@ function chapter(){
    item.querySelector('summary').insertAdjacentHTML('afterend','<div class="firstStop"><small>DAY '+pad(i+1)+'</small><h3>這一天，想從哪裡開始？</h3><p>在景點卡按「加入」，回到手冊就能看到停留時間與路線。</p><div class="actions">'+act('挑選第一站','chooseDay('+i+');go(0)')+act('看一日提案','chooseDay('+i+');go(2)')+'</div></div>')
   })
  }
+}
+
+/* One map workspace for the public, member and owner editions. */
+function openAtlas(){
+ if(!mapOn){mapOn=true;render()}
+ if($('.atlasSingle')?.hidden)$('.atlasSwitch').click()
+ ;($('.atlasDesk')||$('#results'))?.scrollIntoView({block:'start'})
+}
+function googlePreview(p,satellite=false){
+ const frame=document.createElement('iframe')
+ frame.title='Google 地圖 · '+p.n
+ frame.loading='lazy'
+ frame.referrerPolicy='no-referrer'
+ frame.allowFullscreen=true
+ frame.src='https://www.google.com/maps?'+new URLSearchParams({q:mapTarget(p),hl:'zh-TW',z:'15',t:satellite?'k':'m',output:'embed'})
+ frame.className='gPreview'
+ return frame
+}
+const showOriginalMap=drawMap
+drawMap=function(data,plan=false){
+ const canvas=$('#map'),note=$('#mapnote')
+ markers={}
+ canvas.hidden=note.hidden=true
+ const full=data
+ if(plan)data=data.filter((_,i)=>!day().list[i]?.pause)
+ if(!data.length)return
+ const desk=document.createElement('section')
+ desk.className='atlasDesk'
+ canvas.before(desk)
+ desk.innerHTML='<div class="atlasTop"><b>Google 地圖</b><button class="atlasSwitch">多點總覽與住宿區域</button></div><div class="atlasSingle"><div class="atlasPicker"><button aria-label="上一站">←</button><select aria-label="地圖地點"></select><button aria-label="下一站">→</button></div><div class="atlasView"></div><div class="atlasLinks"></div></div>'
+ const [top,single]=desk.children,[picker,view,links]=single.children,[prev,sel,next]=picker.children,swap=top.lastChild
+ swap.hidden=!window.L||!data.some(p=>p.xy)
+ data.forEach((p,i)=>sel.add(new Option([pad(i+1),p.n,p.t].filter(Boolean).join(' · '),i)))
+ let satellite=false,overview=false
+ function show(i,explicit=false){
+  sel.selectedIndex=i
+  prev.disabled=!i
+  next.disabled=i===data.length-1
+  const p=data[i],target=mapTarget(p)
+  if(!explicit&&(plan||!p.id||!Object.hasOwn(db,p.id))){
+   view.innerHTML='<button class="main">在 Google 地圖顯示本站</button><small>點選後才會將這一站的位置傳給 Google。</small>'
+   view.firstChild.onclick=()=>show(i,true)
+  }else view.replaceChildren(googlePreview(p,satellite))
+  links.innerHTML='<button class="link">'+(satellite?'一般地圖':'衛星圖')+'</button>'+link(gm(p),'開啟 Google 地圖')+link('https://www.google.com/maps/dir/?api=1&destination='+enc(target),'導航到這裡')+(p.xy?link('https://www.google.com/maps/@?api=1&map_action=pano&viewpoint='+enc(p.xy.join(',')),'街景'):'')
+  links.firstChild.onclick=()=>{satellite=!satellite;show(i,true)}
+  if(!plan&&p.id&&db[p.id]){
+   const btn=document.createElement('button')
+   btn.className='main'
+   btn.textContent='詳情與加入行程'
+   btn.onclick=()=>detail(p.id)
+   links.append(btn)
+  }
+  if(plan&&i>0)links.insertAdjacentHTML('beforeend',link(directions(data[i-1],p,'walking'),'從上一站步行'))
+ }
+ prev.onclick=()=>show(sel.selectedIndex-1)
+ next.onclick=()=>show(sel.selectedIndex+1)
+ sel.onchange=()=>show(sel.selectedIndex)
+ swap.onclick=()=>{
+  overview=!overview
+  single.hidden=overview
+  canvas.hidden=note.hidden=!overview
+  top.firstChild.textContent=overview?'多點總覽 · OpenStreetMap':'Google 地圖'
+  swap.textContent=overview?'返回 Google 地圖':'多點總覽與住宿區域'
+  if(overview&&!map)showOriginalMap(full,plan)
+  const stay=root.querySelector('.stayAtlas')
+  if(stay)stay.hidden=!overview
+  if(overview)map?.invalidateSize()
+ }
+ show(0)
+}
+const originalDetail=detail
+detail=function(id){
+ originalDetail(id)
+ const p=db[id],area=pop.querySelector('.pad .actions')
+ if(!area||!p)return
+ const open=document.createElement('button')
+ open.className='outline'
+ open.textContent='展開 Google 地圖'
+ open.onclick=()=>{
+  if(open.preview){open.preview.remove();open.preview=null;open.textContent='展開 Google 地圖'}
+  else{open.preview=googlePreview(p);area.after(open.preview);open.textContent='收合地圖';open.preview.scrollIntoView({block:'nearest'})}
+ }
+ area.querySelector('[onclick^="focusPlace"]')?.remove()
+ area.prepend(open)
+}
+
+refreshActivitySearch=function(e){
+ const pos=e.target.selectionStart
+ clearTimeout(typing)
+ typing=setTimeout(()=>{
+  if(page!==5)return
+  render()
+  const field=root.querySelector('input[aria-label="搜尋活動"]')
+  field?.focus({preventScroll:true})
+  field?.setSelectionRange(pos,pos)
+ },180)
 }

@@ -164,3 +164,40 @@ button:not(.leaflet-control),.tools select,input,.add{min-height:44px}
  #root .shortcuts button{padding:0 1px;font-size:13px}
  #root .head figcaption{padding:4px 6px}
 }
+
+/* V4.5 · map and chapter controls */
+#root .shortcuts[hidden],#root .atlasDesk [hidden],#root .stayAtlas[hidden],#root #map[hidden]{display:none!important}
+#root .shortcuts{border:0;padding:6px 0 0}
+#root .demoNote{font:13px/1.6 system-ui;white-space:normal}
+.hero .herofoot{margin-top:20px;gap:10px}
+.hero .herofoot button+button{background:#163a3ad9;color:white;border:1px solid #ffffffa6}
+.localActions,.atlasTop,.atlasLinks,.atlasPicker{display:flex;align-items:center;flex-wrap:wrap;gap:8px 16px}
+.hero .localActions .outline{padding:0;background:transparent;color:#fff;border:0;border-bottom:1px solid #ffffff70;font-size:15px}
+.hero .localActions .outline:after{content:' ↗';color:#ffdb97}
+.hero .localActions{margin-top:6px}
+.head .localActions{gap:8px}
+.atlasDesk{background:#fffdf8;border:1px solid var(--line);margin:10px 0 20px;scroll-margin-top:110px;min-width:0}
+.atlasTop{background:#103e40;color:white;justify-content:space-between;padding:6px 16px}
+.atlasTop b{font:700 19px var(--serif)}
+.atlasSwitch{color:#ffdfa9;background:none;font-size:14px;text-decoration:underline;text-underline-offset:4px}
+.atlasPicker{padding:10px;gap:6px;flex-wrap:nowrap}
+.atlasPicker select{min-width:0;flex:1;width:0;font-weight:600;color:#123c3e}
+.atlasPicker button{width:44px;border:1px solid #d4dacf;background:#fffdf8;color:#194a49;font-size:21px}
+.atlasPicker button:disabled{opacity:.35}
+.atlasLinks{padding:10px 14px;gap:4px 16px}
+.atlasLinks .link{display:inline-flex;align-items:center;min-height:44px;font-size:14px}
+.gPreview{display:block;width:100%;height:clamp(320px,52vh,560px);border:0;background:#e7eee9}
+dialog .gPreview{height:310px}
+.atlasView:has(>button){display:grid;justify-items:center;padding:24px 12px;gap:10px;background:#edeade;text-align:center}
+@media(max-width:760px){
+ .hero .wrap{padding-bottom:70px;min-height:300px}
+ .hero .herofoot{display:flex;flex-wrap:wrap;gap:6px}
+ .hero .herofoot button{padding:0 10px;font-size:14px}
+ .hero .turn{bottom:10px}
+ .atlasDesk{scroll-margin-top:185px}
+ .atlasTop{padding:4px 10px;gap:0 4px}
+ .atlasTop b{font-size:16px}
+ .atlasSwitch{font-size:13px;padding:0}
+ .atlasLinks{gap:0 12px}
+ .atlasPicker{padding:6px}
+}
