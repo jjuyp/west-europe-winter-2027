@@ -96,6 +96,8 @@ function mapTarget(p){
  return !nation||name.toLowerCase().includes(nation.toLowerCase())?name:name+', '+nation
 }
 function chapter(){
+ plannerEvents?.abort()
+ if(page!==3)planMapMemory=null
  root.dataset.chapter=page
  const bar=root.querySelector('.shortcuts')
  const actions=[...bar.querySelectorAll('button')]
@@ -142,6 +144,10 @@ function chapter(){
   root.querySelector('[aria-label="提案國家"]').onchange=function(){country=this.value;render()}
   root.querySelector('[aria-label="提案類型"]').onchange=function(){routeType=this.value;render()}
  }
+ if(page===3){
+  plannerEvents=new AbortController()
+  arrangePlanner()
+ }
  if(page===3)moveTools(head,['原始方案與 A/B 比較','住宿區域'])
  if(page===6)moveTools(head,['附近還有什麼','每日驚喜','住宿區域','冬季活動日曆'])
  if(page===1)head.insertAdjacentHTML('beforeend','<button class="main" onclick="openAtlas()">Google 地圖 ↗</button>')
@@ -185,7 +191,8 @@ drawMap=function(data,plan=false){
  markers={}
  canvas.hidden=note.hidden=true
  const full=data
- if(plan)data=data.filter((_,i)=>!day().list[i]?.pause)
+ const positions=plan?day().list.map((x,i)=>x.pause?-1:i).filter(i=>i>=0):[]
+ if(plan)data=positions.map(i=>full[i])
  if(!data.length)return
  const desk=document.createElement('section')
  desk.className='atlasDesk'
@@ -193,9 +200,10 @@ drawMap=function(data,plan=false){
  desk.innerHTML='<div class="atlasTop"><b>Google 地圖</b><button class="atlasSwitch">多點總覽與住宿區域</button></div><div class="atlasSingle"><div class="atlasPicker"><button aria-label="上一站">←</button><select aria-label="地圖地點"></select><button aria-label="下一站">→</button></div><div class="atlasView"></div><div class="atlasLinks"></div></div>'
  const [top,single]=desk.children,[picker,view,links]=single.children,[prev,sel,next]=picker.children,swap=top.lastChild
  swap.hidden=!window.L||!data.some(p=>p.xy)
- data.forEach((p,i)=>sel.add(new Option([pad(i+1),p.n,p.t].filter(Boolean).join(' · '),i)))
+ data.forEach((p,i)=>sel.add(new Option([pad(plan?positions[i]+1:i+1),p.n,p.t].filter(Boolean).join(' · '),i)))
  let satellite=false,overview=false
  function show(i,explicit=false){
+  if(plan)planMapMemory={day:day(),item:day().list[positions[i]],explicit,satellite,overview}
   sel.selectedIndex=i
   prev.disabled=!i
   next.disabled=i===data.length-1
@@ -220,16 +228,25 @@ drawMap=function(data,plan=false){
  sel.onchange=()=>show(sel.selectedIndex)
  swap.onclick=()=>{
   overview=!overview
+  if(plan)planMapMemory.overview=overview
   single.hidden=overview
   canvas.hidden=note.hidden=!overview
   top.firstChild.textContent=overview?'多點總覽 · OpenStreetMap':'Google 地圖'
   swap.textContent=overview?'返回 Google 地圖':'多點總覽與住宿區域'
   if(overview&&!map)showOriginalMap(full,plan)
   const stay=root.querySelector('.stayAtlas')
-  if(stay)stay.hidden=!overview
+  if(stay){
+   stay.hidden=!overview
+   const extra=desk.parentElement.querySelector('.dayDetails')
+   if(extra&&stay.parentElement!==extra)extra.prepend(stay)
+  }
   if(overview)map?.invalidateSize()
  }
- show(0)
+ const last=plan&&planMapMemory?.day===day()?planMapMemory:null
+ const found=last?positions.findIndex(i=>day().list[i]===last.item):-1
+ satellite=found>=0&&last.satellite
+ show(Math.max(0,found),found>=0&&last.explicit)
+ if(plan&&!swap.hidden&&(last?last.overview:true))swap.click()
 }
 const originalDetail=detail
 detail=function(id){
@@ -257,4 +274,162 @@ refreshActivitySearch=function(e){
   field?.focus({preventScroll:true})
   field?.setSelectionRange(pos,pos)
  },180)
+}
+
+/* Keep the map independent from long day notes and alerts. */
+let planMapMemory=null
+function arrangePlanner(){
+ const right=root.querySelector('.planright'),left=right.previousElementSibling
+ const desk=right.querySelector('.atlasDesk'),stats=right.querySelector('.stats')
+ if(desk){
+  const details=document.createElement('div')
+  details.className='dayDetails'
+  for(const el of [...right.children])if(el.matches('.trip,.summary,.actions,p:not(#mapnote),button'))details.append(el)
+  right.append(stats,details)
+  right.classList.add('mapPinned')
+  const stay=right.querySelector('.stayAtlas'),note=right.querySelector('#mapnote')
+  if(stay)details.prepend(stay)
+  if(note)details.prepend(note)
+  const measure=()=>{
+   right.style.setProperty('--pinTop',Math.ceil(document.querySelector('header').getBoundingClientRect().height+10)+'px')
+   map?.invalidateSize({pan:false})
+  }
+  measure()
+  if(map){
+   const points=day().list.filter(x=>!x.pause).map(x=>place(x).xy).filter(Boolean)
+   if(points.length)map.fitBounds(points,{padding:[30,30],maxZoom:15,animate:false})
+  }
+  window.addEventListener('resize',measure,{signal:plannerEvents.signal})
+ }
+ const cards=[...left.querySelectorAll('.stop')]
+ if(cards.length<2)return
+ cards[0].insertAdjacentHTML('beforebegin','<p class="dragHint">拖曳整張卡片調整順序，手機可長按卡片或拖動站號。</p>')
+ cards.forEach((card,i)=>bindDayDrag(card,i,cards))
+}
+let plannerEvents
+function bindDayDrag(card,from,cards){
+ const handle=card.querySelector('.idx')
+ card.classList.add('reorderable')
+ handle.title='拖曳調整停靠順序'
+ let start,point,ghost,timer,raf,to=from
+ const ignore=t=>t.closest('input,textarea,select,a,label,button:not(.stopname)')
+ function begin(){
+  if(!start||ghost||!card.isConnected)return
+  const box=card.getBoundingClientRect()
+  ghost=card.cloneNode(true)
+  ghost.classList.add('floatingStop')
+  ghost.inert=true
+  ghost.style.width=box.width+'px'
+  ghost.style.left=box.left+'px'
+  ghost.style.top=box.top+'px'
+  document.body.append(ghost)
+  card.classList.add('movingStop')
+  document.body.classList.add('movingDay')
+  tick()
+ }
+ function tick(){
+  if(!card.isConnected)return finish(false)
+  const y=point.y,edge=document.querySelector('header').getBoundingClientRect().bottom
+  const delta=y<edge+50?-Math.min(20,(edge+50-y)/3):y>innerHeight-64?Math.min(20,(y-innerHeight+64)/3):0
+  if(delta)window.scrollBy({top:delta,behavior:'instant'})
+  ghost.style.transform='translateY('+(y-start.y)+'px)'
+  locate(y)
+  raf=requestAnimationFrame(tick)
+ }
+ function locate(y){
+  let target=from
+  cards.forEach((el,i)=>{
+   const rect=el.getBoundingClientRect(),mid=rect.top+rect.height/2
+   if(i<from&&y<mid)target=Math.min(target,i)
+   if(i>from&&y>mid)target=i
+  })
+  if(to!==target){
+   cards[to].classList.remove('dropAbove','dropBelow')
+   to=target
+   if(to!==from)cards[to].classList.add(to<from?'dropAbove':'dropBelow')
+  }
+ }
+ function cancel(e){if(e.key==='Escape')finish(false)}
+ function finish(commit){
+  clearTimeout(timer)
+  start=null
+  document.removeEventListener('keydown',cancel)
+  if(!ghost)return
+  if(commit)locate(point.y)
+  cancelAnimationFrame(raf)
+  ghost.remove()
+  ghost=null
+  document.body.classList.remove('movingDay')
+  card.classList.remove('movingStop')
+  cards[to].classList.remove('dropAbove','dropBelow')
+  const block=e=>{e.preventDefault();e.stopImmediatePropagation()}
+  document.addEventListener('click',block,{capture:true,once:true})
+  setTimeout(()=>document.removeEventListener('click',block,true),240)
+  if(commit&&to!==from&&card.isConnected){
+   const y=window.scrollY
+   reorderDay(from,to)
+   window.scrollTo({top:y,behavior:'instant'})
+   const moved=root.querySelectorAll('.stop')[to]
+   moved?.classList.add('justMoved')
+   notice('已移至第 '+(to+1)+' 站，可復原')
+  }
+  to=from
+ }
+ function prepare(e){
+  start=point={x:e.clientX,y:e.clientY}
+  document.addEventListener('keydown',cancel)
+ }
+ card.addEventListener('pointerdown',e=>{
+  if(e.pointerType==='touch'||!e.isPrimary||e.button!==0||ignore(e.target))return
+  prepare(e)
+  const source=e.target
+  source.setPointerCapture(e.pointerId)
+  const controller=new AbortController(),opt={signal:controller.signal}
+  source.addEventListener('pointermove',ev=>{
+   if(!start)return
+   point={x:ev.clientX,y:ev.clientY}
+   if(Math.hypot(point.x-start.x,point.y-start.y)>6)begin()
+  },opt)
+  for(const name of ['pointerup','pointercancel','lostpointercapture'])source.addEventListener(name,ev=>{
+   if(name==='pointerup')point={x:ev.clientX,y:ev.clientY}
+   controller.abort()
+   finish(name==='pointerup')
+  },opt)
+ })
+ card.addEventListener('touchstart',e=>{
+  if(e.touches.length!==1)return finish(false)
+  if(ignore(e.target))return
+  prepare(e.touches[0])
+  if(handle.contains(e.target))begin()
+  else timer=setTimeout(begin,350)
+ },{passive:true})
+ card.addEventListener('touchmove',e=>{
+  if(!start)return
+  const t=e.touches[0]
+  point={x:t.clientX,y:t.clientY}
+  if(ghost)e.preventDefault()
+  else if(Math.hypot(point.x-start.x,point.y-start.y)>8)finish(false)
+ },{passive:false})
+ card.addEventListener('touchend',()=>finish(true))
+ card.addEventListener('touchcancel',()=>finish(false))
+ card.addEventListener('contextmenu',e=>{if(ghost)e.preventDefault()})
+}
+
+function reorderDay(from,to){
+ const list=day().list
+ if(from===to||!list[from]||!list[to])return
+ checkpoint()
+ const before=new Map()
+ let prev
+ for(const stop of list){
+  before.set(stop,prev)
+  if(!stop.pause)prev=stop
+ }
+ list.splice(to,0,list.splice(from,1)[0])
+ prev=undefined
+ for(const stop of list){
+  if(before.get(stop)!==prev)clearRoute(stop)
+  if(!stop.pause)prev=stop
+ }
+ refreshPlan()
 }

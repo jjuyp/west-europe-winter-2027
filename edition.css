@@ -201,3 +201,44 @@ dialog .gPreview{height:310px}
  .atlasLinks{gap:0 12px}
  .atlasPicker{padding:6px}
 }
+
+/* Day planner */
+.planright.mapPinned .atlasDesk{margin:0}
+.planright.mapPinned .atlasTop{padding:3px 12px}
+.planright.mapPinned .atlasPicker{padding:5px}
+.planright.mapPinned .atlasLinks{padding:2px 10px;gap:0 12px}
+.planright.mapPinned .atlasLinks .link{font-size:13px}
+.planright.mapPinned>.stats{grid-template-columns:repeat(4,minmax(0,1fr));margin:0;gap:4px}
+.planright.mapPinned>.stats div{padding:9px 3px;border-radius:2px;font-size:13px;text-align:center;color:#355955}
+.planright.mapPinned>.stats strong{font-size:clamp(14px,1.16vw,19px);color:#103c3d;line-height:1.45;font-variant-numeric:tabular-nums}
+.dayDetails{min-width:0}
+.dayDetails .summary{padding:12px 16px;border-radius:4px}
+.dayDetails .summary h2{font-size:22px}
+.dayDetails p{font-size:14px;margin:7px 0}
+.dayDetails .actions{gap:5px}
+.dayDetails .actions button{flex:auto;padding:6px}
+.planright.mapPinned{display:flex;flex-direction:column;gap:8px;min-width:0}
+@media(min-width:921px){
+ .planlayout:has(.mapPinned){gap:clamp(18px,2vw,32px);grid-template-columns:minmax(0,1.12fr) minmax(0,1fr)}
+ .planlayout .planright.mapPinned{position:sticky;top:var(--pinTop,94px);margin-top:12px;align-self:start;max-height:calc(100dvh - var(--pinTop,94px) - 12px)}
+ .mapPinned .dayDetails{overflow-y:auto;min-height:0;scrollbar-width:thin;padding-right:6px}
+ .mapPinned>:not(.dayDetails){flex:none}
+ .mapPinned #map{height:clamp(180px,calc(100dvh - var(--pinTop,94px) - 300px),58dvh);min-height:0}
+ .mapPinned .gPreview{height:clamp(170px,calc(100dvh - var(--pinTop,94px) - 425px),48dvh)}
+ .planright.mapPinned:has(.atlasSingle[hidden]) .atlasDesk{border:0}
+}
+@media(max-width:920px){.mapPinned .dayDetails{overflow:visible}.planright.mapPinned>.stats{grid-template-columns:repeat(2,1fr)}}
+.dragHint{font-size:14px;color:#446563;margin:14px 0 10px}
+.stop.reorderable{position:relative;cursor:grab;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+.stop.reorderable input{user-select:text;-webkit-user-select:text}
+.stop.reorderable .idx{touch-action:none;cursor:grab;position:relative}
+.stop.reorderable .idx:after{content:"⠿";position:absolute;top:100%;left:50%;transform:translateX(-50%);color:#678681;font:22px/1.4 system-ui}
+.stop.reorderable .stopname{cursor:grab}
+.stop.reorderable:hover{border-color:#739c90}
+.movingDay,.movingDay *{cursor:grabbing!important}
+.movingDay iframe{pointer-events:none}
+.stop.movingStop{opacity:.35;border-style:dashed}
+.stop.floatingStop{position:fixed;z-index:1500;pointer-events:none;margin:0;box-shadow:0 12px 32px #143e3e33;border-color:#146658;background:#fffef8}
+.stop.dropAbove{box-shadow:0 -5px #147064}
+.stop.dropBelow{box-shadow:0 5px #147064}
+.stop.justMoved{border-color:#13705f;background:#f0faf4}
