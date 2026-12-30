@@ -70,7 +70,7 @@ function audit(rr,d=day()){let settings=d.settings||{};
  let t=time-x.m,h=hours(p,settings),sun=dusk(p)
  stay+=x.m;transit+=leg
  if(mode==='walk'&&a)walk+=dist(a,p)??0
- if(x.pause)continue
+ if(x.pause||x.transport)continue
  if(!eventAvailable(p,state.day))issues.push(p.n+'｜當天無此活動')
  else if(h==='休')issues.push(p.n+'｜休館')
  else if(h&&(t<num(h.slice(0,5))||time>num(h.slice(-5))))issues.push(p.n+'｜超出 '+h)

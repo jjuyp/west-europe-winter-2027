@@ -88,7 +88,7 @@ async function walkPair(a,b,btn){
  catch{btn.textContent='暫無路線，重試或開步行地圖'}finally{btn.disabled=false}
 }
 async function walkDay(btn){
- let d=day(),before=JSON.stringify(d),pairs=rows(d).filter(r=>r.mode==='walk'&&r.a?.xy&&r.p.xy&&!r.x.pause&&(r.x.leg==null||r.x.routed!=null)),updates=[]
+ let d=day(),before=JSON.stringify(d),pairs=rows(d).filter(r=>!r.x.transport&&r.mode==='walk'&&r.a?.xy&&r.p.xy&&!r.x.pause&&(r.x.leg==null||r.x.routed!=null)),updates=[]
  if(!pairs.length)return notice('沒有可更新的步行段，手動分鐘會保留')
  btn.disabled=true
  try{for(let r of pairs){

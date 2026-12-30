@@ -8,10 +8,10 @@ const link=(url,label,cls='link')=>/^https?:\/\//.test(url)?`<a rel="noopener no
 function items(ids,car=false){return ids.trim()?ids.trim().split(/\s+/).map(s=>{let [id,m]=s.split(':');return {id,m:+m||db[id].m,mode:car?'car':'auto'}}):[]}
 const newDay=([title,note,start,ids,night])=>({title,note,start,list:items(ids),night})
 let state={days:base.map(newDay),day:0,fav:[],startDate:new Date().toISOString().slice(0,10),people:3},page=0,country='',town='',cat='',query='',favorite=false,mapOn=false,limit=12,routeType='',map=null,markers={},backup,tm,saveFail=false
-function valid(o){return !!o&&Array.isArray(o.days)&&o.days.length>=1&&o.days.length<=31&&typeof o.startDate==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(o.startDate)&&Number.isFinite(Date.parse(o.startDate))&&Number.isInteger(o.people)&&o.people>=1&&o.people<=12&&Number.isInteger(o.day)&&o.day>=0&&o.day<o.days.length&&Array.isArray(o.fav)&&o.fav.every(i=>Object.hasOwn(db,i))&&o.days.every(d=>[d.title,d.note,d.night].every(v=>typeof v==='string')&&/^([01]\d|2[0-3]):[0-5]\d$/.test(d.start)&&Array.isArray(d.list)&&d.list.every(x=>(Object.hasOwn(db,x.id)||x.id==='manual'&&typeof x.label==='string')&&Number.isInteger(x.m)&&x.m>=0&&x.m<=1440&&['auto','walk','car','transit'].includes(x.mode)&&(x.leg==null||Number.isInteger(x.leg)&&x.leg>=0&&x.leg<=1440)))}
+function valid(o){return !!o&&Array.isArray(o.days)&&o.days.length>=1&&o.days.length<=31&&typeof o.startDate==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(o.startDate)&&Number.isFinite(Date.parse(o.startDate))&&Number.isInteger(o.people)&&o.people>=1&&o.people<=12&&Number.isInteger(o.day)&&o.day>=0&&o.day<o.days.length&&Array.isArray(o.fav)&&o.fav.every(i=>Object.hasOwn(db,i))&&o.days.every(d=>[d.title,d.note,d.night].every(v=>typeof v==='string')&&/^([01]\d|2[0-3]):[0-5]\d$/.test(d.start)&&Array.isArray(d.list)&&d.list.every(x=>transportValid(x)&&(Object.hasOwn(db,x.id)||x.id==='manual'&&typeof x.label==='string')&&Number.isInteger(x.m)&&x.m>=0&&x.m<=1440&&['auto','walk','car','transit'].includes(x.mode)&&(x.leg==null||Number.isInteger(x.leg)&&x.leg>=0&&x.leg<=1440)))}
 // Legacy unscoped browser data is not loaded automatically. Owner may explicitly import a JSON backup.
 function save(){if(eventDate!=='')eventDate=String(state.day);if(window.__westMember&&typeof memberChanged==='function')memberChanged();else saveFail=false;}
-const day=()=>state.days[state.day],place=x=>x.id==='manual'?{n:x.label,en:'自訂項目',q:x.point?.join(',')||x.label,xy:x.point,t:'自訂',g:'自訂'}:db[x.id]
+const day=()=>state.days[state.day],place=x=>x.transport?transportPlace(x):x.id==='manual'?{n:x.label,en:'自訂項目',q:x.point?.join(',')||x.label,xy:x.point,t:'自訂',g:'自訂'}:db[x.id]
 function notice(msg){clearTimeout(tm);$('#toast').textContent=msg;$('#toast').classList.add('on');tm=setTimeout(()=>$('#toast').classList.remove('on'),3200)}
 function modal(html){pop.innerHTML=`<button aria-label="關閉" class="x" onclick="pop.close()">${icon('close',21)}</button>${html}`;if(!pop.open)pop.showModal();pop.scrollTop=0;enter(pop)}
 pop.onclick=e=>{if(e.target===pop&&e.clientX<pop.getBoundingClientRect().left||e.target===pop&&e.clientX>pop.getBoundingClientRect().right)pop.close()}
@@ -26,7 +26,7 @@ function filters(){
  let pool=(page===1?foods:sites).filter(p=>!country||country===p.c),towns=[...new Set(pool.map(p=>p.t))],groups=[...new Set(pool.map(p=>p.r).filter(x=>x&&!towns.includes(x)))]
  return `<div class="filters"><div class="countries">${['',...countries].map(x=>`<button onclick="region('${x}')" class="${x===country?'chosen':''}">${x||'全部國家'}</button>`).join('')}</div>
  <div class="tools"><select aria-label="選擇城鎮" onchange="town=this.value;refresh()">${options([['','所有城鎮'],...groups.map(t=>[t,t+'全區']),...towns.map(t=>[t,t])],town)}</select>
- ${page===0?`<select aria-label="景點類別" onchange="cat=this.value;refresh()">${options([['','所有類型'],...[...new Set(sites.map(p=>p.g))].map(t=>[t,t])],cat)}</select>`:''}
+ ${page===0?`<select aria-label="景點類別" onchange="cat=this.value;refresh()">${options([['','所有類型'],['小景點','小景點（10–45 分鐘）'],...[...new Set(sites.map(p=>p.g))].map(t=>[t,t])],cat)}</select>`:''}
  <label class="search">${icon('search')}<input type="search" value="${esc(query)}" aria-label="搜尋" placeholder="${page?'搜尋店名、料理':'搜尋景點、城鎮'}" oninput="query=this.value;typeSearch(event)"></label>
  <button class="outline ${favorite?'chosen':''}" onclick="favorite=!favorite;render()">${icon('heart')} 收藏</button>
  ${!page?`<button class="outline ${mapOn?'chosen':''}" onclick="mapOn=!mapOn;render()">${icon(mapOn?'book':'map')} ${mapOn?'清單':'地圖'}</button>`:''}</div></div>`
@@ -42,7 +42,7 @@ function heading(k,n,d){return `<section class="wrap head"><small>${k}</small><h
 function fold(s){return s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replaceAll('騰','滕').replaceAll('斯特拉斯','史特拉斯').replaceAll('埃及桑','埃吉桑').replaceAll('根根巴哈','根根巴赫')}
 const lead=['d0','f2','l0','B05','F01','d30','f23','l34','C01','G05','d48','E01','d93','f39','l52','A01','E06','d78','D01']
 const leadFood=countries.map(c=>foods.find(p=>p.c===c)?.id)
-function pool(){const term=fold(query.trim());let ids=page?leadFood:lead;let data=(page?foods:sites).filter(p=>matches5(p)&&(!country||p.c===country)&&(!town||p.t===town||p.r===town)&&(!cat||cat===p.g)&&(!favorite||state.fav.includes(p.id))&&(!query||searchText(p).includes(term)))
+function pool(){const term=fold(query.trim());let ids=page?leadFood:lead;let data=(page?foods:sites).filter(p=>matches5(p)&&(!country||p.c===country)&&(!town||p.t===town||p.r===town)&&(!cat||(cat==='小景點'?p.micro===true:cat===p.g))&&(!favorite||state.fav.includes(p.id))&&(!query||searchText(p).includes(term)))
  return data.sort((a,b)=>rank(a)-rank(b))
  function rank(p){let i=ids.indexOf(p.id);return i>=0?i:(p.archive?500:p.top?30:50)}
 }
@@ -62,8 +62,8 @@ function plus(id){return `<button data-place="${id}" class="add ${added(id)?'alr
 function card(p){
  let food=p.g==='餐飲'
  return `<article class="card ${food?'meal':''}"><button class="body" onclick="detail('${p.id}')">
- ${food?`<div class="photo"><img src="${esc(p.img)}" alt="${esc(p.sample)}" loading="lazy" decoding="async"><span>${esc(p.t)} · 料理示意</span></div>`:`<div class="photo">${p.img?`<img loading="lazy" decoding="async" alt="${esc(p.sample||p.n)}" src="${p.img}">`:`<div class="activity-no-photo"><strong>${esc(p.event?.type||p.g)}</strong>活動照片待補</div>`}<span>${esc(p.t)}${p.sample?' · 示意':''}</span></div>`}
- <div class="copy">${food?'':`<small>${p.c}　/　${p.g}</small>`}<h3>${esc(p.n)}</h3>${food?`<b>${esc(p.en)}</b>`:''}<p>${esc(p.d.split('。')[0])}。</p>${eventBadge(p)}${page===5?scopeLabel(p,state.day):""}</div></button>${heart(p.id)}
+ ${food?`<div class="photo"><img src="${esc(p.img)}" alt="${esc(p.sample)}" loading="lazy" decoding="async"><span>${esc(p.t)} · 料理示意</span></div>`:`<div class="photo">${p.img?`<img loading="lazy" decoding="async" alt="${esc(p.sample||p.n)}" src="${p.img}">`:`<div class="activity-no-photo"><strong>${esc(p.event?.type||p.g)}</strong>實景照片待補</div>`}<span>${esc(p.t)}${p.sample?' · 示意':''}</span></div>`}
+ <div class="copy">${food?'':`<small>${p.c}　/　${p.micro?'小景點 · ':''}${p.g}</small>`}<h3>${esc(p.n)}</h3>${food?`<b>${esc(p.en)}</b>`:''}<p>${esc(p.d.split('。')[0])}。</p>${eventBadge(p)}${page===5?scopeLabel(p,state.day):""}</div></button>${heart(p.id)}
  <div class="cardfoot">${icon('time',16)} ${hm(p.m)}${plus(p.id)}</div></article>`
 }
 function quick(id){if(added(id)){detail(id);return}if(!allowEvent(db[id],state.day))return;checkpoint();day().list.push(...items(id));save();if(page===3||!$('#rail')){render();notice('已加入行程');return}rail();let a=document.querySelector('[data-place='+CSS.escape(id)+']');if(a){a.classList.add('already');a.innerHTML=icon('check')+' 已排入';a.setAttribute('aria-label',db[id].n+' 已排入，查看詳情');pulse(a)}notice('已加入 '+date(state.day)+' · '+db[id].n)}
@@ -78,7 +78,7 @@ function detail(id){
  let other=sites.filter(x=>x.t===p.t&&x.id!==id&&!x.archive&&x.g!=='交通'&&x.g!=='美食').sort((a,b)=>(dist(p,a)??999)-(dist(p,b)??999))[0]
  let more=p.tip||(!food&&other?`同一帶可接著看「${other.n}」，另留 ${other.m} 分鐘。`:'')
  let detail=[p.d,p.extra||'',more].join('');if(detail.length>200)detail=p.d
- modal(`<div class="bigpic">${p.img?`<img src="${p.img}" alt="${esc(p.sample||p.n)}">`:`<div class="activity-no-photo"><strong>${esc(p.event?.type||p.g)}</strong>活動照片待補</div>`}${heart(id)}</div><div class="pad">
+ modal(`<div class="bigpic">${p.img?`<img src="${p.img}" alt="${esc(p.sample||p.n)}">`:`<div class="activity-no-photo"><strong>${esc(p.event?.type||p.g)}</strong>實景照片待補</div>`}${heart(id)}</div><div class="pad">
  <small>${p.c}　/　${p.t}　·　${p.g}　·　${hm(p.m)}</small><h2>${esc(p.n)}</h2><b>${esc(p.en)}</b>
  <p>${esc(detail)}</p>${eventDetails(p)}${p.info?`<p class="muted">${esc(p.info)}</p>`:''}
  <div class="actions">${link(gm(p),'Google 地圖')}${link(p.link,food?'店家與菜單':'景點資訊')}${link(p.route,'查原起點交通')}${p.xy&&!food?`<button class="link" onclick="focusPlace('${id}')">看圖釘</button>`:''}</div>

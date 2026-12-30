@@ -27,7 +27,7 @@ const themes5={
 }
 function matches5(p){
  if(alias5.has(p.id)&&!favorite)return false
- return !lens5||favorite||themes5[lens5].test([p.g,p.n,p.en,p.d].join(' '))&&!/登山|植物園|動物園|健行|爬山|博物館(?!外觀)/.test(p.n)
+ return !lens5||favorite||(lens5==='小景點'?p.micro===true:themes5[lens5].test([p.g,p.n,p.en,p.d].join(' '))&&!/登山|植物園|動物園|健行|爬山|博物館(?!外觀)/.test(p.n))
 }
 function sync5(){root.querySelectorAll('.lenses button').forEach(b=>b.setAttribute('aria-pressed',String(b.textContent===lens5)))}
 function folio5(){
@@ -48,7 +48,7 @@ function folio5(){
    tools.classList.add('search5')
    if(town||cat){tools.classList.add('expanded5');toggle.setAttribute('aria-expanded','true')}
   }
-  if(!favorite)for(const key of Object.keys(themes5).slice(...(page?[6,9]:[0,6]))){
+  if(!favorite)for(const key of (page?Object.keys(themes5).slice(6,9):['小景點',...Object.keys(themes5).slice(0,6)])){
    const btn=action46(key,()=>{lens5=lens5===key?'':key;refresh()},'lens')
    el.append(btn)
   }
@@ -137,24 +137,8 @@ document.addEventListener('error',e=>{
  const s=document.createElement('small');s.textContent='照片暫時無法顯示';s.className='imageFail';img.replaceWith(s)
 },true)
 function links5(d){
- const r=rows(d).filter(x=>!x.x.pause)
- if(!r.length)return ''
- let result='<p>逐段開啟 Google 地圖，依站序銜接。班次與路況請在出發前確認。</p>'
- for(let i=0;i<r.length;){
-  const a=r[i]
-  if(!r[i+1]){if(!i)result+=link(gm(a.p),a.p.n);break}
-  const m=r[i+1].mode
-  let j=i+1
-  function url(k){
-   let u=directions(a.p,r[k].p,{walk:'walking',transit:'transit',car:'driving'}[m])
-   if(k>i+1)u+='&waypoints='+enc(r.slice(i+1,k).map(x=>mapTarget(x.p)).join('|'))
-   return u
-  }
-  while(m!=='transit'&&j-i<4&&r[j+1]?.mode===m&&url(j+1).length<1950)j++
-  result+='<p>'+link(url(j),modes[m]+' · '+r.slice(i,j+1).map(x=>(x.i+1)+' '+x.p.n).join(' → '))+'</p>'
-  i=j
- }
- return result
+ const r=rows(d).filter(x=>!x.x.pause);if(!r.length)return '';
+ return '<p>依站序逐段查 Google 地圖；時間及班次出發前確認。</p>'+r.map(x=>'<p>'+(x.url?link(x.url,(x.x.transport?transportKinds[x.x.transport.kind]:modes[x.mode])+' · '+(x.x.transport?x.x.transport.from+' → '+x.x.transport.to:x.a?.n+' → '+x.p.n)):link(gm(x.p),x.p.n))+'</p>').join('');
 }
 const methods5=['直達巴士','火車','短租自駕']
 function travel5(d){
@@ -207,7 +191,7 @@ function ideas5(budget,style){
   let best
   for(let j=1;j<=d.list.length;j++){
    const a=before[j-1],b=before[j]
-   if(a.x.pause||!a.p.xy||b&&(b.x.pause||!b.p.xy||b.x.leg!=null||b.mode!=='walk'||b.x.routed!=null))continue
+   if(a.x.pause||a.x.transport||!a.p.xy||b&&(b.x.pause||b.x.transport||!b.p.xy||b.x.leg!=null||b.mode!=='walk'||b.x.routed!=null))continue
    const first=dist(a.p,p),second=b?dist(p,b.p):0
    if(Math.max(first,second)>1.35||first<.01||b&&second<.01)continue
    const list=d.list.slice()
