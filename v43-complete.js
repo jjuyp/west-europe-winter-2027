@@ -12,7 +12,7 @@ function variant(name,use){if(!window.__westMember)return memberEntry();
 }
 function variantInfo(d){
  const c=d.settings||{}
- return `<p>住宿　${esc(c.hotel||d.night)}　${esc(c.bags||'')}<br>${esc([c.from,c.to].filter(Boolean).join(' → '))}　${['巴士','火車','租車'].map((s,i)=>c['fare'+i]!=null?s+' €'+c['fare'+i]*(i===2?1:3):'').filter(Boolean).join(' / ')}<br>${esc(d.note)}</p>`
+ return `<p>住宿　${esc(c.hotel||d.night)}　${esc(c.bags||'')}<br>${esc([c.from,c.to].filter(Boolean).join(' → '))}　${['巴士','火車','租車'].map((s,i)=>c['fare'+i]!=null?s+' €'+c['fare'+i]*(i===2?1:state.people):'').filter(Boolean).join(' / ')}<br>${esc(d.note)}</p>`
 }
 function safeTrip(o){
  const obj=x=>x&&typeof x==='object'&&!Array.isArray(x)
@@ -45,7 +45,7 @@ function manualExtra(d,i){
  let points=pts.map((r,j)=>[20+(xs[j]-min)*.65*k,20+(max-ys[j])*k])
  svg=`<figure style="margin:1em 0"><figcaption>離線方位示意 · 北朝上，僅連接有座標的站點，非實際道路</figcaption><svg viewBox="0 0 480 210" style="width:100%;max-width:520px"><polyline points="${points.join(' ')}" fill="none" stroke="#cc884e" stroke-width="3"/>${points.map(([x,y],j)=>`<circle cx="${x}" cy="${y}" r="10" fill="#204e53"/><text x="${x}" y="${y+4}" font-size="11" text-anchor="middle" fill="white">${pts[j].i+1}</text>`).join('')}</svg><p>${pts.map(r=>(r.i+1)+' '+esc(r.p.n)).join(' → ')}</p></figure>`
  }
- return svg+'<p>'+esc([c.locker,c.forecast,c.from,c.to].filter(Boolean).join(' · '))+'</p>'+ (window.__westMember?['原始','A','B']:[]).map(n=>{let v=planSource(i,n);return v?'<h4>'+planTitle(n)+'</h4>'+variantInfo(v)+rows(v).map(r=>r.start+' '+esc(r.p.n)).join(' → '):''}).join('')
+ return travelNotes5(d,i)+svg+'<p>'+esc([c.locker,c.forecast,c.from,c.to].filter(Boolean).join(' · '))+'</p>'+ (window.__westMember?['原始','A','B']:[]).map(n=>{let v=planSource(i,n);return v?'<h4>'+planTitle(n)+'</h4>'+variantInfo(v)+rows(v).map(r=>r.start+' '+esc(r.p.n)).join(' → '):''}).join('')
 }
 
 function travelQuery(url){let u=new URL(url),p=u.searchParams;if(u.hostname==='api.open-meteo.com')return {kind:'weather',point:[+p.get('latitude'),+p.get('longitude')],date:p.get('start_date')};if(u.hostname==='routing.openstreetmap.de'){let [a,b]=u.pathname.split('/').at(-1).split(';').map(s=>s.split(',').map(Number).reverse());return {kind:'walking',from:a,to:b}}if(u.hostname==='overpass-api.de'){let q=p.get('data'),m=q.match(/around:1500,(-?[0-9.]+),(-?[0-9.]+)/),category=['amenity=pharmacy','amenity=toilets','luggage_locker','shop=supermarket'].findIndex(t=>q.includes(t));if(m&&category>=0)return {kind:'nearby',point:[+m[1],+m[2]],category}}if(u.hostname==='api.frankfurter.dev')return {kind:'exchange'};throw Error('unsupported service')}

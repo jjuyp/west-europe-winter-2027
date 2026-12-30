@@ -28,8 +28,8 @@ function exportsBox(){
 function download(name,txt,type){let url=URL.createObjectURL(new Blob([txt],{type})),a=document.createElement('a');a.href=url;a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),25000)}
 $('#file').onchange=async e=>{let file=e.target.files[0];if(!file)return;try{let obj=JSON.parse(await file.text());if(!valid(obj)||!safeTrip(obj))throw Error();if(confirm('以備份取代目前的 17 天行程和收藏？')){checkpoint();state=obj;save();go(3);notice('已匯入備份')}}catch{notice('檔案格式不符，原行程已保留')}e.target.value=''}
 function csv(){
- let table=[['日期','每日行程','住宿','備註','抵達','離開','城鎮','名稱','原名或料理','停留分鐘','移動方式','移動分鐘','估算依據','位置','前段路線','介紹','活動類型','活動時間','日期符合','活動來源']]
- state.days.forEach((d,i)=>{let dayData=['2027/'+date(i).split(' ')[0],d.title,d.night,d.note],r=rows(d);if(!r.length)table.push(dayData);for(let x of r)table.push([...dayData,x.start,x.end,x.p.t,x.p.n,x.p.en,x.x.m,x.i?modes[x.mode]:'',x.leg,x.desc,gm(x.p),x.url,x.p.d||'',x.p.event?.type||'',x.p.event?.when||'',eventStatus(x.p,i),x.p.event?.source||''])})
+ let table=[['日期','每日行程','住宿','備註','抵達','離開','城鎮','名稱','原名或料理','停留分鐘','移動方式','移動分鐘','估算依據','位置','前段路線','介紹','活動類型','活動時間','日期符合','活動來源','當日主要交通及預算']]
+ state.days.forEach((d,i)=>{let dayData=['2027/'+date(i).split(' ')[0],d.title,d.night,d.note],r=rows(d);if(!r.length)table.push([...dayData,...Array(16).fill(''),travelLine5(d)]);for(let x of r)table.push([...dayData,x.start,x.end,x.p.t,x.p.n,x.p.en,x.x.m,x.i?modes[x.mode]:'',x.leg,x.desc,gm(x.p),x.url,x.p.d||'',x.p.event?.type||'',x.p.event?.when||'',eventStatus(x.p,i),x.p.event?.source||'',x.i?'':travelLine5(d)])})
  download('冬行西歐_每日行程.csv','\ufeff'+table.map(r=>r.map(t=>'"'+String(t).replace(/^(\s*[=+\-@])/,"'$1").replaceAll('"','""')+'"').join(',')).join('\r\n'),'text/csv;charset=utf-8')
 }
 async function withPhotos(){

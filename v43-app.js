@@ -20,8 +20,8 @@ function undo(){if(backup){let prev=JSON.parse(backup);backup=null;state=prev;sa
 function options(list,selected){return list.map(([v,t])=>`<option value="${esc(v)}" ${v==selected?'selected':''}>${esc(t)}</option>`).join('')}
 const dateOptions=(i=state.day)=>options(state.days.map((x,j)=>[j,date(j)+'　'+x.title]),i)
 function chooseDay(i){state.day=+i;if(page===5&&eventDate!=='')eventDate=String(i);save();render()}
-function go(p){page=p;if(p===5&&eventDate!=='')eventDate=String(state.day);query=town=country=cat=routeType='';favorite=false;mapOn=false;limit=12;pop.close();render();scrollTo(0,0);enter(root.firstElementChild)}
-function render(){if(eventDate!=='')eventDate=String(state.day);clearTimeout(typing);if(map){map.remove();map=null}markTab();if(page<2)browse();if(page===2)ideas();if(page===3)planner();if(page===4)handbook();if(page===5)eventBrowse();if(page===6)deskView();if(page!==0)root.insertAdjacentHTML('afterbegin',shortcuts());chapter()}
+function go(p){lens5="";page=p;if(p===5&&eventDate!=='')eventDate=String(state.day);query=town=country=cat=routeType='';favorite=false;mapOn=false;limit=12;pop.close();render();scrollTo(0,0);enter(root.firstElementChild)}
+function render(){if(eventDate!=='')eventDate=String(state.day);clearTimeout(typing);if(map){map.remove();map=null}markTab();if(page<2)browse();if(page===2)ideas();if(page===3)planner();if(page===4)handbook();if(page===5)eventBrowse();if(page===6)deskView();if(page!==0)root.insertAdjacentHTML('afterbegin',shortcuts());chapter();folio5()}
 function filters(){
  let pool=(page===1?foods:sites).filter(p=>!country||country===p.c),towns=[...new Set(pool.map(p=>p.t))],groups=[...new Set(pool.map(p=>p.r).filter(x=>x&&!towns.includes(x)))]
  return `<div class="filters"><div class="countries">${['',...countries].map(x=>`<button onclick="region('${x}')" class="${x===country?'chosen':''}">${x||'全部國家'}</button>`).join('')}</div>
@@ -31,8 +31,8 @@ function filters(){
  <button class="outline ${favorite?'chosen':''}" onclick="favorite=!favorite;render()">${icon('heart')} 收藏</button>
  ${!page?`<button class="outline ${mapOn?'chosen':''}" onclick="mapOn=!mapOn;render()">${icon(mapOn?'book':'map')} ${mapOn?'清單':'地圖'}</button>`:''}</div></div>`
 }
-function region(v){country=v;town=cat=query='';limit=12;render();enter(document.querySelector('.scenery'));enter(document.querySelector('#results .section'))}
-function refresh(){limit=12;results()}
+function region(v){lens5="";country=v;town=cat=query='';limit=12;render();enter(document.querySelector('.scenery'));enter(document.querySelector('#results .section'))}
+function refresh(){limit=12;results();sync5()}
 function browse(){
  root.innerHTML=`${page===0?`${panorama()}${shortcuts()}`:heading('LOCAL TABLE','城鎮美食','從地方料理挑一間店，留一小時好好吃飯。菜色與冬季店休請以店家公告為準。')}
  <div class="wrap content">${filters()}<div class="layout"><div id="results"></div><aside id="rail"></aside></div></div>`
@@ -42,7 +42,7 @@ function heading(k,n,d){return `<section class="wrap head"><small>${k}</small><h
 function fold(s){return s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replaceAll('騰','滕').replaceAll('斯特拉斯','史特拉斯').replaceAll('埃及桑','埃吉桑').replaceAll('根根巴哈','根根巴赫')}
 const lead=['d0','f2','l0','B05','F01','d30','f23','l34','C01','G05','d48','E01','d93','f39','l52','A01','E06','d78','D01']
 const leadFood=countries.map(c=>foods.find(p=>p.c===c)?.id)
-function pool(){const term=fold(query.trim());let ids=page?leadFood:lead;let data=(page?foods:sites).filter(p=>(!country||p.c===country)&&(!town||p.t===town||p.r===town)&&(!cat||cat===p.g)&&(!favorite||state.fav.includes(p.id))&&(!query||searchText(p).includes(term)))
+function pool(){const term=fold(query.trim());let ids=page?leadFood:lead;let data=(page?foods:sites).filter(p=>matches5(p)&&(!country||p.c===country)&&(!town||p.t===town||p.r===town)&&(!cat||cat===p.g)&&(!favorite||state.fav.includes(p.id))&&(!query||searchText(p).includes(term)))
  return data.sort((a,b)=>rank(a)-rank(b))
  function rank(p){let i=ids.indexOf(p.id);return i>=0?i:(p.archive?500:p.top?30:50)}
 }
@@ -56,7 +56,7 @@ function results(){
 }
 function more(){let a=pool(),k=limit;limit+=18;$('.grid').insertAdjacentHTML('beforeend',a.slice(k,limit).map(card).join(''));if(limit>=a.length)$('.more').remove();else $('.more').textContent='載入更多　'+limit+' / '+a.length+' ＋'}
 const added=id=>day().list.some(x=>x.id===id)
-function fav(id){if(state.fav.includes(id))state.fav=state.fav.filter(x=>x!==id);else state.fav.push(id);save();if(favorite&&page<2)results();if(favorite&&page===5)eventBrowse();document.querySelectorAll('.fav'+id).forEach(el=>{el.classList.toggle('liked',state.fav.includes(id));el.setAttribute('aria-pressed',state.fav.includes(id))})}
+function fav(id){if(state.fav.includes(id))state.fav=state.fav.filter(x=>x!==id);else state.fav.push(id);save();if(favorite&&page<2)results();if(favorite&&page===5)render();document.querySelectorAll('.fav'+id).forEach(el=>{el.classList.toggle('liked',state.fav.includes(id));el.setAttribute('aria-pressed',state.fav.includes(id))})}
 function heart(id){return `<button aria-label="收藏 ${esc(db[id].n)}" aria-pressed="${state.fav.includes(id)}" class="fav fav${id} ${state.fav.includes(id)?'liked':''}" onclick="fav('${id}')">${icon('heart',20)}</button>`}
 function plus(id){return `<button data-place="${id}" class="add ${added(id)?'already':''}" onclick="quick('${id}')" aria-label="將${esc(db[id].n)}加入所選日期">${icon(added(id)?'check':'plus',18)} ${added(id)?'已排入':'加入'}</button>`}
 function card(p){

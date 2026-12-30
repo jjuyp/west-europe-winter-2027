@@ -33,7 +33,7 @@ const neighbourhoods = [
 const priorities=['交通','景點','CP 值'], inks=['#235449','#b23725','#007361']
 function stayGuide(){
  if(page!==0)go(0)
- if(!pool().some(p=>p.xy)){country=town=cat=query='';favorite=false;render()}
+ if(!pool().some(p=>p.xy)){lens5='';country=town=cat=query='';favorite=false;render()}
  mapOn=true
  results()
  document.querySelector('.atlasSwitch')?.click()
@@ -99,6 +99,8 @@ const mapCountries=['Germany','France','Luxembourg','Belgium','Netherlands']
 function mapTarget(p){
  const raw=String(p?.q||p?.n||'').trim()
  if(!p?.id || !db[p.id])return raw
+ if(p.id==='C11')return 'Gravensteen, Sint-Veerleplein 11, Gent, Belgium'
+ if(p.id==='K12')return 'Atomium, Place de l’Atomium 1, 1020 Bruxelles, Belgium'
  const nation=mapCountries[countries.indexOf(p.c)]
  if(/^[-\d.]+,\s*[-\d.]+$/.test(raw)){
   const city=townsForMaps[p.t]
@@ -131,6 +133,8 @@ function chapter(){
   tabs[4].innerHTML='<span>每日驚喜</span><b aria-hidden="true">驚喜</b>'
   tabs[4].setAttribute('aria-label','每日驚喜')
   tabs[4].onclick=surprise46
+  Object.assign(icons,{dish:'M4 2v7c0 3 6 3 6 0V2 M7 2v20 M19 2c-4 0-5 8-4 12h4 M19 2v20', sparkle:'M10 2Q11 11 20 12Q11 13 10 22Q9 13 1 12Q9 11 10 2 M19 1v6 M16 4h6', tent:'M3 11v10h18V11 M2 11l3-8h14l3 8Q19 15 16 11Q12 15 8 11Q5 15 2 11 M8 21v-5h5v5',case5:'M3 7h18v14H3z M8 7V3h8v4 M7 7v14 M17 7v14'})
+  tabs.forEach((btn,i)=>btn.insertAdjacentHTML("afterbegin",icon(["search","dish","cal","map","sparkle","tent","case5"][i],19)))
   markTab()
  }
  const guest=!window.__westBootstrap&&!window.__westMember
@@ -157,8 +161,8 @@ function chapter(){
  }
  if(page===2){
   routeActions46()
-  root.querySelector('[aria-label="提案國家"]').onchange=function(){country=this.value;render()}
-  root.querySelector('[aria-label="提案類型"]').onchange=function(){routeType=this.value;render()}
+  root.querySelector('[aria-label="提案國家"]').onchange=function(){country=this.value;limit=12;render()}
+  root.querySelector('[aria-label="提案類型"]').onchange=function(){routeType=this.value;limit=12;render()}
  }
  if(page===3){
   plannerEvents=new AbortController()
@@ -549,15 +553,22 @@ function openStops46(index){
  anchor.value=String(chosen.i)
  function list(){
   const origin=anchors.find(a=>a.i===+anchor.value)
-  const matches=all.filter(p=>p.xy&&!p.archive&&!added(p.id)&&p.g!=='交通'&&eventAvailable(p,state.day)&&(!kind.selectedIndex||(kind.selectedIndex===1?!p.event&&p.g!=='餐飲':kind.selectedIndex===2?p.g==='餐飲':p.event||p.g==='市集')))
+  const matches=all.filter(p=>!alias5.has(p.id)&&p.xy&&!p.archive&&!added(p.id)&&p.g!=='交通'&&eventAvailable(p,state.day)&&(!kind.selectedIndex||(kind.selectedIndex===1?!p.event&&p.g!=='餐飲':kind.selectedIndex===2?p.g==='餐飲':p.event||p.g==='市集')))
    .map(p=>({p,d:dist(origin.p,p)})).filter(a=>a.d*17<=+range.value).sort((a,b)=>a.d-b.d)
   pop.querySelector('.nearCaption').textContent=matches.length?matches.length+' 處可加入 · 依直線距離估算步行時間':'這個範圍沒有合適地點，可放大範圍或切換分類。'
+  if(kind.selectedIndex===2){
+   const same=foods.filter(p=>!p.xy&&p.t===origin.p.t&&!added(p.id))
+   if(same.length){
+    matches.push(...same.map(p=>({p,d:null})))
+    pop.querySelector('.nearCaption').textContent='另列 '+same.length+' 家同城餐廳，無座標，不套用步行範圍。'
+   }
+  }
   const results=pop.querySelector('.nearChoices')
   results.replaceChildren()
   function more(offset){
    for(const {p,d} of matches.slice(offset,offset+6)){
     const row=document.createElement('div')
-    row.innerHTML=(p.img?'<img loading="lazy" alt="" src="'+esc(p.img)+'">':'')+'<div><b>'+esc(p.n)+'</b><small>'+esc(p.g)+' · '+km(d)+' · 約 '+Math.max(1,Math.ceil(d*17))+' 分</small>'+link(directions(origin.p,p,'walking'),'查步行路線')+'</div>'
+    row.innerHTML=(p.img?'<img loading="lazy" alt="" src="'+esc(p.img)+'">':'')+'<div><b>'+esc(p.n)+'</b><small>'+(d==null?'同城 · '+esc(p.en)+' · 距離待查':esc(p.g)+' · '+km(d)+' · 約 '+Math.max(1,Math.ceil(d*17))+' 分')+'</small>'+link(directions(origin.p,p,'walking'),'查步行路線')+'</div>'
     row.append(action46('＋ 加入',()=>{
      if(day().list[origin.i]!==origin.x||added(p.id)||!allowEvent(p,state.day))return
      checkpoint()
@@ -598,7 +609,7 @@ function tools46(){
  panel.innerHTML='<div class="actions"><button>選出發地</button><button>選目的地</button><button class="link">交換起訖</button></div><select aria-label="從行程或景點中選擇位置"></select><div class="transitMap" aria-label="點地圖標記出發地與目的地"></div><p aria-live="polite"></p><div class="actions"><button class="main">套用起訖</button><span class="transportLink46"></span></div>'
  const [a,b,flip,apply]=panel.querySelectorAll('button'),pick=panel.querySelector('select'),status=panel.querySelector('p')
  const plotted=day().list.filter(x=>!x.pause).map(place).filter(p=>p.xy)
- const points=[...plotted,...all.filter(p=>p.xy&&!p.archive&&!plotted.includes(p)).sort((x,y)=>String(x.t||'').localeCompare(y.t||'','zh-TW'))]
+ const points=[...plotted,...all.filter(p=>!alias5.has(p.id)&&p.xy&&!p.archive&&!plotted.includes(p)).sort((x,y)=>String(x.t||'').localeCompare(y.t||'','zh-TW'))]
  pick.innerHTML='<option value="">從當日行程或景點選取…</option>'+options(points.map((p,i)=>[i,(i<plotted.length?'當天 · ':'')+p.t+' · '+p.n]),-1)
  let active=0
  const view=L.map(panel.querySelector('.transitMap'),{scrollWheelZoom:false,doubleClickZoom:false}).setView([50.4,5.8],6)
@@ -618,6 +629,9 @@ function tools46(){
   if(drafts46.has(day()))apply.textContent='套用新起訖'
   pins.clearLayers()
   const coords=values.map(locate)
+  let summary=panel.querySelector('.chosen5')
+  if(!summary){summary=document.createElement('strong');summary.className='chosen5';pick.after(summary)}
+  summary.textContent=values.map((v,i)=>points.find(p=>p.xy.join(',')===v||mapTarget(p)===v)?.n||v||(i?'終點':'起點')).join(' → ')
   const valid=coords.filter(Boolean)
   if(valid.length===2)L.polyline(valid,{dashArray:'6 7',weight:3,color:'#aa4b27',interactive:false}).addTo(pins)
   coords.forEach((xy,i)=>{
@@ -653,7 +667,13 @@ function tools46(){
   const y=window.scrollY
   checkpoint()
   drafts46.delete(day())
-  Object.assign(config(),{from:values[0],to:values[1]})
+  const c=config()
+  if(c.from!==values[0]||c.to!==values[1]){
+   if([0,1,2].some(i=>c['fare'+i]!=null||c['mins'+i]!=null)&&!confirm('起訖已改變，將清除這段的舊票價、時間和轉乘資料。確定套用？'))return
+   for(let i=0;i<3;i++)for(const k of ['fare','mins','changes','gap'])delete c[k+i]
+   delete c.travel5
+  }
+  Object.assign(c,{from:values[0],to:values[1]})
   refreshPlan()
   window.scrollTo({top:y,behavior:'instant'})
   notice('已套用起訖，請依新路線核對票價與時間')

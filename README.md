@@ -9,3 +9,7 @@ The browser never caches the private bootstrap response in its service worker. P
 Run with any static HTTP server. Hosted authentication redirects use the configured GitHub Pages URL. Recreating the deployment requires provisioning the private seed separately through an administrator-only connection. Never publish the private seed, credentials or personal trip data in a migration.
 
 Older public Git commits may still contain previously published itinerary information. Removing it from the latest version does not erase historical copies, forks or downloads.
+
+## V5.0
+
+Release comparison, desktop/mobile screenshots, independent review and laboratory metrics: [QA V5.0](qa/v5/index.html). No database or authorization change. Previous stable release: a8a4d5a43dbd529a38bccfcd9759e419916dc5b2.

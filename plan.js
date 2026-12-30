@@ -16,7 +16,7 @@ function rows(d){
 }
 function drawMap(data,plan=false){
  let pins=data.filter(x=>x.xy),note=$('#mapnote')
- note.textContent=`${pins.length} 個圖釘，${data.length-pins.length} 處僅提供地名導航。比荷與補充點位置約略。${plan?'虛線為順序示意。':''}`
+ note.textContent=`${pins.length} 個圖釘，${data.length-pins.length} 處僅提供地名導航。概略點請核對入口。${plan?'虛線為順序示意。':''}`
  if(!window.L||!pins.length){$('#map').hidden=true;return}
  markers={};map=L.map('map',{scrollWheelZoom:false,preferCanvas:true}).fitBounds(pins.map(x=>x.xy),{padding:[30,30],maxZoom:15})
  const view=map
@@ -71,7 +71,7 @@ function ideas(){
  root.innerHTML=heading('DAY TRIPS　/　54 ROUTES','一日提案','從五條驚喜散步、冬季追雪到整日小旅行。點開看停靠順序，再選擇加入哪一天。')+`<div class="wrap content">
  
  <div class="tools"><select aria-label="提案國家" onchange="country=this.value;ideas()">${options([['','全部國家'],...countries.map(c=>[c,c])],country)}</select><select aria-label="提案類型" onchange="routeType=this.value;ideas()">${options([['','全部提案'],...['驚喜','一日遊','追雪','自駕','散步'].map(c=>[c,c])],routeType)}</select><span>${arr.length} 條路線</span></div>
- <div class="grid idea">${arr.map(([title,note,start,ids,type,i])=>{let a=items(ids).map(place),hero=a.find(x=>x.g!=='交通')||a[0];return `<button class="card body" onclick="routeBox(${i})"><div class="photo"><img src="${hero.img}" alt="${esc(hero.sample||hero.n)}" loading="lazy" decoding="async"><span>${type} · ${hero.c}</span></div><div class="copy"><small>${start}　/　${a.length} 站</small><h3>${esc(title)}</h3><p>${esc(note)}</p><strong>預覽並加入 →</strong></div></button>`}).join('')||'<p>這個組合沒有提案，請改選其他類型。</p>'}</div></div>`
+ <div class="grid idea" data-total="${arr.length}">${arr.slice(0,limit).map(([title,note,start,ids,type,i])=>{let a=items(ids).map(place),hero=a.find(x=>x.g!=='交通')||a[0];return `<button class="card body" onclick="routeBox(${i})"><div class="photo"><img loading="lazy" decoding="async" src="${hero.img}" alt="${esc(hero.sample||hero.n)}" loading="lazy" decoding="async"><span>${type} · ${hero.c}</span></div><div class="copy"><small>${start}　/　${a.length} 站</small><h3>${esc(title)}</h3><p>${esc(note)}</p><strong>預覽並加入 →</strong></div></button>`}).join('')||'<p>這個組合沒有提案，請改選其他類型。</p>'}</div></div>`
 }
 function buildRoute(i){let [title,note,start,ids,type]=routes[i];let list=items(ids,type==='自駕'||i===12||i===15);if(i===5)list[3].mode='car';if(i===1)list.forEach(x=>x.mode='walk');if(i===13)list[1].leg=20;return {title,note,start,list}}
 function routeBox(i){let r=buildRoute(i),rr=rows(r)

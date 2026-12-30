@@ -7,5 +7,5 @@ const base=Array.from({length:7},(_,i)=>['第 '+(i+1)+' 天','','09:00','','']);
 const old={D:[],C:[],H:[],P:[],S:{}};
 const privateText={heroTitle:'自由探索西歐',heroCaption:'古城、河岸、自然、美食與季節體驗',heroFoot:'自選日期・自訂路線',heroMeta:'V4.3 旅遊規劃',eventNotes:Array(5).fill('活動日期與營運以官方最新公告為準。'),compareHTML:'',bookNote:''};
 const routes=[];
-function buildPublicRoutes(){let groups={};for(let p of Object.values(db)){if(p.xy&&!p.event&&p.g!=='餐飲'&&p.img)(groups[p.c+'｜'+p.t]??=[]).push(p)}
+function buildPublicRoutes(){let groups={};for(let p of Object.values(db)){if(p.xy&&!p.event&&!/博物館|動物園|植物園|登山|健行|爬山/.test(p.n)&&p.g!=='餐飲'&&p.img)(groups[p.c+'｜'+p.t]??=[]).push(p)}
  for(let [town,places] of Object.entries(groups)){if(places.length<3)continue;let name=town.split('｜')[1];for(let [type,label,pref] of [['散步','城鎮散步',[]],['一日遊','歷史古城',['古城','古蹟','城堡']],['驚喜','在地與自然',['自然','在地','水岸','觀景','市集']]]){let candidates=pref.length?places.filter(p=>pref.includes(p.g)):places;if(candidates.length<3)continue;let list=[candidates[0]],rest=candidates.slice(1);while(rest.length&&list.length<6){const a=list.at(-1);rest.sort((x,y)=>Math.hypot(x.xy[0]-a.xy[0],x.xy[1]-a.xy[1])-Math.hypot(y.xy[0]-a.xy[0],y.xy[1]-a.xy[1]));list.push(rest.shift())}routes.push([name+' '+label,'依公開景點座標產生建議，請查營業及實際路線。','09:00',list.map(p=>p.id).join(' '),type])}}}
