@@ -1,4 +1,4 @@
-// Append-only public catalog: stable IDs for saved trips.
+// Append-only public catalog; geodata from linked OSM records (ODbL), individual photo licenses below.
 publicCatalog.push(...[
   {
     "n": "尿尿小妹",
@@ -10,7 +10,19 @@ publicCatalog.push(...[
     "m": 10,
     "q": "Jeanneke Pis, Brussels, Belgium",
     "source": "https://www.visit.brussels/en/visitors/venue-details.Jeanneke-Pis.263224",
-    "micro": true
+    "micro": true,
+    "xy": [
+      50.848524,
+      4.354114
+    ],
+    "geoSource": "https://www.openstreetmap.org/node/249292417",
+    "approx": false,
+    "img": "https://upload.wikimedia.org/wikipedia/commons/e/ec/Bruksela%2C_Jeanneke_Pis_-_Siusiaj%C4%85ca_dziewczynka.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+    "credit": "https://commons.wikimedia.org/wiki/File:Bruksela,_Jeanneke_Pis_-_Siusiaj%C4%85ca_dziewczynka.jpg",
+    "by": "Aw58",
+    "lic": "CC BY-SA 3.0",
+    "licenseURL": "https://creativecommons.org/licenses/by-sa/3.0",
+    "photoSearch": "https://commons.wikimedia.org/w/index.php?search=Jeanneke%20Pis%20Brussels&title=Special:MediaSearch&type=image"
   },
   {
     "n": "尿尿小狗",
@@ -22,7 +34,19 @@ publicCatalog.push(...[
     "m": 10,
     "q": "Zinneke Pis, Brussels, Belgium",
     "source": "https://www.visit.brussels/en/visitors",
-    "micro": true
+    "micro": true,
+    "xy": [
+      50.848782,
+      4.345659
+    ],
+    "geoSource": "https://www.openstreetmap.org/node/1490475849",
+    "approx": false,
+    "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c5/Het_Zinneke_%28DSCF5238%29_Brussels%2C_BE.jpg/960px-Het_Zinneke_%28DSCF5238%29_Brussels%2C_BE.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "credit": "https://commons.wikimedia.org/wiki/File:Het_Zinneke_(DSCF5238)_Brussels,_BE.jpg",
+    "by": "Trougnouf (Benoit Brummer)",
+    "lic": "CC BY 4.0",
+    "licenseURL": "https://creativecommons.org/licenses/by/4.0",
+    "photoSearch": "https://commons.wikimedia.org/w/index.php?search=Zinneke%20Pis%20Brussels&title=Special:MediaSearch&type=image"
   },
   {
     "n": "丁丁漫畫牆",
@@ -34,7 +58,19 @@ publicCatalog.push(...[
     "m": 10,
     "q": "Tintin Comic Strip Wall Rue de l'Étuve, Brussels, Belgium",
     "source": "https://www.visit.brussels/en/visitors",
-    "micro": true
+    "micro": true,
+    "xy": [
+      50.845348,
+      4.350321
+    ],
+    "geoSource": "https://www.openstreetmap.org/node/1650859236",
+    "approx": false,
+    "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/df/A_wall_paint_in_Brussels%2C_featuring_Tintin.jpg/960px-A_wall_paint_in_Brussels%2C_featuring_Tintin.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "credit": "https://commons.wikimedia.org/wiki/File:A_wall_paint_in_Brussels,_featuring_Tintin.jpg",
+    "by": "A Chinese user",
+    "lic": "CC BY-SA 4.0",
+    "licenseURL": "https://creativecommons.org/licenses/by-sa/4.0",
+    "photoSearch": "https://commons.wikimedia.org/w/index.php?search=Tintin%20Comic%20Strip%20Wall%20Rue%20de%20l%27%C3%89tuve%20Brussels&title=Special:MediaSearch&type=image"
   },
   {
     "n": "藍精靈天花板",
@@ -46,7 +82,14 @@ publicCatalog.push(...[
     "m": 10,
     "q": "Smurfs Passage Galerie Horta, Brussels, Belgium",
     "source": "https://www.visit.brussels/en/visitors",
-    "micro": true
+    "micro": true,
+    "xy": [
+      50.845623,
+      4.355936
+    ],
+    "geoSource": "https://www.openstreetmap.org/node/5703053842",
+    "approx": false,
+    "photoSearch": "https://commons.wikimedia.org/w/index.php?search=Smurfs%20Passage%20Galerie%20Horta%20Brussels&title=Special:MediaSearch&type=image"
   },
   {
     "n": "聖休伯特王后廊入口",
@@ -58,7 +101,19 @@ publicCatalog.push(...[
     "m": 10,
     "q": "Galerie de la Reine, Brussels, Belgium",
     "source": "https://www.visit.brussels/en/visitors",
-    "micro": true
+    "micro": true,
+    "xy": [
+      50.847302,
+      4.354618
+    ],
+    "geoSource": "https://www.openstreetmap.org/way/306856681",
+    "approx": true,
+    "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a1/Brussels_Koninginnegalerij_Galerie_de_la_Reine_R02.jpg/960px-Brussels_Koninginnegalerij_Galerie_de_la_Reine_R02.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "credit": "https://commons.wikimedia.org/wiki/File:Brussels_Koninginnegalerij_Galerie_de_la_Reine_R02.jpg",
+    "by": "Marc Ryckaert",
+    "lic": "CC BY-SA 4.0",
+    "licenseURL": "https://creativecommons.org/licenses/by-sa/4.0",
+    "photoSearch": "https://commons.wikimedia.org/w/index.php?search=Galerie%20de%20la%20Reine%20Brussels&title=Special:MediaSearch&type=image"
   },
   {
     "n": "忠誠巷",
@@ -70,7 +125,14 @@ publicCatalog.push(...[
     "m": 10,
     "q": "Impasse de la Fidélité, Brussels, Belgium",
     "source": "https://www.visit.brussels/en/visitors",
-    "micro": true
+    "micro": true,
+    "xy": [
+      50.848405,
+      4.353934
+    ],
+    "geoSource": "https://www.openstreetmap.org/way/21757550",
+    "approx": true,
+    "photoSearch": "https://commons.wikimedia.org/w/index.php?search=Impasse%20de%20la%20Fid%C3%A9lit%C3%A9%20Brussels&title=Special:MediaSearch&type=image"
   },
   {
     "n": "布魯塞爾證券交易所外觀",
@@ -82,7 +144,19 @@ publicCatalog.push(...[
     "m": 15,
     "q": "Bourse de Bruxelles, Brussels, Belgium",
     "source": "https://www.visit.brussels/en/visitors",
-    "micro": true
+    "micro": true,
+    "xy": [
+      50.84795,
+      4.350426
+    ],
+    "geoSource": "https://www.openstreetmap.org/way/13494623",
+    "approx": true,
+    "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/27/Front_of_Brussels_Stock_Exchange_2023_cropped.jpg/960px-Front_of_Brussels_Stock_Exchange_2023_cropped.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "credit": "https://commons.wikimedia.org/wiki/File:Front_of_Brussels_Stock_Exchange_2023_cropped.jpg",
+    "by": "Guy Delsaut",
+    "lic": "CC BY-SA 4.0",
+    "licenseURL": "https://creativecommons.org/licenses/by-sa/4.0",
+    "photoSearch": "https://commons.wikimedia.org/w/index.php?search=Bourse%20de%20Bruxelles%20Brussels&title=Special:MediaSearch&type=image"
   },
   {
     "n": "聖凱瑟琳教堂外觀",
@@ -94,7 +168,19 @@ publicCatalog.push(...[
     "m": 10,
     "q": "Église Sainte-Catherine, Brussels, Belgium",
     "source": "https://www.visit.brussels/en/visitors",
-    "micro": true
+    "micro": true,
+    "xy": [
+      50.850808,
+      4.348605
+    ],
+    "geoSource": "https://www.openstreetmap.org/way/28302044",
+    "approx": true,
+    "img": "https://upload.wikimedia.org/wikipedia/commons/a/a4/ID2043-0075-0-Brussel%2C_Sint-Katelijnekerk-PM_50734.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+    "credit": "https://commons.wikimedia.org/wiki/File:ID2043-0075-0-Brussel,_Sint-Katelijnekerk-PM_50734.jpg",
+    "by": "PMRMaeyaert",
+    "lic": "CC BY-SA 3.0",
+    "licenseURL": "https://creativecommons.org/licenses/by-sa/3.0",
+    "photoSearch": "https://commons.wikimedia.org/w/index.php?search=%C3%89glise%20Sainte-Catherine%20Brussels&title=Special:MediaSearch&type=image"
   },
   {
     "n": "黑塔",
@@ -106,7 +192,19 @@ publicCatalog.push(...[
     "m": 10,
     "q": "Tour Noire Brussels, Brussels, Belgium",
     "source": "https://www.visit.brussels/en/visitors",
-    "micro": true
+    "micro": true,
+    "xy": [
+      50.8508,
+      4.34982
+    ],
+    "geoSource": "https://www.openstreetmap.org/way/244850905",
+    "approx": true,
+    "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c0/Tour_Noire_1.JPG/960px-Tour_Noire_1.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "credit": "https://commons.wikimedia.org/wiki/File:Tour_Noire_1.JPG",
+    "by": "EmDee",
+    "lic": "CC BY-SA 3.0",
+    "licenseURL": "https://creativecommons.org/licenses/by-sa/3.0",
+    "photoSearch": "https://commons.wikimedia.org/w/index.php?search=Tour%20Noire%20Brussels%20Brussels&title=Special:MediaSearch&type=image"
   },
   {
     "n": "小薩布隆花園",
@@ -118,7 +216,19 @@ publicCatalog.push(...[
     "m": 20,
     "q": "Square du Petit Sablon, Brussels, Belgium",
     "source": "https://www.visit.brussels/en/visitors",
-    "micro": true
+    "micro": true,
+    "xy": [
+      50.83951,
+      4.356578
+    ],
+    "geoSource": "https://www.openstreetmap.org/way/13425111",
+    "approx": true,
+    "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/76/Petit_Sablon_Park_%E2%80%93_statue.jpg/960px-Petit_Sablon_Park_%E2%80%93_statue.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "credit": "https://commons.wikimedia.org/wiki/File:Petit_Sablon_Park_%E2%80%93_statue.jpg",
+    "by": "TCsongor",
+    "lic": "CC BY-SA 4.0",
+    "licenseURL": "https://creativecommons.org/licenses/by-sa/4.0",
+    "photoSearch": "https://commons.wikimedia.org/w/index.php?search=Square%20du%20Petit%20Sablon%20Brussels&title=Special:MediaSearch&type=image"
   },
   {
     "n": "埃格蒙特公園",
@@ -130,7 +240,19 @@ publicCatalog.push(...[
     "m": 20,
     "q": "Parc d'Egmont, Brussels, Belgium",
     "source": "https://www.visit.brussels/en/visitors",
-    "micro": true
+    "micro": true,
+    "xy": [
+      50.837701,
+      4.356334
+    ],
+    "geoSource": "https://www.openstreetmap.org/way/1084906419",
+    "approx": true,
+    "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5e/Egmont_Park_-_Brussels%2C_Belgium_-_DSC08297.jpg/960px-Egmont_Park_-_Brussels%2C_Belgium_-_DSC08297.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "credit": "https://commons.wikimedia.org/wiki/File:Egmont_Park_-_Brussels,_Belgium_-_DSC08297.jpg",
+    "by": "Daderot",
+    "lic": "CC0",
+    "licenseURL": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "photoSearch": "https://commons.wikimedia.org/w/index.php?search=Parc%20d%27Egmont%20Brussels&title=Special:MediaSearch&type=image"
   },
   {
     "n": "布魯塞爾公園",
@@ -142,7 +264,19 @@ publicCatalog.push(...[
     "m": 25,
     "q": "Parc de Bruxelles, Brussels, Belgium",
     "source": "https://www.visit.brussels/en/visitors",
-    "micro": true
+    "micro": true,
+    "xy": [
+      50.84458,
+      4.363653
+    ],
+    "geoSource": "https://www.openstreetmap.org/way/3517578",
+    "approx": true,
+    "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/75/Warandepark--Brussel-centrum.jpg/960px-Warandepark--Brussel-centrum.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "credit": "https://commons.wikimedia.org/wiki/File:Warandepark--Brussel-centrum.jpg",
+    "by": "Michaelkmd at Dutch Wikipedia\n\n(Original text: Michaelkmd)",
+    "lic": "CC BY-SA 3.0",
+    "licenseURL": "http://creativecommons.org/licenses/by-sa/3.0/",
+    "photoSearch": "https://commons.wikimedia.org/w/index.php?search=Parc%20de%20Bruxelles%20Brussels&title=Special:MediaSearch&type=image"
   },
   {
     "n": "雅克・布雷爾雕像",
@@ -153,8 +287,20 @@ publicCatalog.push(...[
     "d": "小廣場的歌手雕像與周邊老屋。",
     "m": 10,
     "q": "Statue Jacques Brel Place de la Vieille Halle aux Blés, Brussels, Belgium",
-    "source": "https://www.visit.brussels/en/visitors",
-    "micro": true
+    "source": "https://www.visit.brussels/en/visitors/venue-details.Jacques-Brel-Statue.270475",
+    "micro": true,
+    "xy": [
+      50.844071,
+      4.352083
+    ],
+    "geoSource": "https://en.wikipedia.org/wiki/L%27Envol_%28statue%29",
+    "approx": false,
+    "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8a/Jacques_Brel_memorial_bronze_statue_by_Tom_Frantzen_on_place_de_la_Vieille_Halle_aux_Bl%C3%A9s_during_the_evening_civil_twilight_in_Brussels%2C_Belgium_%28DSCF4319-crop%29.jpg/960px-thumbnail.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "credit": "https://commons.wikimedia.org/wiki/File:Jacques_Brel_memorial_bronze_statue_by_Tom_Frantzen_on_place_de_la_Vieille_Halle_aux_Bl%C3%A9s_during_the_evening_civil_twilight_in_Brussels,_Belgium_(DSCF4319-crop).jpg",
+    "by": "Trougnouf",
+    "lic": "CC BY 4.0",
+    "licenseURL": "https://creativecommons.org/licenses/by/4.0",
+    "photoSearch": "https://commons.wikimedia.org/w/index.php?search=Statue%20Jacques%20Brel%20Place%20de%20la%20Vieille%20Halle%20aux%20Bl%C3%A9s%20Brussels&title=Special:MediaSearch&type=image"
   },
   {
     "n": "幸運盧克漫畫牆",
@@ -166,7 +312,14 @@ publicCatalog.push(...[
     "m": 10,
     "q": "Lucky Luke Comic Strip Wall Brussels, Brussels, Belgium",
     "source": "https://www.visit.brussels/en/visitors",
-    "micro": true
+    "micro": true,
+    "xy": [
+      50.847443,
+      4.341357
+    ],
+    "geoSource": "https://www.openstreetmap.org/node/1650859262",
+    "approx": false,
+    "photoSearch": "https://commons.wikimedia.org/w/index.php?search=Lucky%20Luke%20Comic%20Strip%20Wall%20Brussels%20Brussels&title=Special:MediaSearch&type=image"
   },
   {
     "n": "國王橋",
@@ -178,7 +331,19 @@ publicCatalog.push(...[
     "m": 10,
     "q": "Koningsbrug, Brugge, Belgium",
     "source": "https://www.visitbruges.be/en/things-to-do/culture-and-heritage/koningsbrug-kings-bridge",
-    "micro": true
+    "micro": true,
+    "xy": [
+      51.212168,
+      3.227956
+    ],
+    "geoSource": "https://www.openstreetmap.org/way/402006823",
+    "approx": true,
+    "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/ce/Brugge_Koningsbrug_R01.jpg/960px-Brugge_Koningsbrug_R01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "credit": "https://commons.wikimedia.org/wiki/File:Brugge_Koningsbrug_R01.jpg",
+    "by": "Marc Ryckaert (MJJR)",
+    "lic": "CC BY 3.0",
+    "licenseURL": "https://creativecommons.org/licenses/by/3.0",
+    "photoSearch": "https://commons.wikimedia.org/w/index.php?search=Koningsbrug%20Brugge&title=Special:MediaSearch&type=image"
   },
   {
     "n": "鏡面運河",
@@ -190,7 +355,19 @@ publicCatalog.push(...[
     "m": 15,
     "q": "Spiegelrei, Brugge, Belgium",
     "source": "https://www.visitbruges.be/en/things-to-do",
-    "micro": true
+    "micro": true,
+    "xy": [
+      51.212102,
+      3.227185
+    ],
+    "geoSource": "https://www.openstreetmap.org/way/100771852",
+    "approx": true,
+    "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8f/Bruggewasser.jpg/960px-Bruggewasser.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "credit": "https://commons.wikimedia.org/wiki/File:Bruggewasser.jpg",
+    "by": "Richardfabi 10:31, 10 September 2006 (UTC)",
+    "lic": "Public domain",
+    "licenseURL": "",
+    "photoSearch": "https://commons.wikimedia.org/w/index.php?search=Spiegelrei%20Brugge&title=Special:MediaSearch&type=image"
   },
   {
     "n": "金手運河",
@@ -202,7 +379,14 @@ publicCatalog.push(...[
     "m": 20,
     "q": "Gouden-Handrei, Brugge, Belgium",
     "source": "https://www.visitbruges.be/en/things-to-do/culture-and-heritage/gouden-handrei",
-    "micro": true
+    "micro": true,
+    "xy": [
+      51.213215,
+      3.226055
+    ],
+    "geoSource": "https://www.openstreetmap.org/way/1204189670",
+    "approx": true,
+    "photoSearch": "https://commons.wikimedia.org/w/index.php?search=Gouden-Handrei%20Brugge&title=Special:MediaSearch&type=image"
   },
   {
     "n": "阿倫茨庭院",
@@ -214,7 +398,20 @@ publicCatalog.push(...[
     "m": 15,
     "q": "Arentshof, Brugge, Belgium",
     "source": "https://www.visitbruges.be/en/things-to-do",
-    "micro": true
+    "micro": true,
+    "xy": [
+      51.205203,
+      3.225591
+    ],
+    "geoSource": "https://www.openstreetmap.org/way/232382720",
+    "approx": true,
+    "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/15/Poort_Arentshof_Brugge.jpg/960px-Poort_Arentshof_Brugge.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "credit": "https://commons.wikimedia.org/wiki/File:Poort_Arentshof_Brugge.jpg",
+    "by": "Zeisterre",
+    "lic": "CC BY-SA 3.0",
+    "licenseURL": "https://creativecommons.org/licenses/by-sa/3.0",
+    "photoNote": "同一景點／街區實景參考；不一定為地圖圖釘的精確拍攝位置。",
+    "photoSearch": "https://commons.wikimedia.org/w/index.php?search=Arentshof%20Brugge&title=Special:MediaSearch&type=image"
   },
   {
     "n": "格魯特休斯橋",
@@ -226,7 +423,19 @@ publicCatalog.push(...[
     "m": 10,
     "q": "Gruuthusebrug, Brugge, Belgium",
     "source": "https://www.visitbruges.be/en/things-to-do",
-    "micro": true
+    "micro": true,
+    "xy": [
+      51.205531,
+      3.224977
+    ],
+    "geoSource": "https://www.openstreetmap.org/way/402006824",
+    "approx": true,
+    "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/72/%27Gruuthusebrug_in_Brugge%27_by_Tania_Dey.JPG/960px-%27Gruuthusebrug_in_Brugge%27_by_Tania_Dey.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "credit": "https://commons.wikimedia.org/wiki/File:%27Gruuthusebrug_in_Brugge%27_by_Tania_Dey.JPG",
+    "by": "Tania Dey",
+    "lic": "CC BY-SA 3.0",
+    "licenseURL": "https://creativecommons.org/licenses/by-sa/3.0",
+    "photoSearch": "https://commons.wikimedia.org/w/index.php?search=Gruuthusebrug%20Brugge&title=Special:MediaSearch&type=image"
   },
   {
     "n": "格魯特休斯宮庭院",
@@ -238,7 +447,20 @@ publicCatalog.push(...[
     "m": 15,
     "q": "Gruuthuse Palace courtyard, Brugge, Belgium",
     "source": "https://www.visitbruges.be/en/things-to-do",
-    "micro": true
+    "micro": true,
+    "xy": [
+      51.20506,
+      3.224932
+    ],
+    "geoSource": "https://www.openstreetmap.org/way/221477841",
+    "approx": true,
+    "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cd/Gruuthuuse_Museum%2C_Bruges.jpg/960px-Gruuthuuse_Museum%2C_Bruges.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "credit": "https://commons.wikimedia.org/wiki/File:Gruuthuuse_Museum,_Bruges.jpg",
+    "by": "Wolfgang Staudt",
+    "lic": "CC BY 2.0",
+    "licenseURL": "https://creativecommons.org/licenses/by/2.0",
+    "photoNote": "同一景點／街區實景參考；不一定為地圖圖釘的精確拍攝位置。",
+    "photoSearch": "https://commons.wikimedia.org/w/index.php?search=Gruuthuse%20Palace%20courtyard%20Brugge&title=Special:MediaSearch&type=image"
   },
   {
     "n": "布魯日魚市石柱長廊",
@@ -250,7 +472,19 @@ publicCatalog.push(...[
     "m": 10,
     "q": "Vismarkt Brugge, Brugge, Belgium",
     "source": "https://www.visitbruges.be/en/things-to-do",
-    "micro": true
+    "micro": true,
+    "xy": [
+      51.20792,
+      3.228312
+    ],
+    "geoSource": "https://www.openstreetmap.org/way/29174834",
+    "approx": true,
+    "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e9/Brugge_Vismarkt_R01.jpg/960px-Brugge_Vismarkt_R01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "credit": "https://commons.wikimedia.org/wiki/File:Brugge_Vismarkt_R01.jpg",
+    "by": "Marc Ryckaert (MJJR)",
+    "lic": "CC BY 3.0",
+    "licenseURL": "https://creativecommons.org/licenses/by/3.0",
+    "photoSearch": "https://commons.wikimedia.org/w/index.php?search=Vismarkt%20Brugge%20Brugge&title=Special:MediaSearch&type=image"
   },
   {
     "n": "盲驢巷",
@@ -262,7 +496,19 @@ publicCatalog.push(...[
     "m": 10,
     "q": "Blinde-Ezelstraat, Brugge, Belgium",
     "source": "https://www.visitbruges.be/en/things-to-do",
-    "micro": true
+    "micro": true,
+    "xy": [
+      51.208233,
+      3.227448
+    ],
+    "geoSource": "https://www.openstreetmap.org/way/100771328",
+    "approx": true,
+    "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/aa/Blinde_Ezelbrug_-_Brugge_-_200786.JPG/960px-Blinde_Ezelbrug_-_Brugge_-_200786.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "credit": "https://commons.wikimedia.org/wiki/File:Blinde_Ezelbrug_-_Brugge_-_200786.JPG",
+    "by": "M0tty",
+    "lic": "CC BY-SA 3.0",
+    "licenseURL": "https://creativecommons.org/licenses/by-sa/3.0",
+    "photoSearch": "https://commons.wikimedia.org/w/index.php?search=Blinde-Ezelstraat%20Brugge&title=Special:MediaSearch&type=image"
   },
   {
     "n": "米德橋",
@@ -274,7 +520,19 @@ publicCatalog.push(...[
     "m": 10,
     "q": "Meebrug, Brugge, Belgium",
     "source": "https://www.visitbruges.be/en/things-to-do",
-    "micro": true
+    "micro": true,
+    "xy": [
+      51.20885,
+      3.229242
+    ],
+    "geoSource": "https://www.openstreetmap.org/way/402006817",
+    "approx": true,
+    "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/da/Brugge_Meebrug_R01.jpg/960px-Brugge_Meebrug_R01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "credit": "https://commons.wikimedia.org/wiki/File:Brugge_Meebrug_R01.jpg",
+    "by": "Marc Ryckaert",
+    "lic": "CC BY 4.0",
+    "licenseURL": "https://creativecommons.org/licenses/by/4.0",
+    "photoSearch": "https://commons.wikimedia.org/w/index.php?search=Meebrug%20Brugge&title=Special:MediaSearch&type=image"
   },
   {
     "n": "磨坊橋",
@@ -286,7 +544,19 @@ publicCatalog.push(...[
     "m": 10,
     "q": "Molenbrug, Brugge, Belgium",
     "source": "https://www.visitbruges.be/en/things-to-do",
-    "micro": true
+    "micro": true,
+    "xy": [
+      51.209761,
+      3.231337
+    ],
+    "geoSource": "https://www.openstreetmap.org/way/402006821",
+    "approx": true,
+    "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6b/Brugge_Molenbrug_R01.jpg/960px-Brugge_Molenbrug_R01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "credit": "https://commons.wikimedia.org/wiki/File:Brugge_Molenbrug_R01.jpg",
+    "by": "Marc Ryckaert (MJJR)",
+    "lic": "CC BY 3.0",
+    "licenseURL": "https://creativecommons.org/licenses/by/3.0",
+    "photoSearch": "https://commons.wikimedia.org/w/index.php?search=Molenbrug%20Brugge&title=Special:MediaSearch&type=image"
   },
   {
     "n": "安娜教堂廣場",
@@ -298,7 +568,19 @@ publicCatalog.push(...[
     "m": 15,
     "q": "Sint-Annaplein, Brugge, Belgium",
     "source": "https://www.visitbruges.be/en/things-to-do",
-    "micro": true
+    "micro": true,
+    "xy": [
+      51.212149,
+      3.232133
+    ],
+    "geoSource": "https://www.openstreetmap.org/way/25013734",
+    "approx": true,
+    "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4a/Brugge_Sint-Annaplein_R01.jpg/960px-Brugge_Sint-Annaplein_R01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "credit": "https://commons.wikimedia.org/wiki/File:Brugge_Sint-Annaplein_R01.jpg",
+    "by": "Marc Ryckaert",
+    "lic": "CC BY 3.0",
+    "licenseURL": "https://creativecommons.org/licenses/by/3.0",
+    "photoSearch": "https://commons.wikimedia.org/w/index.php?search=Sint-Annaplein%20Brugge&title=Special:MediaSearch&type=image"
   },
   {
     "n": "聖安娜運河",
@@ -310,7 +592,14 @@ publicCatalog.push(...[
     "m": 20,
     "q": "Sint-Annarei, Brugge, Belgium",
     "source": "https://www.visitbruges.be/en/things-to-do",
-    "micro": true
+    "micro": true,
+    "xy": [
+      51.21309,
+      3.229369
+    ],
+    "geoSource": "https://www.openstreetmap.org/way/4329126",
+    "approx": true,
+    "photoSearch": "https://commons.wikimedia.org/w/index.php?search=Sint-Annarei%20Brugge&title=Special:MediaSearch&type=image"
   },
   {
     "n": "十字門",
@@ -322,7 +611,19 @@ publicCatalog.push(...[
     "m": 10,
     "q": "Kruispoort, Brugge, Belgium",
     "source": "https://www.visitbruges.be/en/things-to-do",
-    "micro": true
+    "micro": true,
+    "xy": [
+      51.212574,
+      3.240119
+    ],
+    "geoSource": "https://www.openstreetmap.org/way/100857109",
+    "approx": true,
+    "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2a/Brugge_-_Kruispoort_2.jpg/960px-Brugge_-_Kruispoort_2.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "credit": "https://commons.wikimedia.org/wiki/File:Brugge_-_Kruispoort_2.jpg",
+    "by": "Wolfgang Staudt",
+    "lic": "CC BY 2.0",
+    "licenseURL": "https://creativecommons.org/licenses/by/2.0",
+    "photoSearch": "https://commons.wikimedia.org/w/index.php?search=Kruispoort%20Brugge&title=Special:MediaSearch&type=image"
   },
   {
     "n": "驢門",
@@ -334,7 +635,19 @@ publicCatalog.push(...[
     "m": 10,
     "q": "Ezelpoort, Brugge, Belgium",
     "source": "https://www.visitbruges.be/en/things-to-do",
-    "micro": true
+    "micro": true,
+    "xy": [
+      51.215493,
+      3.215681
+    ],
+    "geoSource": "https://www.openstreetmap.org/way/364433027",
+    "approx": true,
+    "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f8/Brugge_Ezelpoort_R03.jpg/960px-Brugge_Ezelpoort_R03.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "credit": "https://commons.wikimedia.org/wiki/File:Brugge_Ezelpoort_R03.jpg",
+    "by": "Marc Ryckaert",
+    "lic": "CC BY-SA 3.0",
+    "licenseURL": "https://creativecommons.org/licenses/by-sa/3.0",
+    "photoSearch": "https://commons.wikimedia.org/w/index.php?search=Ezelpoort%20Brugge&title=Special:MediaSearch&type=image"
   },
   {
     "n": "愛之湖塔",
@@ -346,7 +659,19 @@ publicCatalog.push(...[
     "m": 10,
     "q": "Poertoren, Brugge, Belgium",
     "source": "https://www.visitbruges.be/en/things-to-do",
-    "micro": true
+    "micro": true,
+    "xy": [
+      51.198601,
+      3.223592
+    ],
+    "geoSource": "https://www.openstreetmap.org/way/221477842",
+    "approx": true,
+    "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2d/Brugge_Poertoren.jpg/960px-Brugge_Poertoren.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "credit": "https://commons.wikimedia.org/wiki/File:Brugge_Poertoren.jpg",
+    "by": "Torsade de Pointes",
+    "lic": "CC0",
+    "licenseURL": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "photoSearch": "https://commons.wikimedia.org/w/index.php?search=Poertoren%20Brugge&title=Special:MediaSearch&type=image"
   },
   {
     "n": "皮爾格林教堂外觀",
@@ -358,7 +683,19 @@ publicCatalog.push(...[
     "m": 10,
     "q": "Oude of Pelgrimvaderskerk Delfshaven, Rotterdam, Netherlands",
     "source": "https://www.rotterdam.info/en/visit/guide/historic-delfshaven",
-    "micro": true
+    "micro": true,
+    "xy": [
+      51.908554,
+      4.448907
+    ],
+    "geoSource": "https://www.openstreetmap.org/node/206388665",
+    "approx": false,
+    "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a7/Rotterdam_pelgrimskerk.jpg/960px-Rotterdam_pelgrimskerk.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "credit": "https://commons.wikimedia.org/wiki/File:Rotterdam_pelgrimskerk.jpg",
+    "by": "F.Eveleens",
+    "lic": "CC BY 3.0",
+    "licenseURL": "https://creativecommons.org/licenses/by/3.0",
+    "photoSearch": "https://commons.wikimedia.org/w/index.php?search=Oude%20of%20Pelgrimvaderskerk%20Delfshaven%20Rotterdam&title=Special:MediaSearch&type=image"
   },
   {
     "n": "老蒸餾風車",
@@ -370,7 +707,19 @@ publicCatalog.push(...[
     "m": 15,
     "q": "Molen De Distilleerketel, Rotterdam, Netherlands",
     "source": "https://www.rotterdam.info/en/visit/guide/historic-delfshaven",
-    "micro": true
+    "micro": true,
+    "xy": [
+      51.905125,
+      4.448672
+    ],
+    "geoSource": "https://www.openstreetmap.org/way/275006435",
+    "approx": true,
+    "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/35/Delfshaven_-_De_Distilleerketel_m_twee_zeilen_dichtbij.jpg/960px-Delfshaven_-_De_Distilleerketel_m_twee_zeilen_dichtbij.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "credit": "https://commons.wikimedia.org/wiki/File:Delfshaven_-_De_Distilleerketel_m_twee_zeilen_dichtbij.jpg",
+    "by": "Quistnix",
+    "lic": "CC BY 3.0",
+    "licenseURL": "https://creativecommons.org/licenses/by/3.0",
+    "photoSearch": "https://commons.wikimedia.org/w/index.php?search=Molen%20De%20Distilleerketel%20Rotterdam&title=Special:MediaSearch&type=image"
   },
   {
     "n": "搬運工小屋",
@@ -380,9 +729,16 @@ publicCatalog.push(...[
     "g": "古城",
     "d": "代爾夫斯港的小型歷史建築。",
     "m": 10,
-    "q": "Zakkendragershuisje, Rotterdam, Netherlands",
-    "source": "https://www.rotterdam.info/en/visit/guide/historic-delfshaven",
-    "micro": true
+    "q": "Voorstraat 13, Rotterdam, Netherlands",
+    "source": "https://monumentenregister.cultureelerfgoed.nl/monumenten/32894",
+    "micro": true,
+    "xy": [
+      51.90911111111111,
+      4.4489
+    ],
+    "geoSource": "https://commons.wikimedia.org/wiki/Category:Zakkendragershuisje_(Delfshaven)",
+    "approx": true,
+    "photoSearch": "https://commons.wikimedia.org/w/index.php?search=Zakkendragershuisje%20Rotterdam&title=Special:MediaSearch&type=image"
   },
   {
     "n": "阿赫特港",
@@ -394,7 +750,14 @@ publicCatalog.push(...[
     "m": 20,
     "q": "Achterhaven Delfshaven, Rotterdam, Netherlands",
     "source": "https://www.rotterdam.info/en/visit/guide/historic-delfshaven",
-    "micro": true
+    "micro": true,
+    "xy": [
+      51.905564,
+      4.449179
+    ],
+    "geoSource": "https://www.openstreetmap.org/way/888507688",
+    "approx": true,
+    "photoSearch": "https://commons.wikimedia.org/w/index.php?search=Achterhaven%20Delfshaven%20Rotterdam&title=Special:MediaSearch&type=image"
   },
   {
     "n": "費爾港",
@@ -406,7 +769,19 @@ publicCatalog.push(...[
     "m": 25,
     "q": "Veerhaven, Rotterdam, Netherlands",
     "source": "https://www.rotterdam.info/en/visit/finder-locations/veerhaven",
-    "micro": true
+    "micro": true,
+    "xy": [
+      51.907396,
+      4.478681
+    ],
+    "geoSource": "https://www.openstreetmap.org/way/6287981",
+    "approx": true,
+    "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/dd/Veerhaven_Rotterdam%2C_2019.jpg/960px-Veerhaven_Rotterdam%2C_2019.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "credit": "https://commons.wikimedia.org/wiki/File:Veerhaven_Rotterdam,_2019.jpg",
+    "by": "Sonse",
+    "lic": "CC BY 2.0",
+    "licenseURL": "https://creativecommons.org/licenses/by/2.0",
+    "photoSearch": "https://commons.wikimedia.org/w/index.php?search=Veerhaven%20Rotterdam&title=Special:MediaSearch&type=image"
   },
   {
     "n": "西廣場",
@@ -418,7 +793,14 @@ publicCatalog.push(...[
     "m": 10,
     "q": "Westplein Rotterdam, Rotterdam, Netherlands",
     "source": "https://www.rotterdam.info/en/visit/guide/historic-delfshaven",
-    "micro": true
+    "micro": true,
+    "xy": [
+      51.9086195,
+      4.4781889
+    ],
+    "geoSource": "https://www.openstreetmap.org/way/131077088",
+    "approx": true,
+    "photoSearch": "https://commons.wikimedia.org/w/index.php?search=Westplein%20Rotterdam%20Rotterdam&title=Special:MediaSearch&type=image"
   },
   {
     "n": "海事街區",
@@ -430,7 +812,20 @@ publicCatalog.push(...[
     "m": 30,
     "q": "Scheepvaartkwartier, Rotterdam, Netherlands",
     "source": "https://www.rotterdam.info/en/visit/guide/historic-delfshaven",
-    "micro": true
+    "micro": true,
+    "xy": [
+      51.909355,
+      4.477428
+    ],
+    "geoSource": "https://www.openstreetmap.org/node/7076527305",
+    "approx": false,
+    "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/61/Veerhaven_Rotterdam_-_panoramio.jpg/960px-Veerhaven_Rotterdam_-_panoramio.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "credit": "https://commons.wikimedia.org/wiki/File:Veerhaven_Rotterdam_-_panoramio.jpg",
+    "by": "Arend Veenhuizen",
+    "lic": "CC BY 3.0",
+    "licenseURL": "https://creativecommons.org/licenses/by/3.0",
+    "photoNote": "同一景點／街區實景參考；不一定為地圖圖釘的精確拍攝位置。",
+    "photoSearch": "https://commons.wikimedia.org/w/index.php?search=Scheepvaartkwartier%20Rotterdam&title=Special:MediaSearch&type=image"
   },
   {
     "n": "海特公園",
@@ -442,7 +837,20 @@ publicCatalog.push(...[
     "m": 30,
     "q": "Het Park Rotterdam, Rotterdam, Netherlands",
     "source": "https://www.rotterdam.info/en/visit/guide/historic-delfshaven",
-    "micro": true
+    "micro": true,
+    "xy": [
+      51.906216,
+      4.470429
+    ],
+    "geoSource": "https://www.openstreetmap.org/way/147193534",
+    "approx": true,
+    "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f0/Park_bij_Kievitslaan.jpg/960px-Park_bij_Kievitslaan.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "credit": "https://commons.wikimedia.org/wiki/File:Park_bij_Kievitslaan.jpg",
+    "by": "Hanhil at Dutch Wikipedia",
+    "lic": "CC BY-SA 3.0",
+    "licenseURL": "http://creativecommons.org/licenses/by-sa/3.0/",
+    "photoNote": "同一景點／街區實景參考；不一定為地圖圖釘的精確拍攝位置。",
+    "photoSearch": "https://commons.wikimedia.org/w/index.php?search=Het%20Park%20Rotterdam%20Rotterdam&title=Special:MediaSearch&type=image"
   },
   {
     "n": "湖畔公園",
@@ -454,7 +862,20 @@ publicCatalog.push(...[
     "m": 45,
     "q": "Kralingse Bos and Plas, Rotterdam, Netherlands",
     "source": "https://www.rotterdam.info/en/visit/guide/historic-delfshaven",
-    "micro": true
+    "micro": true,
+    "xy": [
+      51.936537,
+      4.517396
+    ],
+    "geoSource": "https://www.openstreetmap.org/way/582362856",
+    "approx": true,
+    "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/40/Molens_Kralingse_Plas.jpg/960px-Molens_Kralingse_Plas.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "credit": "https://commons.wikimedia.org/wiki/File:Molens_Kralingse_Plas.jpg",
+    "by": "Michiel1972",
+    "lic": "CC BY-SA 4.0",
+    "licenseURL": "https://creativecommons.org/licenses/by-sa/4.0",
+    "photoNote": "同一景點／街區實景參考；不一定為地圖圖釘的精確拍攝位置。",
+    "photoSearch": "https://commons.wikimedia.org/w/index.php?search=Kralingse%20Bos%20and%20Plas%20Rotterdam&title=Special:MediaSearch&type=image"
   },
   {
     "n": "德斯特風車",
@@ -466,7 +887,19 @@ publicCatalog.push(...[
     "m": 10,
     "q": "Molen De Ster Rotterdam, Rotterdam, Netherlands",
     "source": "https://www.rotterdam.info/en/visit/guide/historic-delfshaven",
-    "micro": true
+    "micro": true,
+    "xy": [
+      51.931595,
+      4.521245
+    ],
+    "geoSource": "https://www.openstreetmap.org/way/275633972",
+    "approx": true,
+    "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/94/De_Ster_-_Kralingse_Plas.jpg/960px-De_Ster_-_Kralingse_Plas.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "credit": "https://commons.wikimedia.org/wiki/File:De_Ster_-_Kralingse_Plas.jpg",
+    "by": "Michiel1972",
+    "lic": "CC BY-SA 4.0",
+    "licenseURL": "https://creativecommons.org/licenses/by-sa/4.0",
+    "photoSearch": "https://commons.wikimedia.org/w/index.php?search=Molen%20De%20Ster%20Rotterdam%20Rotterdam&title=Special:MediaSearch&type=image"
   },
   {
     "n": "德萊利風車",
@@ -478,7 +911,19 @@ publicCatalog.push(...[
     "m": 10,
     "q": "Molen De Lelie Rotterdam, Rotterdam, Netherlands",
     "source": "https://www.rotterdam.info/en/visit/guide/historic-delfshaven",
-    "micro": true
+    "micro": true,
+    "xy": [
+      51.932404,
+      4.521731
+    ],
+    "geoSource": "https://www.openstreetmap.org/way/275633633",
+    "approx": true,
+    "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e9/De_Lelie_-_Kralingse_Plas.jpg/960px-De_Lelie_-_Kralingse_Plas.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "credit": "https://commons.wikimedia.org/wiki/File:De_Lelie_-_Kralingse_Plas.jpg",
+    "by": "Michiel1972",
+    "lic": "CC BY-SA 4.0",
+    "licenseURL": "https://creativecommons.org/licenses/by-sa/4.0",
+    "photoSearch": "https://commons.wikimedia.org/w/index.php?search=Molen%20De%20Lelie%20Rotterdam%20Rotterdam&title=Special:MediaSearch&type=image"
   },
   {
     "n": "威廉橋",
@@ -490,7 +935,14 @@ publicCatalog.push(...[
     "m": 15,
     "q": "Willemsbrug, Rotterdam, Netherlands",
     "source": "https://www.rotterdam.info/en/visit/guide/historic-delfshaven",
-    "micro": true
+    "micro": true,
+    "xy": [
+      51.916963,
+      4.496008
+    ],
+    "geoSource": "https://www.openstreetmap.org/way/449254419",
+    "approx": true,
+    "photoSearch": "https://commons.wikimedia.org/w/index.php?search=Willemsbrug%20Rotterdam&title=Special:MediaSearch&type=image"
   },
   {
     "n": "北島水岸",
@@ -502,7 +954,19 @@ publicCatalog.push(...[
     "m": 25,
     "q": "Noordereiland Maaskade, Rotterdam, Netherlands",
     "source": "https://www.rotterdam.info/en/visit/guide/historic-delfshaven",
-    "micro": true
+    "micro": true,
+    "xy": [
+      51.915491,
+      4.496607
+    ],
+    "geoSource": "https://www.openstreetmap.org/way/7513821",
+    "approx": true,
+    "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/16/Maaskade_Noordereiland.jpg/960px-Maaskade_Noordereiland.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "credit": "https://commons.wikimedia.org/wiki/File:Maaskade_Noordereiland.jpg",
+    "by": "Arco Ardon from Dordrecht, Netherlands",
+    "lic": "CC BY 2.0",
+    "licenseURL": "https://creativecommons.org/licenses/by/2.0",
+    "photoSearch": "https://commons.wikimedia.org/w/index.php?search=Noordereiland%20Maaskade%20Rotterdam&title=Special:MediaSearch&type=image"
   },
   {
     "n": "舊港船隻碼頭",
@@ -514,7 +978,19 @@ publicCatalog.push(...[
     "m": 15,
     "q": "Oude Haven Rotterdam quayside, Rotterdam, Netherlands",
     "source": "https://www.rotterdam.info/en/visit/guide/historic-delfshaven",
-    "micro": true
+    "micro": true,
+    "xy": [
+      51.919258,
+      4.492066
+    ],
+    "geoSource": "https://www.openstreetmap.org/way/136905001",
+    "approx": true,
+    "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/51/Oude_Haven_%28Rotterdam%29_2011.jpg/960px-Oude_Haven_%28Rotterdam%29_2011.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "credit": "https://commons.wikimedia.org/wiki/File:Oude_Haven_(Rotterdam)_2011.jpg",
+    "by": "Michiel1972",
+    "lic": "CC BY-SA 3.0",
+    "licenseURL": "https://creativecommons.org/licenses/by-sa/3.0",
+    "photoSearch": "https://commons.wikimedia.org/w/index.php?search=Oude%20Haven%20Rotterdam%20quayside%20Rotterdam&title=Special:MediaSearch&type=image"
   },
   {
     "n": "佩特呂斯河谷公園",
@@ -526,7 +1002,14 @@ publicCatalog.push(...[
     "m": 40,
     "q": "Vallée de la Pétrusse, Luxembourg City, Luxembourg",
     "source": "https://www.luxembourg-city.com/en/place/parc/the-petrusse-valley",
-    "micro": true
+    "micro": true,
+    "xy": [
+      49.605624,
+      6.12932
+    ],
+    "geoSource": "https://www.openstreetmap.org/way/9341626",
+    "approx": true,
+    "photoSearch": "https://commons.wikimedia.org/w/index.php?search=Vall%C3%A9e%20de%20la%20P%C3%A9trusse%20Luxembourg%20City&title=Special:MediaSearch&type=image"
   },
   {
     "n": "佩特呂斯河谷小溪",
@@ -538,7 +1021,14 @@ publicCatalog.push(...[
     "m": 20,
     "q": "Pétrusse Luxembourg, Luxembourg City, Luxembourg",
     "source": "https://www.luxembourg-city.com/en/place/parc/the-petrusse-valley",
-    "micro": true
+    "micro": true,
+    "xy": [
+      49.6055959,
+      6.129897
+    ],
+    "geoSource": "https://www.openstreetmap.org/way/937858796",
+    "approx": true,
+    "photoSearch": "https://commons.wikimedia.org/w/index.php?search=P%C3%A9trusse%20Luxembourg%20Luxembourg%20City&title=Special:MediaSearch&type=image"
   },
   {
     "n": "聖奎林禮拜堂",
@@ -550,7 +1040,19 @@ publicCatalog.push(...[
     "m": 10,
     "q": "Chapelle Saint-Quirin, Luxembourg City, Luxembourg",
     "source": "https://www.luxembourg-city.com/en/place/parc/the-petrusse-valley",
-    "micro": true
+    "micro": true,
+    "xy": [
+      49.605667,
+      6.135101
+    ],
+    "geoSource": "https://www.openstreetmap.org/way/1284253707",
+    "approx": true,
+    "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/09/Greinskapell_01.jpg/960px-Greinskapell_01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "credit": "https://commons.wikimedia.org/wiki/File:Greinskapell_01.jpg",
+    "by": "PlayMistyForMe at Luxembourgish Wikipedia",
+    "lic": "CC BY-SA 1.0",
+    "licenseURL": "https://creativecommons.org/licenses/by-sa/1.0",
+    "photoSearch": "https://commons.wikimedia.org/w/index.php?search=Chapelle%20Saint-Quirin%20Luxembourg%20City&title=Special:MediaSearch&type=image"
   },
   {
     "n": "格倫德石板街",
@@ -562,7 +1064,19 @@ publicCatalog.push(...[
     "m": 20,
     "q": "Rue Münster Luxembourg, Luxembourg City, Luxembourg",
     "source": "https://www.luxembourg-city.com/en/place/parc/the-petrusse-valley",
-    "micro": true
+    "micro": true,
+    "xy": [
+      49.608664,
+      6.135744
+    ],
+    "geoSource": "https://www.openstreetmap.org/way/9646328",
+    "approx": true,
+    "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3d/Rue_Munster_Luxembourg_City_2012-04_A.JPG/960px-Rue_Munster_Luxembourg_City_2012-04_A.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "credit": "https://commons.wikimedia.org/wiki/File:Rue_Munster_Luxembourg_City_2012-04_A.JPG",
+    "by": "Zinneke",
+    "lic": "CC BY-SA 3.0 lu",
+    "licenseURL": "https://creativecommons.org/licenses/by-sa/3.0/lu/deed.en",
+    "photoSearch": "https://commons.wikimedia.org/w/index.php?search=Rue%20M%C3%BCnster%20Luxembourg%20Luxembourg%20City&title=Special:MediaSearch&type=image"
   },
   {
     "n": "格倫德升降梯",
@@ -574,7 +1088,14 @@ publicCatalog.push(...[
     "m": 10,
     "q": "Ascenseur du Grund, Luxembourg City, Luxembourg",
     "source": "https://www.luxembourg-city.com/en/place/parc/the-petrusse-valley",
-    "micro": true
+    "micro": true,
+    "xy": [
+      49.607911,
+      6.134347
+    ],
+    "geoSource": "https://www.openstreetmap.org/way/52533317",
+    "approx": true,
+    "photoSearch": "https://commons.wikimedia.org/w/index.php?search=Ascenseur%20du%20Grund%20Luxembourg%20City&title=Special:MediaSearch&type=image"
   },
   {
     "n": "聖埃斯普里特觀景台",
@@ -586,7 +1107,19 @@ publicCatalog.push(...[
     "m": 15,
     "q": "Plateau du Saint-Esprit, Luxembourg City, Luxembourg",
     "source": "https://www.luxembourg-city.com/en/place/parc/the-petrusse-valley",
-    "micro": true
+    "micro": true,
+    "xy": [
+      49.6078155,
+      6.1342372
+    ],
+    "geoSource": "https://www.openstreetmap.org/way/52533318",
+    "approx": true,
+    "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/89/20190324_Plateau_du_Saint-Esprit_02.jpg/960px-20190324_Plateau_du_Saint-Esprit_02.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "credit": "https://commons.wikimedia.org/wiki/File:20190324_Plateau_du_Saint-Esprit_02.jpg",
+    "by": "Flocci Nivis",
+    "lic": "CC BY 4.0",
+    "licenseURL": "https://creativecommons.org/licenses/by/4.0",
+    "photoSearch": "https://commons.wikimedia.org/w/index.php?search=Plateau%20du%20Saint-Esprit%20Luxembourg%20City&title=Special:MediaSearch&type=image"
   },
   {
     "n": "普法芬塔爾舊街",
@@ -598,7 +1131,14 @@ publicCatalog.push(...[
     "m": 20,
     "q": "Rue Laurent Ménager, Luxembourg City, Luxembourg",
     "source": "https://www.luxembourg-city.com/en/place/parc/the-petrusse-valley",
-    "micro": true
+    "micro": true,
+    "xy": [
+      49.6160342,
+      6.1311985
+    ],
+    "geoSource": "https://www.openstreetmap.org/way/183867875",
+    "approx": true,
+    "photoSearch": "https://commons.wikimedia.org/w/index.php?search=Rue%20Laurent%20M%C3%A9nager%20Luxembourg%20City&title=Special:MediaSearch&type=image"
   },
   {
     "n": "老城劇院廣場",
@@ -610,7 +1150,14 @@ publicCatalog.push(...[
     "m": 10,
     "q": "Place du Théâtre Luxembourg, Luxembourg City, Luxembourg",
     "source": "https://www.luxembourg-city.com/en/place/parc/the-petrusse-valley",
-    "micro": true
+    "micro": true,
+    "xy": [
+      49.613055,
+      6.131074
+    ],
+    "geoSource": "https://www.openstreetmap.org/way/9618218",
+    "approx": true,
+    "photoSearch": "https://commons.wikimedia.org/w/index.php?search=Place%20du%20Th%C3%A9%C3%A2tre%20Luxembourg%20Luxembourg%20City&title=Special:MediaSearch&type=image"
   },
   {
     "n": "市立公園",
@@ -622,7 +1169,19 @@ publicCatalog.push(...[
     "m": 25,
     "q": "Parc Municipal Luxembourg, Luxembourg City, Luxembourg",
     "source": "https://www.luxembourg-city.com/en/place/parc/the-petrusse-valley",
-    "micro": true
+    "micro": true,
+    "xy": [
+      49.613336,
+      6.12544
+    ],
+    "geoSource": "https://www.openstreetmap.org/way/122763202",
+    "approx": true,
+    "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/31/Kinnekswiss02.jpg/960px-Kinnekswiss02.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "credit": "https://commons.wikimedia.org/wiki/File:Kinnekswiss02.jpg",
+    "by": "Cayambe at lb.wikipedia",
+    "lic": "CC BY-SA 3.0 lu",
+    "licenseURL": "https://creativecommons.org/licenses/by-sa/3.0/lu/deed.en",
+    "photoSearch": "https://commons.wikimedia.org/w/index.php?search=Parc%20Municipal%20Luxembourg%20Luxembourg%20City&title=Special:MediaSearch&type=image"
   },
   {
     "n": "格倫德阿爾澤特河岸",
@@ -634,7 +1193,14 @@ publicCatalog.push(...[
     "m": 20,
     "q": "Rue de la Tour Jacob Luxembourg, Luxembourg City, Luxembourg",
     "source": "https://www.luxembourg-city.com/en/place/parc/the-petrusse-valley",
-    "micro": true
+    "micro": true,
+    "xy": [
+      49.613413,
+      6.144487
+    ],
+    "geoSource": "https://www.openstreetmap.org/way/9646503",
+    "approx": true,
+    "photoSearch": "https://commons.wikimedia.org/w/index.php?search=Rue%20de%20la%20Tour%20Jacob%20Luxembourg%20Luxembourg%20City&title=Special:MediaSearch&type=image"
   },
   {
     "n": "盧森堡雕像騎士",
@@ -646,7 +1212,14 @@ publicCatalog.push(...[
     "m": 10,
     "q": "Statue équestre Guillaume II, Luxembourg City, Luxembourg",
     "source": "https://www.luxembourg-city.com/en/place/parc/the-petrusse-valley",
-    "micro": true
+    "micro": true,
+    "xy": [
+      49.610685,
+      6.131298
+    ],
+    "geoSource": "https://www.openstreetmap.org/way/153272628",
+    "approx": true,
+    "photoSearch": "https://commons.wikimedia.org/w/index.php?search=Statue%20%C3%A9questre%20Guillaume%20II%20Luxembourg%20City&title=Special:MediaSearch&type=image"
   },
   {
     "n": "聖保羅教堂河畔",
@@ -658,7 +1231,14 @@ publicCatalog.push(...[
     "m": 20,
     "q": "Église Saint-Paul Strasbourg, Strasbourg, France",
     "source": "https://www.visitstrasbourg.fr/en/things-to-see-and-do/visiting/places-to-visit/historical-sites-and-monuments/f223012539_st-paul-s-church-strasbourg/",
-    "micro": true
+    "micro": true,
+    "xy": [
+      48.586321,
+      7.759848
+    ],
+    "geoSource": "https://www.openstreetmap.org/way/40457313",
+    "approx": true,
+    "photoSearch": "https://commons.wikimedia.org/w/index.php?search=%C3%89glise%20Saint-Paul%20Strasbourg%20Strasbourg&title=Special:MediaSearch&type=image"
   },
   {
     "n": "聖瑪德蓮橋",
@@ -670,7 +1250,14 @@ publicCatalog.push(...[
     "m": 10,
     "q": "Pont Sainte-Madeleine Strasbourg, Strasbourg, France",
     "source": "https://www.visitstrasbourg.fr/en/organising-my-stay/1-2-3-days-in-strasbourg/all-of-strasbourg-in-3-days/",
-    "micro": true
+    "micro": true,
+    "xy": [
+      48.580664,
+      7.75317
+    ],
+    "geoSource": "https://www.openstreetmap.org/way/660308730",
+    "approx": true,
+    "photoSearch": "https://commons.wikimedia.org/w/index.php?search=Pont%20Sainte-Madeleine%20Strasbourg%20Strasbourg&title=Special:MediaSearch&type=image"
   },
   {
     "n": "聖湯瑪士教堂外觀",
@@ -682,7 +1269,14 @@ publicCatalog.push(...[
     "m": 15,
     "q": "Église Saint-Thomas Strasbourg, Strasbourg, France",
     "source": "https://www.visitstrasbourg.fr/en/organising-my-stay/1-2-3-days-in-strasbourg/all-of-strasbourg-in-3-days/",
-    "micro": true
+    "micro": true,
+    "xy": [
+      48.5798186,
+      7.7454834
+    ],
+    "geoSource": "https://www.openstreetmap.org/node/9875138476",
+    "approx": false,
+    "photoSearch": "https://commons.wikimedia.org/w/index.php?search=%C3%89glise%20Saint-Thomas%20Strasbourg%20Strasbourg&title=Special:MediaSearch&type=image"
   },
   {
     "n": "新聖彼得新教教堂",
@@ -694,7 +1288,19 @@ publicCatalog.push(...[
     "m": 15,
     "q": "Église protestante Saint-Pierre-le-Jeune, Strasbourg, France",
     "source": "https://www.visitstrasbourg.fr/en/fiche-sit/F223005690_the-protestant-church-of-saint-pierre-le-jeune-a-well-hidden-treasure-strasbourg/",
-    "micro": true
+    "micro": true,
+    "xy": [
+      48.58553,
+      7.746547
+    ],
+    "geoSource": "https://www.openstreetmap.org/way/39540475",
+    "approx": true,
+    "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/67/%C3%89glise_protestante_Saint_Pierre_le_Jeune_%28Strasbourg%29.jpg/960px-%C3%89glise_protestante_Saint_Pierre_le_Jeune_%28Strasbourg%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "credit": "https://commons.wikimedia.org/wiki/File:%C3%89glise_protestante_Saint_Pierre_le_Jeune_(Strasbourg).jpg",
+    "by": "Robert Cutts from Bristol, England, UK",
+    "lic": "CC BY 2.0",
+    "licenseURL": "https://creativecommons.org/licenses/by/2.0",
+    "photoSearch": "https://commons.wikimedia.org/w/index.php?search=%C3%89glise%20protestante%20Saint-Pierre-le-Jeune%20Strasbourg&title=Special:MediaSearch&type=image"
   },
   {
     "n": "舊聖彼得教堂",
@@ -706,7 +1312,19 @@ publicCatalog.push(...[
     "m": 10,
     "q": "Église Saint-Pierre-le-Vieux Strasbourg, Strasbourg, France",
     "source": "https://www.visitstrasbourg.fr/en/organising-my-stay/1-2-3-days-in-strasbourg/all-of-strasbourg-in-3-days/",
-    "micro": true
+    "micro": true,
+    "xy": [
+      48.582802,
+      7.739998
+    ],
+    "geoSource": "https://www.openstreetmap.org/way/1053271107",
+    "approx": true,
+    "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/be/StPierreVieux_12.jpg/960px-StPierreVieux_12.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "credit": "https://commons.wikimedia.org/wiki/File:StPierreVieux_12.jpg",
+    "by": "© Ralph Hammann - Wikimedia Commons",
+    "lic": "CC BY-SA 4.0",
+    "licenseURL": "https://creativecommons.org/licenses/by-sa/4.0",
+    "photoSearch": "https://commons.wikimedia.org/w/index.php?search=%C3%89glise%20Saint-Pierre-le-Vieux%20Strasbourg%20Strasbourg&title=Special:MediaSearch&type=image"
   },
   {
     "n": "聖尼古拉教堂",
@@ -718,7 +1336,19 @@ publicCatalog.push(...[
     "m": 10,
     "q": "Église Saint-Nicolas Strasbourg, Strasbourg, France",
     "source": "https://www.visitstrasbourg.fr/en/organising-my-stay/1-2-3-days-in-strasbourg/all-of-strasbourg-in-3-days/",
-    "micro": true
+    "micro": true,
+    "xy": [
+      48.578359,
+      7.748501
+    ],
+    "geoSource": "https://www.openstreetmap.org/way/40384394",
+    "approx": true,
+    "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4f/%C3%89glise_Saint-Nicolas_de_Strasbourg_from_Quai_Saint-Nicolas.jpg/960px-%C3%89glise_Saint-Nicolas_de_Strasbourg_from_Quai_Saint-Nicolas.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "credit": "https://commons.wikimedia.org/wiki/File:%C3%89glise_Saint-Nicolas_de_Strasbourg_from_Quai_Saint-Nicolas.jpg",
+    "by": "Pedro J Pacheco",
+    "lic": "CC BY-SA 4.0",
+    "licenseURL": "https://creativecommons.org/licenses/by-sa/4.0",
+    "photoSearch": "https://commons.wikimedia.org/w/index.php?search=%C3%89glise%20Saint-Nicolas%20Strasbourg%20Strasbourg&title=Special:MediaSearch&type=image"
   },
   {
     "n": "聖尼古拉碼頭",
@@ -730,7 +1360,19 @@ publicCatalog.push(...[
     "m": 20,
     "q": "Quai Saint-Nicolas, Strasbourg, France",
     "source": "https://www.visitstrasbourg.fr/en/organising-my-stay/1-2-3-days-in-strasbourg/all-of-strasbourg-in-3-days/",
-    "micro": true
+    "micro": true,
+    "xy": [
+      48.578351,
+      7.747361
+    ],
+    "geoSource": "https://www.openstreetmap.org/way/13796703",
+    "approx": true,
+    "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/28/00_1039_Stra%C3%9Fburg_-_Quai_Saint-Nicolas.jpg/960px-00_1039_Stra%C3%9Fburg_-_Quai_Saint-Nicolas.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "credit": "https://commons.wikimedia.org/wiki/File:00_1039_Stra%C3%9Fburg_-_Quai_Saint-Nicolas.jpg",
+    "by": "W. Bulach",
+    "lic": "CC BY-SA 4.0",
+    "licenseURL": "https://creativecommons.org/licenses/by-sa/4.0",
+    "photoSearch": "https://commons.wikimedia.org/w/index.php?search=Quai%20Saint-Nicolas%20Strasbourg&title=Special:MediaSearch&type=image"
   },
   {
     "n": "渡鴉橋",
@@ -742,7 +1384,14 @@ publicCatalog.push(...[
     "m": 10,
     "q": "Pont du Corbeau, Strasbourg, France",
     "source": "https://www.visitstrasbourg.fr/en/organising-my-stay/1-2-3-days-in-strasbourg/all-of-strasbourg-in-3-days/",
-    "micro": true
+    "micro": true,
+    "xy": [
+      48.579498,
+      7.750769
+    ],
+    "geoSource": "https://www.openstreetmap.org/way/660306811",
+    "approx": true,
+    "photoSearch": "https://commons.wikimedia.org/w/index.php?search=Pont%20du%20Corbeau%20Strasbourg&title=Special:MediaSearch&type=image"
   },
   {
     "n": "魚市小廣場",
@@ -754,7 +1403,14 @@ publicCatalog.push(...[
     "m": 10,
     "q": "Place du Marché-aux-Poissons, Strasbourg, France",
     "source": "https://www.visitstrasbourg.fr/en/organising-my-stay/1-2-3-days-in-strasbourg/all-of-strasbourg-in-3-days/",
-    "micro": true
+    "micro": true,
+    "xy": [
+      48.5803716,
+      7.7518803
+    ],
+    "geoSource": "https://www.openstreetmap.org/relation/9181936",
+    "approx": true,
+    "photoSearch": "https://commons.wikimedia.org/w/index.php?search=Place%20du%20March%C3%A9-aux-Poissons%20Strasbourg&title=Special:MediaSearch&type=image"
   },
   {
     "n": "乳豬市集廣場",
@@ -766,7 +1422,14 @@ publicCatalog.push(...[
     "m": 15,
     "q": "Place du Marché-aux-Cochons-de-Lait, Strasbourg, France",
     "source": "https://www.visitstrasbourg.fr/en/organising-my-stay/1-2-3-days-in-strasbourg/all-of-strasbourg-in-3-days/",
-    "micro": true
+    "micro": true,
+    "xy": [
+      48.5803815,
+      7.7511188
+    ],
+    "geoSource": "https://www.openstreetmap.org/way/39652757",
+    "approx": true,
+    "photoSearch": "https://commons.wikimedia.org/w/index.php?search=Place%20du%20March%C3%A9-aux-Cochons-de-Lait%20Strasbourg&title=Special:MediaSearch&type=image"
   },
   {
     "n": "箍桶匠街",
@@ -778,7 +1441,20 @@ publicCatalog.push(...[
     "m": 15,
     "q": "Rue des Tonneliers, Strasbourg, France",
     "source": "https://www.visitstrasbourg.fr/en/organising-my-stay/1-2-3-days-in-strasbourg/all-of-strasbourg-in-3-days/",
-    "micro": true
+    "micro": true,
+    "xy": [
+      48.580238,
+      7.749083
+    ],
+    "geoSource": "https://www.openstreetmap.org/way/39855241",
+    "approx": true,
+    "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0d/11%2C_13%2C_15_Rue_de_Tonneliers_Strasbourg_20200124_004.jpg/960px-11%2C_13%2C_15_Rue_de_Tonneliers_Strasbourg_20200124_004.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "credit": "https://commons.wikimedia.org/wiki/File:11,_13,_15_Rue_de_Tonneliers_Strasbourg_20200124_004.jpg",
+    "by": "Tilman2007",
+    "lic": "CC BY-SA 4.0",
+    "licenseURL": "https://creativecommons.org/licenses/by-sa/4.0",
+    "photoNote": "同一景點／街區實景參考；不一定為地圖圖釘的精確拍攝位置。",
+    "photoSearch": "https://commons.wikimedia.org/w/index.php?search=Rue%20des%20Tonneliers%20Strasbourg&title=Special:MediaSearch&type=image"
   },
   {
     "n": "荊棘街",
@@ -790,7 +1466,20 @@ publicCatalog.push(...[
     "m": 10,
     "q": "Rue de l'Épine, Strasbourg, France",
     "source": "https://www.visitstrasbourg.fr/en/organising-my-stay/1-2-3-days-in-strasbourg/all-of-strasbourg-in-3-days/",
-    "micro": true
+    "micro": true,
+    "xy": [
+      48.580439,
+      7.748105
+    ],
+    "geoSource": "https://www.openstreetmap.org/way/21381534",
+    "approx": true,
+    "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fd/10_Rue_de_l%27%C3%89pine_Strasbourg_20230528_0130.jpg/960px-10_Rue_de_l%27%C3%89pine_Strasbourg_20230528_0130.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "credit": "https://commons.wikimedia.org/wiki/File:10_Rue_de_l%27%C3%89pine_Strasbourg_20230528_0130.jpg",
+    "by": "Tilman2007",
+    "lic": "CC BY-SA 4.0",
+    "licenseURL": "https://creativecommons.org/licenses/by-sa/4.0",
+    "photoNote": "同一景點／街區實景參考；不一定為地圖圖釘的精確拍攝位置。",
+    "photoSearch": "https://commons.wikimedia.org/w/index.php?search=Rue%20de%20l%27%C3%89pine%20Strasbourg&title=Special:MediaSearch&type=image"
   },
   {
     "n": "蕾絲街",
@@ -802,7 +1491,14 @@ publicCatalog.push(...[
     "m": 15,
     "q": "Rue des Dentelles, Strasbourg, France",
     "source": "https://www.visitstrasbourg.fr/en/organising-my-stay/1-2-3-days-in-strasbourg/all-of-strasbourg-in-3-days/",
-    "micro": true
+    "micro": true,
+    "xy": [
+      48.5807,
+      7.743451
+    ],
+    "geoSource": "https://www.openstreetmap.org/way/279144871",
+    "approx": true,
+    "photoSearch": "https://commons.wikimedia.org/w/index.php?search=Rue%20des%20Dentelles%20Strasbourg&title=Special:MediaSearch&type=image"
   },
   {
     "n": "磨坊街",
@@ -814,7 +1510,20 @@ publicCatalog.push(...[
     "m": 15,
     "q": "Rue des Moulins, Strasbourg, France",
     "source": "https://www.visitstrasbourg.fr/en/organising-my-stay/1-2-3-days-in-strasbourg/all-of-strasbourg-in-3-days/",
-    "micro": true
+    "micro": true,
+    "xy": [
+      48.580786,
+      7.741689
+    ],
+    "geoSource": "https://www.openstreetmap.org/way/20036987",
+    "approx": true,
+    "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a6/08-2024_Rue_des_Moulins.jpg/960px-08-2024_Rue_des_Moulins.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "credit": "https://commons.wikimedia.org/wiki/File:08-2024_Rue_des_Moulins.jpg",
+    "by": "Alexandre Prevot",
+    "lic": "CC BY-SA 2.0",
+    "licenseURL": "https://creativecommons.org/licenses/by-sa/2.0",
+    "photoNote": "同一景點／街區實景參考；不一定為地圖圖釘的精確拍攝位置。",
+    "photoSearch": "https://commons.wikimedia.org/w/index.php?search=Rue%20des%20Moulins%20Strasbourg&title=Special:MediaSearch&type=image"
   },
   {
     "n": "聖湯瑪士橋",
@@ -826,7 +1535,19 @@ publicCatalog.push(...[
     "m": 10,
     "q": "Pont Saint-Thomas, Strasbourg, France",
     "source": "https://www.visitstrasbourg.fr/en/organising-my-stay/1-2-3-days-in-strasbourg/all-of-strasbourg-in-3-days/",
-    "micro": true
+    "micro": true,
+    "xy": [
+      48.578965,
+      7.744912
+    ],
+    "geoSource": "https://www.openstreetmap.org/way/660305236",
+    "approx": true,
+    "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3d/Strasbourg-Pont_Saint-Thomas_%287%29.jpg/960px-Strasbourg-Pont_Saint-Thomas_%287%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "credit": "https://commons.wikimedia.org/wiki/File:Strasbourg-Pont_Saint-Thomas_(7).jpg",
+    "by": "Ji-Elle",
+    "lic": "CC BY-SA 3.0",
+    "licenseURL": "https://creativecommons.org/licenses/by-sa/3.0",
+    "photoSearch": "https://commons.wikimedia.org/w/index.php?search=Pont%20Saint-Thomas%20Strasbourg&title=Special:MediaSearch&type=image"
   },
   {
     "n": "聖馬丁橋",
@@ -838,7 +1559,14 @@ publicCatalog.push(...[
     "m": 10,
     "q": "Pont Saint-Martin Strasbourg, Strasbourg, France",
     "source": "https://www.visitstrasbourg.fr/en/organising-my-stay/1-2-3-days-in-strasbourg/all-of-strasbourg-in-3-days/",
-    "micro": true
+    "micro": true,
+    "xy": [
+      48.5800724,
+      7.7431996
+    ],
+    "geoSource": "https://www.openstreetmap.org/way/39985235",
+    "approx": true,
+    "photoSearch": "https://commons.wikimedia.org/w/index.php?search=Pont%20Saint-Martin%20Strasbourg%20Strasbourg&title=Special:MediaSearch&type=image"
   },
   {
     "n": "聖吉堯姆教堂",
@@ -850,7 +1578,19 @@ publicCatalog.push(...[
     "m": 10,
     "q": "Église Saint-Guillaume Strasbourg, Strasbourg, France",
     "source": "https://www.visitstrasbourg.fr/en/organising-my-stay/1-2-3-days-in-strasbourg/all-of-strasbourg-in-3-days/",
-    "micro": true
+    "micro": true,
+    "xy": [
+      48.582091,
+      7.757637
+    ],
+    "geoSource": "https://www.openstreetmap.org/way/40467155",
+    "approx": true,
+    "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/dc/Absolute_Eglise_St_Guillaume_01.jpg/960px-Absolute_Eglise_St_Guillaume_01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "credit": "https://commons.wikimedia.org/wiki/File:Absolute_Eglise_St_Guillaume_01.jpg",
+    "by": "Jonathan M",
+    "lic": "CC BY-SA 3.0",
+    "licenseURL": "https://creativecommons.org/licenses/by-sa/3.0",
+    "photoSearch": "https://commons.wikimedia.org/w/index.php?search=%C3%89glise%20Saint-Guillaume%20Strasbourg%20Strasbourg&title=Special:MediaSearch&type=image"
   },
   {
     "n": "聖吉堯姆橋",
@@ -862,7 +1602,14 @@ publicCatalog.push(...[
     "m": 10,
     "q": "Pont Saint-Guillaume Strasbourg, Strasbourg, France",
     "source": "https://www.visitstrasbourg.fr/en/organising-my-stay/1-2-3-days-in-strasbourg/all-of-strasbourg-in-3-days/",
-    "micro": true
+    "micro": true,
+    "xy": [
+      48.582382,
+      7.756503
+    ],
+    "geoSource": "https://www.openstreetmap.org/way/660310875",
+    "approx": true,
+    "photoSearch": "https://commons.wikimedia.org/w/index.php?search=Pont%20Saint-Guillaume%20Strasbourg%20Strasbourg&title=Special:MediaSearch&type=image"
   },
   {
     "n": "皇家橋",
@@ -874,7 +1621,14 @@ publicCatalog.push(...[
     "m": 10,
     "q": "Pont Royal Strasbourg, Strasbourg, France",
     "source": "https://www.visitstrasbourg.fr/en/organising-my-stay/1-2-3-days-in-strasbourg/all-of-strasbourg-in-3-days/",
-    "micro": true
+    "micro": true,
+    "xy": [
+      48.584358,
+      7.758347
+    ],
+    "geoSource": "https://www.openstreetmap.org/way/546112958",
+    "approx": true,
+    "photoSearch": "https://commons.wikimedia.org/w/index.php?search=Pont%20Royal%20Strasbourg%20Strasbourg&title=Special:MediaSearch&type=image"
   },
   {
     "n": "漁民碼頭",
@@ -886,7 +1640,14 @@ publicCatalog.push(...[
     "m": 20,
     "q": "Quai des Pêcheurs, Strasbourg, France",
     "source": "https://www.visitstrasbourg.fr/en/organising-my-stay/1-2-3-days-in-strasbourg/all-of-strasbourg-in-3-days/",
-    "micro": true
+    "micro": true,
+    "xy": [
+      48.582389,
+      7.757199
+    ],
+    "geoSource": "https://www.openstreetmap.org/way/15043700",
+    "approx": true,
+    "photoSearch": "https://commons.wikimedia.org/w/index.php?search=Quai%20des%20P%C3%AAcheurs%20Strasbourg&title=Special:MediaSearch&type=image"
   },
   {
     "n": "船夫碼頭",
@@ -898,7 +1659,14 @@ publicCatalog.push(...[
     "m": 25,
     "q": "Quai des Bateliers, Strasbourg, France",
     "source": "https://www.visitstrasbourg.fr/en/organising-my-stay/1-2-3-days-in-strasbourg/all-of-strasbourg-in-3-days/",
-    "micro": true
+    "micro": true,
+    "xy": [
+      48.580626,
+      7.753657
+    ],
+    "geoSource": "https://www.openstreetmap.org/way/15806747",
+    "approx": true,
+    "photoSearch": "https://commons.wikimedia.org/w/index.php?search=Quai%20des%20Bateliers%20Strasbourg&title=Special:MediaSearch&type=image"
   },
   {
     "n": "聖馬德蓮廣場",
@@ -910,7 +1678,14 @@ publicCatalog.push(...[
     "m": 15,
     "q": "Place Sainte-Madeleine Strasbourg, Strasbourg, France",
     "source": "https://www.visitstrasbourg.fr/en/organising-my-stay/1-2-3-days-in-strasbourg/all-of-strasbourg-in-3-days/",
-    "micro": true
+    "micro": true,
+    "xy": [
+      48.579922,
+      7.754755
+    ],
+    "geoSource": "https://www.openstreetmap.org/relation/3693008",
+    "approx": true,
+    "photoSearch": "https://commons.wikimedia.org/w/index.php?search=Place%20Sainte-Madeleine%20Strasbourg%20Strasbourg&title=Special:MediaSearch&type=image"
   },
   {
     "n": "聖埃蒂安廣場",
@@ -922,7 +1697,14 @@ publicCatalog.push(...[
     "m": 10,
     "q": "Place Saint-Étienne Strasbourg, Strasbourg, France",
     "source": "https://www.visitstrasbourg.fr/en/organising-my-stay/1-2-3-days-in-strasbourg/all-of-strasbourg-in-3-days/",
-    "micro": true
+    "micro": true,
+    "xy": [
+      48.583248,
+      7.754643
+    ],
+    "geoSource": "https://www.openstreetmap.org/relation/3696948",
+    "approx": true,
+    "photoSearch": "https://commons.wikimedia.org/w/index.php?search=Place%20Saint-%C3%89tienne%20Strasbourg%20Strasbourg&title=Special:MediaSearch&type=image"
   },
   {
     "n": "奧斯特里茲廣場",
@@ -934,7 +1716,14 @@ publicCatalog.push(...[
     "m": 15,
     "q": "Place d'Austerlitz Strasbourg, Strasbourg, France",
     "source": "https://www.visitstrasbourg.fr/en/organising-my-stay/1-2-3-days-in-strasbourg/all-of-strasbourg-in-3-days/",
-    "micro": true
+    "micro": true,
+    "xy": [
+      48.577965,
+      7.753523
+    ],
+    "geoSource": "https://www.openstreetmap.org/way/40596331",
+    "approx": true,
+    "photoSearch": "https://commons.wikimedia.org/w/index.php?search=Place%20d%27Austerlitz%20Strasbourg%20Strasbourg&title=Special:MediaSearch&type=image"
   },
   {
     "n": "布羅伊橋",
@@ -946,7 +1735,14 @@ publicCatalog.push(...[
     "m": 10,
     "q": "Pont du Théâtre Strasbourg, Strasbourg, France",
     "source": "https://www.visitstrasbourg.fr/en/organising-my-stay/1-2-3-days-in-strasbourg/all-of-strasbourg-in-3-days/",
-    "micro": true
+    "micro": true,
+    "xy": [
+      48.586393,
+      7.75277
+    ],
+    "geoSource": "https://www.openstreetmap.org/way/15804419",
+    "approx": true,
+    "photoSearch": "https://commons.wikimedia.org/w/index.php?search=Pont%20du%20Th%C3%A9%C3%A2tre%20Strasbourg%20Strasbourg&title=Special:MediaSearch&type=image"
   },
   {
     "n": "小法國區船閘",
@@ -958,7 +1754,14 @@ publicCatalog.push(...[
     "m": 15,
     "q": "Écluse de la Petite France, Strasbourg, France",
     "source": "https://www.visitstrasbourg.fr/en/organising-my-stay/1-2-3-days-in-strasbourg/all-of-strasbourg-in-3-days/",
-    "micro": true
+    "micro": true,
+    "xy": [
+      48.5807351,
+      7.7426232
+    ],
+    "geoSource": "https://www.openstreetmap.org/way/159552306",
+    "approx": true,
+    "photoSearch": "https://commons.wikimedia.org/w/index.php?search=%C3%89cluse%20de%20la%20Petite%20France%20Strasbourg&title=Special:MediaSearch&type=image"
   },
   {
     "n": "屠夫街",
@@ -970,7 +1773,19 @@ publicCatalog.push(...[
     "d": "老城狹窄街巷與餐館招牌，適合散步，不必購物。",
     "q": "Rue des Bouchers, Brussels, Belgium",
     "source": "https://www.visit.brussels/en/visitors",
-    "micro": true
+    "micro": true,
+    "xy": [
+      50.847482,
+      4.355475
+    ],
+    "geoSource": "https://www.openstreetmap.org/way/8511528",
+    "approx": true,
+    "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/14/Rue_des_Bouchers.jpg/960px-Rue_des_Bouchers.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "credit": "https://commons.wikimedia.org/wiki/File:Rue_des_Bouchers.jpg",
+    "by": "Rex",
+    "lic": "CC BY 3.0",
+    "licenseURL": "https://creativecommons.org/licenses/by/3.0",
+    "photoSearch": "https://commons.wikimedia.org/w/index.php?search=Rue%20des%20Bouchers%20Brussels&title=Special:MediaSearch&type=image"
   },
   {
     "n": "聖米歇爾教堂外觀",
@@ -982,7 +1797,19 @@ publicCatalog.push(...[
     "d": "河橋旁的哥德式石造教堂。",
     "q": "Sint-Michielskerk, Ghent, Belgium",
     "source": "https://visit.gent.be/en",
-    "micro": true
+    "micro": true,
+    "xy": [
+      51.053497,
+      3.719807
+    ],
+    "geoSource": "https://www.openstreetmap.org/way/105194546",
+    "approx": true,
+    "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a0/Sint-Michielskerk.JPG/960px-Sint-Michielskerk.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "credit": "https://commons.wikimedia.org/wiki/File:Sint-Michielskerk.JPG",
+    "by": "Vitaly Volkov",
+    "lic": "CC BY 2.5",
+    "licenseURL": "https://creativecommons.org/licenses/by/2.5",
+    "photoSearch": "https://commons.wikimedia.org/w/index.php?search=Sint-Michielskerk%20Ghent&title=Special:MediaSearch&type=image"
   },
   {
     "n": "魚市場門樓",
@@ -994,7 +1821,19 @@ publicCatalog.push(...[
     "d": "城堡對面的雕飾門樓。",
     "q": "Oude Vismijn Gent, Ghent, Belgium",
     "source": "https://visit.gent.be/en",
-    "micro": true
+    "micro": true,
+    "xy": [
+      51.056319,
+      3.720808
+    ],
+    "geoSource": "https://www.openstreetmap.org/way/493778728",
+    "approx": true,
+    "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8a/Oude_Vismijn_Gent_%28voorgevel%29_21-07-2010_16-44-00.jpg/960px-Oude_Vismijn_Gent_%28voorgevel%29_21-07-2010_16-44-00.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "credit": "https://commons.wikimedia.org/wiki/File:Oude_Vismijn_Gent_(voorgevel)_21-07-2010_16-44-00.jpg",
+    "by": "Paul Hermans",
+    "lic": "CC BY-SA 3.0",
+    "licenseURL": "https://creativecommons.org/licenses/by-sa/3.0",
+    "photoSearch": "https://commons.wikimedia.org/w/index.php?search=Oude%20Vismijn%20Gent%20Ghent&title=Special:MediaSearch&type=image"
   },
   {
     "n": "聖維爾勒廣場",
@@ -1006,7 +1845,14 @@ publicCatalog.push(...[
     "d": "城堡與老魚市場間的小廣場。",
     "q": "Sint-Veerleplein, Ghent, Belgium",
     "source": "https://visit.gent.be/en",
-    "micro": true
+    "micro": true,
+    "xy": [
+      51.056725,
+      3.72125
+    ],
+    "geoSource": "https://www.openstreetmap.org/way/148589578",
+    "approx": true,
+    "photoSearch": "https://commons.wikimedia.org/w/index.php?search=Sint-Veerleplein%20Ghent&title=Special:MediaSearch&type=image"
   },
   {
     "n": "聖安東尼碼頭",
@@ -1018,7 +1864,19 @@ publicCatalog.push(...[
     "d": "安靜河岸與舊宅。",
     "q": "Sint-Antoniuskaai, Ghent, Belgium",
     "source": "https://visit.gent.be/en",
-    "micro": true
+    "micro": true,
+    "xy": [
+      51.05993,
+      3.715559
+    ],
+    "geoSource": "https://www.openstreetmap.org/way/36916758",
+    "approx": true,
+    "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/43/Sint-Antoniuskaai%2C_Ghent.jpg/960px-Sint-Antoniuskaai%2C_Ghent.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "credit": "https://commons.wikimedia.org/wiki/File:Sint-Antoniuskaai,_Ghent.jpg",
+    "by": "Silver Dovelet",
+    "lic": "CC BY-SA 4.0",
+    "licenseURL": "https://creativecommons.org/licenses/by-sa/4.0",
+    "photoSearch": "https://commons.wikimedia.org/w/index.php?search=Sint-Antoniuskaai%20Ghent&title=Special:MediaSearch&type=image"
   },
   {
     "n": "七橋運河景",
@@ -1027,10 +1885,23 @@ publicCatalog.push(...[
     "t": "阿姆斯特丹",
     "g": "水岸",
     "m": 10,
-    "d": "沿運河方向看一連串拱橋。",
-    "q": "Reguliersgracht Keizersgracht, Amsterdam, Netherlands",
+    "d": "在 Kaassluis 橋旁欣賞 Reguliersgracht 沿線拱橋與運河；樹木或角度可能遮住部分橋樑，不保證同時看見七座。",
+    "q": "Kaassluis, Amsterdam, Netherlands",
     "source": "https://www.iamsterdam.com/en",
-    "micro": true
+    "micro": true,
+    "xy": [
+      52.3647898,
+      4.8960665
+    ],
+    "geoSource": "https://www.openstreetmap.org/way/334603570",
+    "approx": true,
+    "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b8/Reguliersgracht_%28Amsterdam%29.jpg/960px-Reguliersgracht_%28Amsterdam%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "credit": "https://commons.wikimedia.org/wiki/File:Reguliersgracht_(Amsterdam).jpg",
+    "by": "Michiel1972",
+    "lic": "CC BY-SA 3.0",
+    "licenseURL": "https://creativecommons.org/licenses/by-sa/3.0",
+    "photoNote": "同一景點／街區實景參考；不一定為地圖圖釘的精確拍攝位置。",
+    "photoSearch": "https://commons.wikimedia.org/w/index.php?search=Reguliersgracht%20Keizersgracht%20Amsterdam&title=Special:MediaSearch&type=image"
   },
   {
     "n": "布勞橋",
@@ -1042,7 +1913,19 @@ publicCatalog.push(...[
     "d": "阿姆斯特爾河上的雕飾石橋。",
     "q": "Blauwbrug, Amsterdam, Netherlands",
     "source": "https://www.iamsterdam.com/en",
-    "micro": true
+    "micro": true,
+    "xy": [
+      52.3663596,
+      4.9008807
+    ],
+    "geoSource": "https://www.openstreetmap.org/way/451443669",
+    "approx": true,
+    "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/35/Blauwbrug.jpg/960px-Blauwbrug.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "credit": "https://commons.wikimedia.org/wiki/File:Blauwbrug.jpg",
+    "by": "M.Minderhoud",
+    "lic": "CC BY-SA 3.0",
+    "licenseURL": "http://creativecommons.org/licenses/by-sa/3.0/",
+    "photoSearch": "https://commons.wikimedia.org/w/index.php?search=Blauwbrug%20Amsterdam&title=Special:MediaSearch&type=image"
   },
   {
     "n": "布勞爾運河",
@@ -1054,7 +1937,14 @@ publicCatalog.push(...[
     "d": "沿河看山牆房屋與船隻。",
     "q": "Brouwersgracht, Amsterdam, Netherlands",
     "source": "https://www.iamsterdam.com/en",
-    "micro": true
+    "micro": true,
+    "xy": [
+      52.383158,
+      4.8837072
+    ],
+    "geoSource": "https://www.openstreetmap.org/way/25429203",
+    "approx": true,
+    "photoSearch": "https://commons.wikimedia.org/w/index.php?search=Brouwersgracht%20Amsterdam&title=Special:MediaSearch&type=image"
   },
   {
     "n": "霍夫耶小庭院",
@@ -1066,7 +1956,14 @@ publicCatalog.push(...[
     "d": "約旦區的住宅庭院，開放時安靜參觀。",
     "q": "Karthuizerhof, Amsterdam, Netherlands",
     "source": "https://www.iamsterdam.com/en",
-    "micro": true
+    "micro": true,
+    "xy": [
+      52.3786721,
+      4.8813121
+    ],
+    "geoSource": "https://www.openstreetmap.org/relation/3579718",
+    "approx": true,
+    "photoSearch": "https://commons.wikimedia.org/w/index.php?search=Karthuizerhof%20Amsterdam&title=Special:MediaSearch&type=image"
   },
   {
     "n": "西印度之家外觀",
@@ -1078,7 +1975,19 @@ publicCatalog.push(...[
     "d": "老城街區的歷史立面。",
     "q": "West-Indisch Huis, Amsterdam, Netherlands",
     "source": "https://www.iamsterdam.com/en",
-    "micro": true
+    "micro": true,
+    "xy": [
+      52.3800597,
+      4.8917349
+    ],
+    "geoSource": "https://www.openstreetmap.org/relation/3580649",
+    "approx": true,
+    "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/de/West-Indisch_Huis.jpg/960px-West-Indisch_Huis.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "credit": "https://commons.wikimedia.org/wiki/File:West-Indisch_Huis.jpg",
+    "by": "S Sepp",
+    "lic": "CC BY-SA 3.0",
+    "licenseURL": "https://creativecommons.org/licenses/by-sa/3.0",
+    "photoSearch": "https://commons.wikimedia.org/w/index.php?search=West-Indisch%20Huis%20Amsterdam&title=Special:MediaSearch&type=image"
   },
   {
     "n": "施文迪噴泉",
@@ -1090,7 +1999,19 @@ publicCatalog.push(...[
     "d": "古海關廣場的小噴泉及石造街景。",
     "q": "Fontaine Schwendi, Colmar, France",
     "source": "https://www.tourisme-colmar.com/en/",
-    "micro": true
+    "micro": true,
+    "xy": [
+      48.0758538,
+      7.359516
+    ],
+    "geoSource": "https://www.openstreetmap.org/way/339364988",
+    "approx": true,
+    "img": "https://upload.wikimedia.org/wikipedia/commons/6/60/Schwendibrunnen.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+    "credit": "https://commons.wikimedia.org/wiki/File:Schwendibrunnen.jpg",
+    "by": "User:Gerhard Elsner",
+    "lic": "CC BY-SA 3.0",
+    "licenseURL": "http://creativecommons.org/licenses/by-sa/3.0/",
+    "photoSearch": "https://commons.wikimedia.org/w/index.php?search=Fontaine%20Schwendi%20Colmar&title=Special:MediaSearch&type=image"
   },
   {
     "n": "羅塞爾曼噴泉",
@@ -1102,7 +2023,14 @@ publicCatalog.push(...[
     "d": "小威尼斯附近的雕像噴泉。",
     "q": "Fontaine Roesselmann, Colmar, France",
     "source": "https://www.tourisme-colmar.com/en/",
-    "micro": true
+    "micro": true,
+    "xy": [
+      48.0739743,
+      7.3566842
+    ],
+    "geoSource": "https://www.openstreetmap.org/way/339364987",
+    "approx": true,
+    "photoSearch": "https://commons.wikimedia.org/w/index.php?search=Fontaine%20Roesselmann%20Colmar&title=Special:MediaSearch&type=image"
   },
   {
     "n": "施翁高爾街",
@@ -1114,7 +2042,14 @@ publicCatalog.push(...[
     "d": "老城中木筋屋夾道的小街。",
     "q": "Rue Schongauer Colmar, Colmar, France",
     "source": "https://www.tourisme-colmar.com/en/",
-    "micro": true
+    "micro": true,
+    "xy": [
+      48.0763828,
+      7.3578466
+    ],
+    "geoSource": "https://www.openstreetmap.org/way/24424800",
+    "approx": true,
+    "photoSearch": "https://commons.wikimedia.org/w/index.php?search=Rue%20Schongauer%20Colmar%20Colmar&title=Special:MediaSearch&type=image"
   },
   {
     "n": "維安登主街",
@@ -1126,18 +2061,37 @@ publicCatalog.push(...[
     "d": "沿老屋和石牆散步，路面有坡度。",
     "q": "Grand-Rue Vianden, Vianden, Luxembourg",
     "source": "https://www.visitluxembourg.com/destination/vianden",
-    "micro": true
+    "micro": true,
+    "xy": [
+      49.933944,
+      6.207654
+    ],
+    "geoSource": "https://www.openstreetmap.org/way/24377977",
+    "approx": true,
+    "photoSearch": "https://commons.wikimedia.org/w/index.php?search=Grand-Rue%20Vianden%20Vianden&title=Special:MediaSearch&type=image"
   },
   {
-    "n": "維安登城牆外側",
+    "n": "維安登城牆霍克爾塔",
     "en": "Remparts de Vianden",
     "c": "盧森堡",
     "t": "維安登",
     "g": "觀景",
     "m": 15,
-    "d": "老城外側短程觀景，不安排登山。",
-    "q": "Remparts de Vianden, Vianden, Luxembourg",
-    "source": "https://www.visitluxembourg.com/destination/vianden",
-    "micro": true
+    "d": "舊城牆一側的霍克爾塔，可視路況短暫欣賞；周圍有坡道，冬季結冰時不建議走城牆步道。",
+    "q": "Hockelstuerm, Vianden, Luxembourg",
+    "source": "https://www.visitardenne.com/en/adventures-ardennes/urban-adventures/weekend-vianden",
+    "micro": true,
+    "xy": [
+      49.9338474,
+      6.205647
+    ],
+    "geoSource": "https://www.openstreetmap.org/way/424983400",
+    "approx": true,
+    "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/ba/Hockelsturm_Vianden_03.jpg/960px-Hockelsturm_Vianden_03.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "credit": "https://commons.wikimedia.org/wiki/File:Hockelsturm_Vianden_03.jpg",
+    "by": "MMFE",
+    "lic": "CC BY-SA 3.0",
+    "licenseURL": "https://creativecommons.org/licenses/by-sa/3.0",
+    "photoSearch": "https://commons.wikimedia.org/w/index.php?search=Remparts%20de%20Vianden%20Vianden&title=Special:MediaSearch&type=image"
   }
 ]);

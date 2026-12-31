@@ -5,7 +5,7 @@ function km(v){return v==null?'無座標':(v<1?Math.round(v*100)*10+' m':v.toFix
 function rows(d){
  let time=num(d.start),prev
  return d.list.map((x,i)=>{
- if(x.transport){const r=transportRow(x,i,time);time=r.time;prev=r.p;return r}
+ if(x.transport){const r=transportRow(x,i,time,d,prev);time=r.time;prev=r.p;return r}
  let p=place(x),a=prev,v=dist(a,p),mode=x.mode==='auto'?((v!=null?v<1.6:!!a&&p.t===a.t)?'walk':'transit'):x.mode
  const detour=(p.id==='x0'&&a?.id==='d18'||p.id==='d18'&&a?.id==='x0');if(detour&&x.mode==='auto')mode='transit'
  let road=a?.orig&&p.orig?roads[a.orig+'|'+p.orig+'|'+mode]:null
@@ -56,12 +56,12 @@ function planner(){
  <div class="pair"><label>當天開始／出發<input type="time" value="${d.start}" onchange="if(this.value){day().start=this.value;refreshPlan()}"></label><label>今晚住哪裡<input value="${esc(d.night)}" onchange="day().night=this.value;save()"></label></div>
  <label>交通與備註<textarea onchange="day().note=this.value;save()">${esc(d.note)}</textarea></label>
  <div class="actions"><button class="main" onclick="jumpDesk(0)">檢查與備案</button><button class="outline" onclick="go(0)">＋ 景點</button><button class="outline" onclick="go(1)">＋ 美食</button><button class="outline" onclick="go(5)">＋ 市集與節慶</button><button class="outline" onclick="custom()">＋ 自訂</button><button class="outline" onclick="transportBox()">＋ 交通</button><button class="link" onclick="sortDay()">就近排序</button>${backup?'<button class="link" onclick="undo()">復原</button>':''}</div>
- ${rr.map(r=>r.x.transport?transportCard(r,rr.length):(({p,x,i,start,end,leg,desc,url,mode})=>`${i?`<div class="leg"><select aria-label="第${i+1}站交通" onchange="edit(${i},'mode',this.value)">${options(Object.entries({...modes,auto:'自動 · '+modes[mode]}),x.mode)}</select><input aria-label="前往第${i+1}站分鐘" type="number" min="0" max="1440" value="${leg}" onchange="edit(${i},'leg',this.value)"> 分<span>${esc(desc)}</span>${link(url,'查路線')}</div>`:''}
+ ${rr.map(r=>r.x.transport?transportCard(r,rr.length):(({p,x,i,start,end,leg,desc,url,mode})=>`${i?`<div class="leg"><select aria-label="第${i+1}站交通" onchange="edit(${i},'mode',this.value)">${options(Object.entries({...modes,auto:'自動 · '+modes[mode]}),x.mode)}</select><input aria-label="前往第${i+1}站分鐘" type="number" min="0" max="1440" value="${leg}" onchange="edit(${i},'leg',this.value)"> 分<span>${esc(desc)}</span>${link(url,'查路線')}<button class="link" onclick="transportBox(-1,${i})">＋ 插入交通</button></div>`:''}
  <div class="stop"><span class="idx">${i+1}</span><div><small>${start} – ${end}　${esc(p.t)}</small><button class="stopname" onclick="${x.id==='manual'?'transfer':'inspect'}(${i})">${esc(p.n)}</button>${eventBadge(p)}
  <div class="row controls"><label>停留 <input aria-label="停留分鐘" type="number" value="${x.m}" min="0" max="1440" onchange="edit(${i},'m',this.value)"> 分</label><button onclick="move(${i},-1)" aria-label="上移" ${i===0?'disabled':''}>↑</button><button onclick="move(${i},1)" aria-label="下移" ${i===rr.length-1?'disabled':''}>↓</button><button onclick="transfer(${i})">改日</button><button onclick="removeAt(${i})" aria-label="刪除">${icon('close')}</button></div></div></div>`)(r)).join('')||'<p class="empty">今天尚未加入停靠點。可從一日提案整組加入。</p>'}</div>
  <section class="planright"><div class="actions"><button class="outline" onclick="walkDay(this)">更新步行路線</button><button class="outline" onclick="sketch()">離線路線</button></div><div class="trip">${audit(rr)}</div><div class="summary"><small>${rr.length} 站　／　含站間交通</small><h2>${rr.length?d.start+' — '+rr.at(-1).end:'時間待填'}</h2><p>共 ${hm(tot)}　·　移動 ${hm(rr.reduce((s,r)=>s+r.leg,0))}</p></div>
  ${rr.length?'<div id="map"></div><p id="mapnote" class="muted"></p>':''}
- <p class="muted">時間從當天開始算起；首站前、末站後交通可用「＋交通」插入。未加入的移動與用餐不會計算。交通為規劃估值，非班表。請按「查路線」核對後直接改分鐘，轉乘另留至少 20 分鐘。</p>
+ <p class="muted">時間從當天開始算起；首站前、末站後交通可用「＋交通」插入。未加入的移動與用餐不會計算。指定班次以查詢結果為參考，其他交通為估值。請按「查路線」核對後直接改分鐘，轉乘另留至少 20 分鐘。</p>
  <button class="outline wide" onclick="go(2)">挑選一日提案 →</button></section></div></div>`
  if(rr.length)drawMap(rr.map(r=>r.p),true)
  let sc=$('.days'),ac=$('.days .chosen');sc.scrollLeft=ac.offsetLeft-sc.offsetLeft-sc.clientWidth/2+ac.clientWidth/2

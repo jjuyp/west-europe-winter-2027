@@ -62,7 +62,7 @@ function plus(id){return `<button data-place="${id}" class="add ${added(id)?'alr
 function card(p){
  let food=p.g==='餐飲'
  return `<article class="card ${food?'meal':''}"><button class="body" onclick="detail('${p.id}')">
- ${food?`<div class="photo"><img src="${esc(p.img)}" alt="${esc(p.sample)}" loading="lazy" decoding="async"><span>${esc(p.t)} · 料理示意</span></div>`:`<div class="photo">${p.img?`<img loading="lazy" decoding="async" alt="${esc(p.sample||p.n)}" src="${p.img}">`:`<div class="activity-no-photo"><strong>${esc(p.event?.type||p.g)}</strong>實景照片待補</div>`}<span>${esc(p.t)}${p.sample?' · 示意':''}</span></div>`}
+ ${food?`<div class="photo"><img src="${esc(p.img)}" alt="${esc(p.sample)}" loading="lazy" decoding="async"><span>${esc(p.t)} · 料理示意</span></div>`:`<div class="photo">${p.img?`<img loading="lazy" decoding="async" alt="${esc(p.sample||p.n)}" src="${esc(p.img)}">`:`<div class="activity-no-photo"><strong>${esc(p.event?.type||p.g)}</strong>${p.micro?'實景照片尚未核對':'實景照片待補'}</div>`}<span>${esc(p.t)}${p.sample?' · 示意':''}</span></div>`}
  <div class="copy">${food?'':`<small>${p.c}　/　${p.micro?'小景點 · ':''}${p.g}</small>`}<h3>${esc(p.n)}</h3>${food?`<b>${esc(p.en)}</b>`:''}<p>${esc(p.d.split('。')[0])}。</p>${eventBadge(p)}${page===5?scopeLabel(p,state.day):""}</div></button>${heart(p.id)}
  <div class="cardfoot">${icon('time',16)} ${hm(p.m)}${plus(p.id)}</div></article>`
 }
@@ -78,13 +78,13 @@ function detail(id){
  let other=sites.filter(x=>x.t===p.t&&x.id!==id&&!x.archive&&x.g!=='交通'&&x.g!=='美食').sort((a,b)=>(dist(p,a)??999)-(dist(p,b)??999))[0]
  let more=p.tip||(!food&&other?`同一帶可接著看「${other.n}」，另留 ${other.m} 分鐘。`:'')
  let detail=[p.d,p.extra||'',more].join('');if(detail.length>200)detail=p.d
- modal(`<div class="bigpic">${p.img?`<img src="${p.img}" alt="${esc(p.sample||p.n)}">`:`<div class="activity-no-photo"><strong>${esc(p.event?.type||p.g)}</strong>實景照片待補</div>`}${heart(id)}</div><div class="pad">
+ modal(`<div class="bigpic">${p.img?`<img src="${esc(p.img)}" alt="${esc(p.sample||p.n)}">`:`<div class="activity-no-photo"><strong>${esc(p.event?.type||p.g)}</strong>實景照片待補</div>`}${heart(id)}</div><div class="pad">
  <small>${p.c}　/　${p.t}　·　${p.g}　·　${hm(p.m)}</small><h2>${esc(p.n)}</h2><b>${esc(p.en)}</b>
  <p>${esc(detail)}</p>${eventDetails(p)}${p.info?`<p class="muted">${esc(p.info)}</p>`:''}
  <div class="actions">${link(gm(p),'Google 地圖')}${link(p.link,food?'店家與菜單':'景點資訊')}${link(p.route,'查原起點交通')}${p.xy&&!food?`<button class="link" onclick="focusPlace('${id}')">看圖釘</button>`:''}</div>
  <div class="trip"><div class="actions"><button class="outline" onclick="nearPanel('${id}')">附近探索</button><button class="outline" onclick="jumpDesk(5)">三人投票</button></div>${ballot(p)}</div><div class="dateadd"><select id="addDate" aria-label="指定日期">${dateOptions()}</select><button class="main" onclick="addOne('${id}')">＋ 加入行程</button></div>
  ${near.length&&!food?`<h3>${p.t}吃什麼</h3>${c?`<p>${esc(c.dish[0]+' · '+c.dish[2])}</p>`:''}${near.map(x=>`<div class="near"><button onclick="detail('${x.id}')"><b>${esc(x.n)}</b><br>${esc(x.en)}</button><button class="link" onclick="addOne('${x.id}')">＋ 加入</button></div>`).join('')}`:''}
- <p class="muted">${esc(p.sample||'景點參考圖')}　${link(p.credit,'照片來源')} ${esc(p.by)} ${p.licenseURL?link(p.licenseURL,'授權'):''}${p.approx?'　位置為概估，請以地名導航。':''}</p></div>`)
+ <p class="muted">${esc(p.sample||'景點參考圖')}　${link(p.credit,'照片來源')} ${esc(p.by)} ${p.licenseURL?link(p.licenseURL,p.lic||'授權'):esc(p.lic||'')}${p.photoNote?'　'+esc(p.photoNote):''}${p.geoSource?'　'+link(p.geoSource,'地圖資料來源')+' · OSM © contributors':''}${p.approx?'　圖釘為建築或街區概略中心，請以實際入口導航。':''}${p.micro&&!p.img?'　'+link(p.photoSearch,'查 Wikimedia 實景照片'):''}</p></div>`)
 }
 function addOne(id){let i=+$('#addDate').value;if(!allowEvent(db[id],i))return;checkpoint();state.day=i;if(added(id)&&!confirm('這一天已排過，仍要再次加入嗎？')){state=JSON.parse(backup);return}day().list.push(...items(id));pop.close();save();render();notice('已加入 '+date(i)+' · '+db[id].n)}
 function focusPlace(id){let p=db[id];go(0);country=p.c;town=p.t;query=p.n;mapOn=true;render();$('#map').scrollIntoView({block:'center'});markers[id]?.openPopup()}

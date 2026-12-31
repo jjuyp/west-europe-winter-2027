@@ -66,11 +66,11 @@ function hours(p,settings=config()){
 }
 function audit(rr,d=day()){let settings=d.settings||{};
  let issues=[],unknown=0,walk=0,transit=0,stay=0
- for(let {p,x,time,leg,mode,a} of rr){
+ for(let {p,x,time,leg,mode,a,conflict,gap} of rr){
  let t=time-x.m,h=hours(p,settings),sun=dusk(p)
  stay+=x.m;transit+=leg
  if(mode==='walk'&&a)walk+=dist(a,p)??0
- if(x.pause||x.transport)continue
+ if(x.transport){if(conflict)issues.push(p.n+'｜'+conflict);if(gap)issues.push(p.n+'｜'+gap);continue}if(x.pause)continue
  if(!eventAvailable(p,state.day))issues.push(p.n+'｜當天無此活動')
  else if(h==='休')issues.push(p.n+'｜休館')
  else if(h&&(t<num(h.slice(0,5))||time>num(h.slice(-5))))issues.push(p.n+'｜超出 '+h)
