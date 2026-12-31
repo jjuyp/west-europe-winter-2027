@@ -584,3 +584,6 @@ summary{cursor:pointer;color:var(--spruce);line-height:1.55}
 .detourMetrics5{display:flex;gap:9px 14px;align-items:center;flex-wrap:wrap;background:#e8dcc1;border:1px solid #b39462;padding:10px 13px;border-radius:12px;margin-top:12px;color:#244337}
 .detourMetrics5 b{color:#68263a;font-size:19px}
 @media(max-width:760px){.detour5 figure{height:115px;margin:10px 0}.detour5 .path5{font-size:14px}.detour5 .actions:last-child{position:static}}
+
+/* V5.3 travel dates */
+.dateRange53{display:flex;gap:14px;align-items:center;justify-content:space-between;padding:14px 18px;margin:12px 0 18px;border:1px solid rgba(172,136,80,.43);border-radius:14px;background:rgba(173,143,92,.085);font-variant-numeric:tabular-nums}.dateRange53 div{min-width:0;display:grid;gap:5px}.dateRange53 strong{font-size:clamp(15px,2.5vw,20px);white-space:normal}.dateRange53 strong span{font-weight:400;opacity:.75}.dateRange53 button{flex-shrink:0}.dateSetup53 .pair{gap:10px}.rangePresets53{display:flex;flex-wrap:wrap;gap:6px}.dateSetup53 form{display:grid;gap:12px}.dateSetup53 input[type=date],.dateSetup53 input[type=time]{min-width:0;width:100%;box-sizing:border-box}@media(max-width:540px){.dateRange53{align-items:stretch;flex-direction:column;padding:12px}.dateRange53 button{width:100%}.dateSetup53 .pair{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}

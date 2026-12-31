@@ -2095,3 +2095,679 @@ publicCatalog.push(...[
     "photoSearch": "https://commons.wikimedia.org/w/index.php?search=Remparts%20de%20Vianden%20Vianden&title=Special:MediaSearch&type=image"
   }
 ]);
+
+// V5.3: append-only nearby towns. Public identifiers remain stable.
+publicCatalog.push(...[
+  {
+    "n": "美因河老橋",
+    "en": "Alte Mainbrücke",
+    "c": "德國",
+    "t": "符茲堡",
+    "g": "水岸",
+    "m": 25,
+    "d": "石橋上的雕像、河岸與山上的瑪麗恩堡同框，在橋上欣賞景色，不必登山。",
+    "q": "Alte Mainbrücke, Würzburg, Germany",
+    "source": "https://www.wuerzburg.de/tourismus/wuerzburg-entdecken/sehenswuerdigkeiten/alte-mainbruecke/",
+    "micro": true,
+    "xy": [
+      49.793027777778,
+      9.9261944444444
+    ],
+    "approx": true,
+    "photoSearch": "https://commons.wikimedia.org/w/index.php?search=Alte%20Mainbr%C3%BCcke%20W%C3%BCrzburg%2C%20Germany&title=Special:MediaSearch&type=image"
+  },
+  {
+    "n": "符茲堡市集廣場",
+    "en": "Marktplatz",
+    "c": "德國",
+    "t": "符茲堡",
+    "g": "古城",
+    "m": 15,
+    "d": "老城中央廣場，紅白教堂與華麗的街屋相鄰。",
+    "q": "Marktplatz, Würzburg, Germany",
+    "source": "https://www.wuerzburg.de/tourismus/wuerzburg-entdecken/sehenswuerdigkeiten/",
+    "micro": true,
+    "xy": [
+      49.7944585,
+      9.92919387
+    ],
+    "approx": true,
+    "photoSearch": "https://commons.wikimedia.org/w/index.php?search=Marktplatz%20W%C3%BCrzburg%2C%20Germany&title=Special:MediaSearch&type=image"
+  },
+  {
+    "n": "聖母禮拜堂外觀",
+    "en": "Marienkapelle",
+    "c": "德國",
+    "t": "符茲堡",
+    "g": "古城",
+    "m": 10,
+    "d": "紅白相間的哥德式外觀，從廣場拍照。",
+    "q": "Marienkapelle, Würzburg, Germany",
+    "source": "https://www.wuerzburg.de/tourismus/wuerzburg-entdecken/sehenswuerdigkeiten/marienkapelle",
+    "micro": true,
+    "photoSearch": "https://commons.wikimedia.org/w/index.php?search=Marienkapelle%20W%C3%BCrzburg%2C%20Germany&title=Special:MediaSearch&type=image"
+  },
+  {
+    "n": "獵鷹之家外觀",
+    "en": "Falkenhaus",
+    "c": "德國",
+    "t": "符茲堡",
+    "g": "古城",
+    "m": 10,
+    "d": "黃色雕花山牆與廣場相映，適合短暫拍照。",
+    "q": "Falkenhaus, Würzburg, Germany",
+    "source": "https://www.wuerzburg.de/tourismus/wuerzburg-entdecken/sehenswuerdigkeiten/",
+    "micro": true,
+    "xy": [
+      49.79493563,
+      9.93027938
+    ],
+    "approx": true,
+    "photoSearch": "https://commons.wikimedia.org/w/index.php?search=Falkenhaus%20W%C3%BCrzburg%2C%20Germany&title=Special:MediaSearch&type=image"
+  },
+  {
+    "n": "舊港吊車",
+    "en": "Alter Kranen",
+    "c": "德國",
+    "t": "符茲堡",
+    "g": "水岸",
+    "m": 15,
+    "d": "河畔石造舊吊車，展望美因河與橋梁。",
+    "q": "Alter Kranen, Würzburg, Germany",
+    "source": "https://www.wuerzburg.de/tourismus/wuerzburg-entdecken/sehenswuerdigkeiten/weitere-attraktionen/alter-kranen",
+    "micro": true,
+    "xy": [
+      49.79573771,
+      9.92650123
+    ],
+    "approx": true,
+    "photoSearch": "https://commons.wikimedia.org/w/index.php?search=Alter%20Kranen%20W%C3%BCrzburg%2C%20Germany&title=Special:MediaSearch&type=image"
+  },
+  {
+    "n": "舊市政廳與鐘塔",
+    "en": "Altes Rathaus Grafeneckart",
+    "c": "德國",
+    "t": "符茲堡",
+    "g": "古城",
+    "m": 10,
+    "d": "從歷史街角看市政廳與鐘塔。",
+    "q": "Altes Rathaus Grafeneckart, Würzburg, Germany",
+    "source": "https://www.wuerzburg.de/tourismus/wuerzburg-entdecken/sehenswuerdigkeiten/",
+    "micro": true,
+    "xy": [
+      49.79331672,
+      9.9285633
+    ],
+    "approx": true,
+    "photoSearch": "https://commons.wikimedia.org/w/index.php?search=Altes%20Rathaus%20Grafeneckart%20W%C3%BCrzburg%2C%20Germany&title=Special:MediaSearch&type=image"
+  },
+  {
+    "n": "葡萄酒廣場",
+    "en": "Weinmarkt",
+    "c": "德國",
+    "t": "丁克爾斯比爾",
+    "g": "古城",
+    "m": 20,
+    "d": "彩色山牆與木構老屋形成浪漫大道的經典街景。",
+    "q": "Weinmarkt, Dinkelsbühl, Germany",
+    "source": "https://www.dinkelsbuehl.de/englisch/discovery-tour/treasured-sights",
+    "micro": true,
+    "xy": [
+      49.0683513,
+      10.31649343
+    ],
+    "approx": true,
+    "photoSearch": "https://commons.wikimedia.org/w/index.php?search=Weinmarkt%20Dinkelsb%C3%BChl%2C%20Germany&title=Special:MediaSearch&type=image"
+  },
+  {
+    "n": "聖喬治教堂外觀",
+    "en": "St. Georg Münster",
+    "c": "德國",
+    "t": "丁克爾斯比爾",
+    "g": "古城",
+    "m": 10,
+    "d": "老城高聳的教堂外觀。",
+    "q": "St. Georg Münster, Dinkelsbühl, Germany",
+    "source": "https://www.dinkelsbuehl.de/englisch/discovery-tour/treasured-sights",
+    "micro": true,
+    "photoSearch": "https://commons.wikimedia.org/w/index.php?search=St.%20Georg%20M%C3%BCnster%20Dinkelsb%C3%BChl%2C%20Germany&title=Special:MediaSearch&type=image"
+  },
+  {
+    "n": "沃爾尼茨城門",
+    "en": "Wörnitztor",
+    "c": "德國",
+    "t": "丁克爾斯比爾",
+    "g": "古城",
+    "m": 15,
+    "d": "古城入口、石造城門與護城牆。",
+    "q": "Wörnitztor, Dinkelsbühl, Germany",
+    "source": "https://www.dinkelsbuehl.de/englisch/discovery-tour/treasured-sights",
+    "micro": true,
+    "xy": [
+      49.06956,
+      10.32147
+    ],
+    "approx": true,
+    "photoSearch": "https://commons.wikimedia.org/w/index.php?search=W%C3%B6rnitztor%20Dinkelsb%C3%BChl%2C%20Germany&title=Special:MediaSearch&type=image"
+  },
+  {
+    "n": "塞格林根城門",
+    "en": "Segringer Tor",
+    "c": "德國",
+    "t": "丁克爾斯比爾",
+    "g": "古城",
+    "m": 15,
+    "d": "城門與向下望的老街屋頂。",
+    "q": "Segringer Tor, Dinkelsbühl, Germany",
+    "source": "https://www.tourismus-dinkelsbuehl.de/ihr-urlaubsort/stadtrundgang/segringer-tor",
+    "micro": true,
+    "xy": [
+      49.0686465,
+      10.3140419
+    ],
+    "approx": true,
+    "photoSearch": "https://commons.wikimedia.org/w/index.php?search=Segringer%20Tor%20Dinkelsb%C3%BChl%2C%20Germany&title=Special:MediaSearch&type=image"
+  },
+  {
+    "n": "羅滕堡城門",
+    "en": "Rothenburger Tor",
+    "c": "德國",
+    "t": "丁克爾斯比爾",
+    "g": "古城",
+    "m": 10,
+    "d": "城牆北端的塔門，適合沿城外散步。",
+    "q": "Rothenburger Tor, Dinkelsbühl, Germany",
+    "source": "https://www.dinkelsbuehl.de/englisch/discovery-tour/treasured-sights",
+    "micro": true,
+    "xy": [
+      49.07184385,
+      10.31873143
+    ],
+    "approx": true,
+    "photoSearch": "https://commons.wikimedia.org/w/index.php?search=Rothenburger%20Tor%20Dinkelsb%C3%BChl%2C%20Germany&title=Special:MediaSearch&type=image"
+  },
+  {
+    "n": "諾德林根城門及磨坊",
+    "en": "Nördlinger Tor",
+    "c": "德國",
+    "t": "丁克爾斯比爾",
+    "g": "古城",
+    "m": 15,
+    "d": "城門及舊磨坊構成南側古城景色。",
+    "q": "Nördlinger Tor, Dinkelsbühl, Germany",
+    "source": "https://www.dinkelsbuehl.de/englisch/discovery-tour/treasured-sights",
+    "micro": true,
+    "xy": [
+      49.06568748,
+      10.32426077
+    ],
+    "approx": true,
+    "photoSearch": "https://commons.wikimedia.org/w/index.php?search=N%C3%B6rdlinger%20Tor%20Dinkelsb%C3%BChl%2C%20Germany&title=Special:MediaSearch&type=image"
+  },
+  {
+    "n": "赫策爾庭院",
+    "en": "Hezelhof",
+    "c": "德國",
+    "t": "丁克爾斯比爾",
+    "g": "古城",
+    "m": 10,
+    "d": "木造庭院入口；只看公共可進空間，尊重住戶。",
+    "q": "Hezelhof, Dinkelsbühl, Germany",
+    "source": "https://www.dinkelsbuehl.de/englisch/discovery-tour/treasured-sights",
+    "micro": true,
+    "xy": [
+      49.0690455,
+      10.31873845
+    ],
+    "approx": true,
+    "photoSearch": "https://commons.wikimedia.org/w/index.php?search=Hezelhof%20Dinkelsb%C3%BChl%2C%20Germany&title=Special:MediaSearch&type=image"
+  },
+  {
+    "n": "鮑爾林斯塔",
+    "en": "Bäuerlinsturm",
+    "c": "德國",
+    "t": "丁克爾斯比爾",
+    "g": "古城",
+    "m": 10,
+    "d": "河邊古塔與城牆外觀。",
+    "q": "Bäuerlinsturm, Dinkelsbühl, Germany",
+    "source": "https://www.dinkelsbuehl.de/englisch/discovery-tour/treasured-sights",
+    "micro": true,
+    "xy": [
+      49.0692626,
+      10.31912635
+    ],
+    "approx": true,
+    "photoSearch": "https://commons.wikimedia.org/w/index.php?search=B%C3%A4uerlinsturm%20Dinkelsb%C3%BChl%2C%20Germany&title=Special:MediaSearch&type=image"
+  },
+  {
+    "n": "奧貝奈市集廣場",
+    "en": "Place du Marché",
+    "c": "法國",
+    "t": "奧貝奈",
+    "g": "古城",
+    "m": 20,
+    "d": "木骨屋、餐館與噴泉包圍的中央廣場。",
+    "q": "Place du Marché, Obernai, France",
+    "source": "https://visitobernai.fr/en/discover/obernai/history-and-heritage/",
+    "micro": true,
+    "xy": [
+      48.46186205,
+      7.48235096
+    ],
+    "approx": true,
+    "photoSearch": "https://commons.wikimedia.org/w/index.php?search=Place%20du%20March%C3%A9%20Obernai%2C%20France&title=Special:MediaSearch&type=image"
+  },
+  {
+    "n": "卡佩爾鐘樓",
+    "en": "Beffroi Kapellturm",
+    "c": "法國",
+    "t": "奧貝奈",
+    "g": "古城",
+    "m": 10,
+    "d": "老城醒目的尖塔；外觀拍照即可。",
+    "q": "Beffroi Kapellturm, Obernai, France",
+    "source": "https://visitobernai.fr/en/castles-heritage/?fiche=220000746",
+    "micro": true,
+    "xy": [
+      48.46197663,
+      7.4814561
+    ],
+    "approx": true,
+    "photoSearch": "https://commons.wikimedia.org/w/index.php?search=Beffroi%20Kapellturm%20Obernai%2C%20France&title=Special:MediaSearch&type=image"
+  },
+  {
+    "n": "六桶井",
+    "en": "Puits à Six Seaux",
+    "c": "法國",
+    "t": "奧貝奈",
+    "g": "古城",
+    "m": 10,
+    "d": "文藝復興式石井，是小鎮特色拍照點。",
+    "q": "Puits à Six Seaux, Obernai, France",
+    "source": "https://visitobernai.fr/en/discover/obernai/history-and-heritage/",
+    "micro": true,
+    "xy": [
+      48.46249097,
+      7.48172591
+    ],
+    "approx": true,
+    "photoSearch": "https://commons.wikimedia.org/w/index.php?search=Puits%20%C3%A0%20Six%20Seaux%20Obernai%2C%20France&title=Special:MediaSearch&type=image"
+  },
+  {
+    "n": "古穀物交易所外觀",
+    "en": "Halle aux Blés",
+    "c": "法國",
+    "t": "奧貝奈",
+    "g": "古城",
+    "m": 10,
+    "d": "廣場旁特色屋頂與雕飾。",
+    "q": "Halle aux Blés, Obernai, France",
+    "source": "https://visitobernai.fr/en/discover/obernai/history-and-heritage/",
+    "micro": true,
+    "xy": [
+      48.46219668,
+      7.48283454
+    ],
+    "approx": true,
+    "photoSearch": "https://commons.wikimedia.org/w/index.php?search=Halle%20aux%20Bl%C3%A9s%20Obernai%2C%20France&title=Special:MediaSearch&type=image"
+  },
+  {
+    "n": "聖奧迪爾噴泉",
+    "en": "Fontaine Sainte Odile",
+    "c": "法國",
+    "t": "奧貝奈",
+    "g": "古城",
+    "m": 10,
+    "d": "市集廣場內的小型噴泉。",
+    "q": "Fontaine Sainte Odile, Obernai, France",
+    "source": "https://visitobernai.fr/en/discover/obernai/history-and-heritage/",
+    "micro": true,
+    "xy": [
+      48.46214555,
+      7.48218982
+    ],
+    "approx": true,
+    "photoSearch": "https://commons.wikimedia.org/w/index.php?search=Fontaine%20Sainte%20Odile%20Obernai%2C%20France&title=Special:MediaSearch&type=image"
+  },
+  {
+    "n": "聖彼得與保羅教堂外觀",
+    "en": "Église Saints-Pierre-et-Paul",
+    "c": "法國",
+    "t": "奧貝奈",
+    "g": "古城",
+    "m": 10,
+    "d": "雙塔天際線，沿街即可觀賞。",
+    "q": "Église Saints-Pierre-et-Paul, Obernai, France",
+    "source": "https://visitobernai.fr/en/discover/obernai/history-and-heritage/",
+    "micro": true,
+    "xy": [
+      48.46326358,
+      7.48167385
+    ],
+    "approx": true,
+    "photoSearch": "https://commons.wikimedia.org/w/index.php?search=%C3%89glise%20Saints-Pierre-et-Paul%20Obernai%2C%20France&title=Special:MediaSearch&type=image"
+  },
+  {
+    "n": "城牆平路步道",
+    "en": "Ramparts Promenade",
+    "c": "法國",
+    "t": "奧貝奈",
+    "g": "古城",
+    "m": 25,
+    "d": "城牆旁平坦散步路段；冬季濕滑時避免階梯。",
+    "q": "Ramparts Promenade, Obernai, France",
+    "source": "https://visitobernai.fr/en/discover/obernai/history-and-heritage/?fiche=220000754",
+    "micro": true,
+    "xy": [
+      48.46103215,
+      7.48496099
+    ],
+    "approx": true,
+    "photoSearch": "https://commons.wikimedia.org/w/index.php?search=Ramparts%20Promenade%20Obernai%2C%20France&title=Special:MediaSearch&type=image"
+  },
+  {
+    "n": "迪基希解放廣場",
+    "en": "Place de la Libération",
+    "c": "盧森堡",
+    "t": "迪基希",
+    "g": "古城",
+    "m": 25,
+    "d": "小鎮中心廣場與步行街，尋找驢子圖案。",
+    "q": "Place de la Libération, Diekirch, Luxembourg",
+    "source": "https://www.visitluxembourg.com/place/diekirch",
+    "micro": true,
+    "xy": [
+      49.868983,
+      6.159827
+    ],
+    "approx": true,
+    "photoSearch": "https://commons.wikimedia.org/w/index.php?search=Place%20de%20la%20Lib%C3%A9ration%20Diekirch%2C%20Luxembourg&title=Special:MediaSearch&type=image"
+  },
+  {
+    "n": "驢子噴泉",
+    "en": "Ieselsbuer fountain",
+    "c": "盧森堡",
+    "t": "迪基希",
+    "g": "在地",
+    "m": 10,
+    "d": "以當地吉祥物為主題的噴泉；位置請點地圖確認。",
+    "q": "Ieselsbuer fountain, Diekirch, Luxembourg",
+    "source": "https://www.visitluxembourg.com/place/diekirch",
+    "micro": true,
+    "photoSearch": "https://commons.wikimedia.org/w/index.php?search=Ieselsbuer%20fountain%20Diekirch%2C%20Luxembourg&title=Special:MediaSearch&type=image"
+  },
+  {
+    "n": "蘇爾河岸",
+    "en": "Sauer river promenade Diekirch",
+    "c": "盧森堡",
+    "t": "迪基希",
+    "g": "水岸",
+    "m": 30,
+    "d": "沿河的平路散步，觀察河谷與橋梁；入口現場確認。",
+    "q": "Sauer river promenade Diekirch, Diekirch, Luxembourg",
+    "source": "https://www.visitluxembourg.com/place/diekirch",
+    "micro": true,
+    "photoSearch": "https://commons.wikimedia.org/w/index.php?search=Sauer%20river%20promenade%20Diekirch%20Diekirch%2C%20Luxembourg&title=Special:MediaSearch&type=image"
+  },
+  {
+    "n": "聖彼得與保羅教堂外觀",
+    "en": "Sint-Petrus-en-Pauluskerk",
+    "c": "比利時",
+    "t": "奧斯坦德",
+    "g": "古城",
+    "m": 15,
+    "d": "車站附近的雙塔教堂，海岸前先看外觀。",
+    "q": "Sint-Petrus-en-Pauluskerk, Oostende, Belgium",
+    "source": "https://www.visitoostende.be/en",
+    "micro": true,
+    "xy": [
+      51.229722,
+      2.921667
+    ],
+    "approx": true,
+    "photoSearch": "https://commons.wikimedia.org/w/index.php?search=Sint-Petrus-en-Pauluskerk%20Oostende%2C%20Belgium&title=Special:MediaSearch&type=image"
+  },
+  {
+    "n": "漁人碼頭",
+    "en": "Visserskaai",
+    "c": "比利時",
+    "t": "奧斯坦德",
+    "g": "水岸",
+    "m": 20,
+    "d": "港邊魚攤、漁船與水景。",
+    "q": "Visserskaai, Oostende, Belgium",
+    "source": "https://www.visitoostende.be/en",
+    "micro": true,
+    "xy": [
+      51.232698,
+      2.92223
+    ],
+    "approx": true,
+    "photoSearch": "https://commons.wikimedia.org/w/index.php?search=Visserskaai%20Oostende%2C%20Belgium&title=Special:MediaSearch&type=image"
+  },
+  {
+    "n": "小沙灘",
+    "en": "Klein Strand Oostende",
+    "c": "比利時",
+    "t": "奧斯坦德",
+    "g": "自然",
+    "m": 20,
+    "d": "港口旁的小沙灘，冬季在高處安全看海。",
+    "q": "Klein Strand Oostende, Oostende, Belgium",
+    "source": "https://www.visitoostende.be/en",
+    "micro": true,
+    "xy": [
+      51.23583328,
+      2.92142938
+    ],
+    "approx": true,
+    "photoSearch": "https://commons.wikimedia.org/w/index.php?search=Klein%20Strand%20Oostende%20Oostende%2C%20Belgium&title=Special:MediaSearch&type=image"
+  },
+  {
+    "n": "北海海濱大道",
+    "en": "Albert I-promenade",
+    "c": "比利時",
+    "t": "奧斯坦德",
+    "g": "水岸",
+    "m": 35,
+    "d": "寬闊海景與沿岸散步，風雨過大就縮短。",
+    "q": "Albert I-promenade, Oostende, Belgium",
+    "source": "https://www.visitoostende.be/en",
+    "micro": true,
+    "xy": [
+      51.232939,
+      2.912787
+    ],
+    "approx": true,
+    "photoSearch": "https://commons.wikimedia.org/w/index.php?search=Albert%20I-promenade%20Oostende%2C%20Belgium&title=Special:MediaSearch&type=image"
+  },
+  {
+    "n": "摩納哥廣場",
+    "en": "Monacoplein",
+    "c": "比利時",
+    "t": "奧斯坦德",
+    "g": "在地",
+    "m": 10,
+    "d": "海邊城市廣場，與海濱大道串聯。",
+    "q": "Monacoplein, Oostende, Belgium",
+    "source": "https://www.visitoostende.be/en",
+    "micro": true,
+    "xy": [
+      51.231384,
+      2.913211
+    ],
+    "approx": true,
+    "photoSearch": "https://commons.wikimedia.org/w/index.php?search=Monacoplein%20Oostende%2C%20Belgium&title=Special:MediaSearch&type=image"
+  },
+  {
+    "n": "海濱娛樂宮外觀",
+    "en": "Kursaal Oostende",
+    "c": "比利時",
+    "t": "奧斯坦德",
+    "g": "水岸",
+    "m": 10,
+    "d": "從海濱觀賞建築外觀與海景，不安排室內活動。",
+    "q": "Kursaal Oostende, Oostende, Belgium",
+    "source": "https://www.visitoostende.be/en",
+    "micro": true,
+    "xy": [
+      51.23152053,
+      2.91211857
+    ],
+    "approx": true,
+    "photoSearch": "https://commons.wikimedia.org/w/index.php?search=Kursaal%20Oostende%20Oostende%2C%20Belgium&title=Special:MediaSearch&type=image"
+  },
+  {
+    "n": "皇家長廊外圍（工程注意）",
+    "en": "Koninklijke Gaanderijen",
+    "c": "比利時",
+    "t": "奧斯坦德",
+    "g": "水岸",
+    "m": 15,
+    "d": "海岸長廊自2025年起整修，僅視現場開放範圍由外觀遠望，不保證可通行。",
+    "q": "Koninklijke Gaanderijen, Oostende, Belgium",
+    "source": "https://www.visitoostende.be/en/koninklijke-gaanderijen",
+    "micro": true,
+    "photoSearch": "https://commons.wikimedia.org/w/index.php?search=Koninklijke%20Gaanderijen%20Oostende%2C%20Belgium&title=Special:MediaSearch&type=image"
+  },
+  {
+    "n": "聖巴夫大教堂外觀",
+    "en": "Grote of Sint-Bavokerk",
+    "c": "荷蘭",
+    "t": "哈勒姆",
+    "g": "古城",
+    "m": 15,
+    "d": "老城廣場旁巨大的哥德式教堂，外觀拍照。",
+    "q": "Grote of Sint-Bavokerk, Haarlem, Netherlands",
+    "source": "https://www.visithaarlem.com/en/local-story/10-000-stappen-route-sprong-over-het-spaarne/",
+    "micro": true,
+    "xy": [
+      52.380833333333,
+      4.6363888888889
+    ],
+    "approx": true,
+    "photoSearch": "https://commons.wikimedia.org/w/index.php?search=Grote%20of%20Sint-Bavokerk%20Haarlem%2C%20Netherlands&title=Special:MediaSearch&type=image"
+  },
+  {
+    "n": "阿姆斯特丹城門",
+    "en": "Amsterdamse Poort",
+    "c": "荷蘭",
+    "t": "哈勒姆",
+    "g": "古城",
+    "m": 15,
+    "d": "哈勒姆保留的中世紀城門，沿河順路走訪。",
+    "q": "Amsterdamse Poort, Haarlem, Netherlands",
+    "source": "https://www.visithaarlem.com/locaties/amsterdamse-poort/",
+    "micro": true,
+    "xy": [
+      52.38062447,
+      4.64653861
+    ],
+    "approx": true,
+    "photoSearch": "https://commons.wikimedia.org/w/index.php?search=Amsterdamse%20Poort%20Haarlem%2C%20Netherlands&title=Special:MediaSearch&type=image"
+  },
+  {
+    "n": "巴克內瑟運河",
+    "en": "Bakenessergracht",
+    "c": "荷蘭",
+    "t": "哈勒姆",
+    "g": "水岸",
+    "m": 15,
+    "d": "靜謐運河和窄屋，避開主要路段。",
+    "q": "Bakenessergracht, Haarlem, Netherlands",
+    "source": "https://www.visithaarlem.com/en/local-story/10-000-stappen-route-sprong-over-het-spaarne/",
+    "micro": true,
+    "xy": [
+      52.382209,
+      4.640214
+    ],
+    "approx": true,
+    "photoSearch": "https://commons.wikimedia.org/w/index.php?search=Bakenessergracht%20Haarlem%2C%20Netherlands&title=Special:MediaSearch&type=image"
+  },
+  {
+    "n": "格拉弗斯通橋",
+    "en": "Gravestenenbrug",
+    "c": "荷蘭",
+    "t": "哈勒姆",
+    "g": "水岸",
+    "m": 10,
+    "d": "行人橋與斯帕訥河岸的拍照角度。",
+    "q": "Gravestenenbrug, Haarlem, Netherlands",
+    "source": "https://www.visithaarlem.com/en/local-story/10-000-stappen-route-sprong-over-het-spaarne/",
+    "micro": true,
+    "xy": [
+      52.38029633,
+      4.64110639
+    ],
+    "approx": true,
+    "photoSearch": "https://commons.wikimedia.org/w/index.php?search=Gravestenenbrug%20Haarlem%2C%20Netherlands&title=Special:MediaSearch&type=image"
+  },
+  {
+    "n": "巴克內瑟庭院",
+    "en": "Hofje De Bakenesserkamer",
+    "c": "荷蘭",
+    "t": "哈勒姆",
+    "g": "古城",
+    "m": 10,
+    "d": "安靜小庭院，僅於允許公開進入時參觀。",
+    "q": "Hofje De Bakenesserkamer, Haarlem, Netherlands",
+    "source": "https://www.visithaarlem.com/locaties/hofje-de-bakenesserkamer/",
+    "micro": true,
+    "photoSearch": "https://commons.wikimedia.org/w/index.php?search=Hofje%20De%20Bakenesserkamer%20Haarlem%2C%20Netherlands&title=Special:MediaSearch&type=image"
+  },
+  {
+    "n": "城堡廣場",
+    "en": "Schlossplatz Höchst",
+    "c": "德國",
+    "t": "赫希斯特",
+    "g": "古城",
+    "m": 20,
+    "d": "色彩溫暖的木骨屋與古城廣場。",
+    "q": "Schlossplatz Höchst, Frankfurt Höchst, Germany",
+    "source": "https://www.visitfrankfurt.travel/en/poi/hoechst-with-castle-and-old-town",
+    "micro": true,
+    "xy": [
+      50.098632,
+      8.54756
+    ],
+    "approx": true,
+    "photoSearch": "https://commons.wikimedia.org/w/index.php?search=Schlossplatz%20H%C3%B6chst%20Frankfurt%20H%C3%B6chst%2C%20Germany&title=Special:MediaSearch&type=image"
+  },
+  {
+    "n": "聖尤斯提努斯教堂外觀",
+    "en": "Justinuskirche Höchst",
+    "c": "德國",
+    "t": "赫希斯特",
+    "g": "古城",
+    "m": 10,
+    "d": "石造古教堂與小巷，外觀為主。",
+    "q": "Justinuskirche Höchst, Frankfurt Höchst, Germany",
+    "source": "https://www.visitfrankfurt.travel/en/poi/hoechst-with-castle-and-old-town",
+    "micro": true,
+    "xy": [
+      50.098819,
+      8.548839
+    ],
+    "approx": true,
+    "photoSearch": "https://commons.wikimedia.org/w/index.php?search=Justinuskirche%20H%C3%B6chst%20Frankfurt%20H%C3%B6chst%2C%20Germany&title=Special:MediaSearch&type=image"
+  },
+  {
+    "n": "赫希斯特美因河岸",
+    "en": "Höchster Mainufer",
+    "c": "德國",
+    "t": "赫希斯特",
+    "g": "水岸",
+    "m": 25,
+    "d": "河岸看城牆、舊城堡和渡船。",
+    "q": "Höchster Mainufer, Frankfurt Höchst, Germany",
+    "source": "https://www.visitfrankfurt.travel/en/poi/hoechst-with-castle-and-old-town",
+    "micro": true,
+    "xy": [
+      50.09739262,
+      8.54652429
+    ],
+    "approx": true,
+    "photoSearch": "https://commons.wikimedia.org/w/index.php?search=H%C3%B6chster%20Mainufer%20Frankfurt%20H%C3%B6chst%2C%20Germany&title=Special:MediaSearch&type=image"
+  }
+]);

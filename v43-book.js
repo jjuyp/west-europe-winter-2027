@@ -1,5 +1,5 @@
 function book(){return handbook();
- root.innerHTML=heading('FIELD NOTES　/　2027','旅行手帖','住宿區域、城鎮散步與最初的交通規劃。這裡保留舊版手帖供比對，實際安排請看「我的行程」。')+`<div class="wrap content book"><h2>五個住宿據點</h2>
+ root.innerHTML=heading('FIELD NOTES','旅行手帖','住宿區域、城鎮散步與最初的交通規劃。這裡保留舊版手帖供比對，實際安排請看「我的行程」。')+`<div class="wrap content book"><h2>五個住宿據點</h2>
  ${old.H.map(([range,n,q,d])=>`<div class="stay"><b>${n}</b><span>${range}</span><div>${esc(d)}　${link(gm({q}),'看位置')}</div></div>`).join('')}<p class="muted">${esc(privateText.bookNote)}</p>
  <h2>22 個目的地</h2><div class="grid idea">${old.C.map((c,i)=>`<button class="card body" onclick="cityBox(${i})"><div class="photo"><img src="old/photos/${i}.webp" loading="lazy" decoding="async" alt="${c.photo[0][1]}"><span>${c.ct}</span></div><div class="copy"><h3>${c.name}</h3><p>${c.title}</p></div></button>`).join('')}</div>
  <h2>原版逐日交通與備案</h2><p>這是早期方案，時刻與活動可能有變動。比荷段先後次序與目前草稿不同，請依實際出發日期重新查票。</p>
@@ -20,7 +20,7 @@ function sources(){
  <h3>手帖照片授權</h3>${old.P.map(([u,n,lic,v],i)=>`<p>${link(u,'相片 '+(i+1))}　${esc(n)}　${link(v,lic)||esc(lic)}</p>`).join('')}</div>`)
 }
 function exportsBox(){if(!window.__westMember)return memberEntry();
- modal(`<div class="pad"><small>EXPORT　/　2027</small><h2>匯出行程</h2><p>包含所有日期、住宿、交通備註與各站停留時間。</p>
+ modal(`<div class="pad"><small>EXPORT</small><h2>匯出行程</h2><p>包含所有日期、住宿、交通備註與各站停留時間。</p>
  <button class="main wide" onclick="report(false)">下載行程手冊 HTML ↓</button><button class="wide outline" id="photobook" onclick="withPhotos()">下載含照片的 HTML</button><button class="wide outline" onclick="report(true)">列印或儲存 PDF</button><button class="wide outline" onclick="csv()">Excel 可讀的 CSV ↓</button>
  <h3>跨裝置備份</h3><p>會員行程儲存在雲端。換手機或清除瀏覽資料前先下載 JSON，再到另一台裝置開本站匯入，即可接著編輯。</p>
  <div class="actions"><button class="outline" onclick="download('冬行西歐_規劃備份.json',JSON.stringify(state,null,2),'application/json')">下載 JSON ↓</button><button class="outline" onclick="$('#file').click()">匯入備份 ↑</button></div></div>`)

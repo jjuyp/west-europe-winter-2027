@@ -58,7 +58,9 @@ const verifiedPins={
 for(const [id,xy] of Object.entries(verifiedPins)){db[id].xy=xy;db[id].approx=true;}
 
 function tripISO(i){let d=new Date(state.startDate+'T12:00:00Z');d.setUTCDate(d.getUTCDate()+i);return d.toISOString().slice(0,10);}
-function eventAvailable(p,i){const e=p.event;if(!e)return true;const day=tripISO(i);return (!e.dates||e.dates.includes(day))&&(!e.week||e.week.includes(new Date(day+'T12:00:00Z').getUTCDay()));}
-function eventStatus(p,i){if(!p.event)return '';return !eventAvailable(p,i)?'所選日不符合活動日期':p.event.tentative?'日期或營運待確認':'所選日符合公布時程';}
+// Date-bound events never appear as verified outside the published dates.
+for(const [id,from,to] of [['d56','2026-11-02','2027-03-19'],['ev_nl_ice','2026-10-10','2027-03-21']])if(db[id]?.event)Object.assign(db[id].event,{publishedFrom:from,publishedTo:to});
+function eventAvailable(p,i){const e=p.event;if(!e)return true;const day=tripISO(i);return (!e.dates||e.dates.includes(day))&&(p.id==='d56'||(!e.publishedFrom||day>=e.publishedFrom)&&(!e.publishedTo||day<=e.publishedTo))&&(!e.week||e.week.includes(new Date(day+'T12:00:00Z').getUTCDay()));}
+function eventStatus(p,i){if(!p.event)return '';const day=tripISO(i);return !eventAvailable(p,i)?'所選日不符合已公布活動日期':(p.event.publishedFrom&&day<p.event.publishedFrom||p.event.publishedTo&&day>p.event.publishedTo)?'此日期班表待確認':p.event.tentative?'日期或營運待確認':'所選日符合公布時程';}
 
 buildPublicRoutes();

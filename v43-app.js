@@ -7,8 +7,10 @@ const pad=n=>String(n).padStart(2,'0'),date=i=>tripISO(i).slice(5).replace('-','
 const link=(url,label,cls='link')=>/^https?:\/\//.test(url)?`<a rel="noopener noreferrer" target="_blank" class="${cls}" href="${esc(url)}">${esc(label)} ↗</a>`:'',gm=p=>'https://www.google.com/maps/search/?api=1&query='+enc(mapTarget(p)),directions=(a,b,m='transit')=>'https://www.google.com/maps/dir/?api=1&origin='+enc(mapTarget(a))+'&destination='+enc(mapTarget(b))+'&travelmode='+m
 function items(ids,car=false){return ids.trim()?ids.trim().split(/\s+/).map(s=>{let [id,m]=s.split(':');return {id,m:+m||db[id].m,mode:car?'car':'auto'}}):[]}
 const newDay=([title,note,start,ids,night])=>({title,note,start,list:items(ids),night})
-let state={days:base.map(newDay),day:0,fav:[],startDate:new Date().toISOString().slice(0,10),people:3},page=0,country='',town='',cat='',query='',favorite=false,mapOn=false,limit=12,routeType='',map=null,markers={},backup,tm,saveFail=false
-function valid(o){return !!o&&Array.isArray(o.days)&&o.days.length>=1&&o.days.length<=31&&typeof o.startDate==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(o.startDate)&&Number.isFinite(Date.parse(o.startDate))&&Number.isInteger(o.people)&&o.people>=1&&o.people<=12&&Number.isInteger(o.day)&&o.day>=0&&o.day<o.days.length&&Array.isArray(o.fav)&&o.fav.every(i=>Object.hasOwn(db,i))&&o.days.every(d=>[d.title,d.note,d.night].every(v=>typeof v==='string')&&/^([01]\d|2[0-3]):[0-5]\d$/.test(d.start)&&Array.isArray(d.list)&&d.list.every(x=>transportValid(x)&&(Object.hasOwn(db,x.id)||x.id==='manual'&&typeof x.label==='string')&&Number.isInteger(x.m)&&x.m>=0&&x.m<=1440&&['auto','walk','car','transit'].includes(x.mode)&&(x.leg==null||Number.isInteger(x.leg)&&x.leg>=0&&x.leg<=1440)))}
+function localISODate(){const d=new Date();return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())}
+function isISODate(s){if(typeof s!=='string'||!/^\d{4}-\d{2}-\d{2}$/.test(s))return false;const n=Date.parse(s+'T12:00:00Z');return Number.isFinite(n)&&new Date(n).toISOString().slice(0,10)===s}
+let state={days:base.map(newDay),day:0,fav:[],startDate:localISODate(),people:3},page=0,country='',town='',cat='',query='',favorite=false,mapOn=false,limit=12,routeType='',map=null,markers={},backup,tm,saveFail=false
+function valid(o){return !!o&&Array.isArray(o.days)&&o.days.length>=1&&o.days.length<=31&&isISODate(o.startDate)&&Number.isInteger(o.people)&&o.people>=1&&o.people<=12&&Number.isInteger(o.day)&&o.day>=0&&o.day<o.days.length&&Array.isArray(o.fav)&&o.fav.every(i=>Object.hasOwn(db,i))&&o.days.every(d=>[d.title,d.note,d.night].every(v=>typeof v==='string')&&/^([01]\d|2[0-3]):[0-5]\d$/.test(d.start)&&Array.isArray(d.list)&&d.list.every(x=>transportValid(x)&&(Object.hasOwn(db,x.id)||x.id==='manual'&&typeof x.label==='string')&&Number.isInteger(x.m)&&x.m>=0&&x.m<=1440&&['auto','walk','car','transit'].includes(x.mode)&&(x.leg==null||Number.isInteger(x.leg)&&x.leg>=0&&x.leg<=1440)))}
 // Legacy unscoped browser data is not loaded automatically. Owner may explicitly import a JSON backup.
 function save(){if(eventDate!=='')eventDate=String(state.day);if(window.__westMember&&typeof memberChanged==='function')memberChanged();else saveFail=false;}
 const day=()=>state.days[state.day],place=x=>x.transport?transportPlace(x):x.id==='manual'?{n:x.label,en:'自訂項目',q:x.point?.join(',')||x.label,xy:x.point,t:'自訂',g:'自訂'}:db[x.id]
@@ -35,7 +37,7 @@ function region(v){lens5="";country=v;town=cat=query='';limit=12;render();enter(
 function refresh(){limit=12;results();sync5()}
 function browse(){
  root.innerHTML=`${page===0?`${panorama()}${shortcuts()}`:heading('LOCAL TABLE','城鎮美食','從地方料理挑一間店，留一小時好好吃飯。菜色與冬季店休請以店家公告為準。')}
- <div class="wrap content">${filters()}<div class="layout"><div id="results"></div><aside id="rail"></aside></div></div>`
+ <div class="wrap content">${page===0?dateRangeBar():''}${filters()}<div class="layout"><div id="results"></div><aside id="rail"></aside></div></div>`
  results();rail()
 }
 function heading(k,n,d){return `<section class="wrap head"><small>${k}</small><h1>${n}</h1><p>${d}</p></section>`}

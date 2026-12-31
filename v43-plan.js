@@ -50,8 +50,8 @@ function sortDay(){
 function planner(){
  let d=day(),rr=rows(d),tot=rr.reduce((s,r)=>s+r.x.m+r.leg,0)
  root.innerHTML=`<div class="wrap content"><div class="section row"><h2>我的行程</h2><span id="cloudPlanStatus">${window.__westMember?esc(memberStatus):'訪客試用・不會儲存'}</span><button class="link" onclick="memberEntry()">${window.__westMember?'儲存與管理':'登入會員以儲存'}</button></div>
- <div class="days">${state.days.map((x,i)=>`<button onclick="chooseDay(${i})" class="${i===state.day?'chosen':''}"><small>D${pad(i+1)}</small>${date(i).split(' ')[0]}</button>`).join('')}</div>
- <div class="actions">${act("行程設定","setupTrip()")}${act("自動產生一版行程","generateBox()")}${window.__westMember?act("原始方案、A、B 比較","compareDay()"):""}</div><div class="planlayout"><div><div class="row section"><small>DAY ${pad(state.day+1)}　／　${date(state.day)}</small>${window.__westMember?act("還原原始方案","restore()"):""}</div>
+ ${dateRangeBar()}<div class="days">${state.days.map((x,i)=>`<button onclick="chooseDay(${i})" class="${i===state.day?'chosen':''}"><small>D${pad(i+1)}</small>${date(i).split(' ')[0]}</button>`).join('')}</div>
+ <div class="actions">${act("自動產生一版行程","generateBox()")}${window.__westMember?act("原始方案、A、B 比較","compareDay()"):""}</div><div class="planlayout"><div><div class="row section"><small>DAY ${pad(state.day+1)}　／　${date(state.day)}</small>${window.__westMember?act("還原原始方案","restore()"):""}</div>
  <input class="titleinput" value="${esc(d.title)}" maxlength="100" aria-label="當天標題" onchange="day().title=this.value;save()">
  <div class="pair"><label>當天開始／出發<input type="time" value="${d.start}" onchange="if(this.value){day().start=this.value;refreshPlan()}"></label><label>今晚住哪裡<input value="${esc(d.night)}" onchange="day().night=this.value;save()"></label></div>
  <label>交通與備註<textarea onchange="day().note=this.value;save()">${esc(d.note)}</textarea></label>
